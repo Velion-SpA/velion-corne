@@ -1,0 +1,11 @@
+firmware
+host
+odd
+backup
+.venv
+oled/*.py
+oled/*.h
+**/__pycache__
+trainer/e2e
+trainer/tests.html
+trainer/tests.js

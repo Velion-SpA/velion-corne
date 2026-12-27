@@ -44,7 +44,7 @@ The trainer has:
 - Stars, badges, a WPM history and a per-key accuracy heatmap.
 - Playback of your attempts, timed tests and a small game.
 
-Everything is derived from `layout.js`, so it follows your changes. No build step: open `trainer/index.html`.
+Everything is derived from `layout.js`, so it follows your changes. Try it at **[corne.velioncorp.com](https://corne.velioncorp.com)** (layer map at [/mapa](https://corne.velioncorp.com/mapa)), or open `trainer/index.html` locally (no build step).
 
 ## Build and flash
 

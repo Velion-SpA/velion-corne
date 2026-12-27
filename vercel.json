@@ -1,0 +1,10 @@
+{
+  "cleanUrls": false,
+  "redirects": [
+    { "source": "/", "destination": "/trainer/", "permanent": false },
+    { "source": "/mapa", "destination": "/mockup.html", "permanent": false }
+  ],
+  "headers": [
+    { "source": "/(.*)", "headers": [{ "key": "X-Content-Type-Options", "value": "nosniff" }] }
+  ]
+}
