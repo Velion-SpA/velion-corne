@@ -38,7 +38,25 @@ if command -v brew >/dev/null 2>&1; then
 fi
 
 cd "$qmk_dir"
-qmk flash -kb crkbd/rev1 -km velion
+qmk compile -kb crkbd/rev1 -km velion >/dev/null
+hex="$qmk_dir/crkbd_rev1_velion.hex"
+[[ -f "$hex" ]] || { echo "Compiled firmware not found: $hex" >&2; exit 1; }
+
+# Wait only for a NEW Caterina serial port (QMK's generic loop accepts any new
+# /dev/tty*, which can be a terminal pseudo-tty and makes avrdude fail).
+shopt -s nullglob
+before=" $(echo /dev/cu.usbmodem*) "
+echo "Waiting for the Caterina bootloader - double-tap reset or press BOOT now (Ctrl+C to cancel)"
+port=""
+while [[ -z "$port" ]]; do
+    sleep 0.2
+    for candidate in /dev/cu.usbmodem*; do
+        [[ "$before" == *" $candidate "* ]] || { port="$candidate"; break; }
+    done
+done
+echo "Bootloader port: $port"
+sleep 0.5
+avrdude -p atmega32u4 -c avr109 -P "$port" -U "flash:w:$hex:i"
 
 # Wait for the flashed keyboard's VIA raw-HID interface to return after USB re-enumeration.
 "$python_bin" "${python_args[@]}" - "$reset_script" <<'PY'
