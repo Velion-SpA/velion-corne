@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Check the source keymap against the approved layout and macOS Latin American map.
+// Check the source keymap against the approved layout and per-OS symbol table.
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
@@ -22,13 +22,13 @@ const defaultBrightness = defineNumber('RGB_MATRIX_DEFAULT_VAL');
 assert.ok(maxBrightness <= 150, `RGB_MATRIX_MAXIMUM_BRIGHTNESS ${maxBrightness} exceeds the safe limit of 150`);
 assert.ok(maxBrightness >= defaultBrightness, `RGB_MATRIX_MAXIMUM_BRIGHTNESS ${maxBrightness} is below RGB_MATRIX_DEFAULT_VAL ${defaultBrightness}`);
 const expected = {
-  '!': 'MAC_EXLM', '@': 'MAC_AT', '#': 'MAC_HASH', '$': 'MAC_DLR', '%': 'MAC_PERC',
-  '&': 'MAC_AMPR', '|': 'MAC_PIPE', '\\': 'MAC_BSLS', '~': 'MAC_TILD', '^': 'MAC_CIRC',
-  '`': 'MAC_GRV', '"': 'MAC_DQUO', "'": 'MAC_QUOT', ';': 'MAC_SCLN', ':': 'MAC_COLN',
-  '*': 'MAC_ASTR', '/': 'MAC_SLSH', '+': 'MAC_PLUS', '-': 'MAC_MINS', '=': 'MAC_EQL',
-  ',': 'KC_COMM', '.': 'KC_DOT', '¡': 'MAC_IEXL', '¿': 'MAC_IQUE', '?': 'MAC_QUES',
-  '<': 'MAC_LABK', '>': 'MAC_RABK', '(': 'MAC_LPRN', ')': 'MAC_RPRN', '_': 'MAC_UNDS',
-  '{': 'MAC_LCBR', '}': 'MAC_RCBR', '[': 'MAC_LBRC', ']': 'MAC_RBRC', '°': 'MAC_DEG',
+  '!': 'SYM_EXLM', '@': 'SYM_AT', '#': 'SYM_HASH', '$': 'SYM_DLR', '%': 'SYM_PERC',
+  '&': 'SYM_AMPR', '|': 'SYM_PIPE', '\\': 'SYM_BSLS', '~': 'SYM_TILD', '^': 'SYM_CIRC',
+  '`': 'SYM_GRV', '"': 'SYM_DQUO', "'": 'SYM_QUOT', ';': 'SYM_SCLN', ':': 'SYM_COLN',
+  '*': 'SYM_ASTR', '/': 'SYM_SLSH', '+': 'SYM_PLUS', '-': 'SYM_MINS', '=': 'SYM_EQL',
+  ',': 'KC_COMM', '.': 'KC_DOT', '¡': 'SYM_IEXL', '¿': 'SYM_IQUE', '?': 'SYM_QUES',
+  '<': 'SYM_LABK', '>': 'SYM_RABK', '(': 'SYM_LPRN', ')': 'SYM_RPRN', '_': 'SYM_UNDS',
+  '{': 'SYM_LCBR', '}': 'SYM_RCBR', '[': 'SYM_LBRC', ']': 'SYM_RBRC', '°': 'SYM_DEG',
   'ñ': 'KC_SCLN', '´': 'KC_LBRC',
 };
 for (const c of 'abcdefghijklmnopqrstuvwxyz0123456789') expected[c] = `KC_${c.toUpperCase()}`;
@@ -42,10 +42,22 @@ const definitions = {
   MAC_LPRN:'S(KC_8)', MAC_RPRN:'S(KC_9)', MAC_UNDS:'S(KC_SLSH)', MAC_LCBR:'KC_QUOT', MAC_RCBR:'KC_NUHS',
   MAC_LBRC:'S(KC_QUOT)', MAC_RBRC:'S(KC_NUHS)', MAC_DEG:'S(KC_GRV)',
 };
+// Check each symbol's Mac and shared Windows/Linux entries. Linux shortcut
+// exceptions are exercised through process_record_user in test_os_keys.py.
+const osSource = readFileSync(resolve(root, 'firmware/velion/os_keys.h'), 'utf8');
+const table = new Map();
+for (const match of osSource.matchAll(/^\s*\[(SYM_[A-Z0-9_]+) - SYM_EXLM\]\s*=\s*\{([^}]+)\},/gm)) {
+  assert.ok(!table.has(match[1]), `duplicate row ${match[1]}`);
+  const values = match[2].split(',').map(value => value.replace(/\s+/g, ''));
+  assert.equal(values.length, 2, `${match[1]} needs Mac and shared Windows/Linux entries`);
+  assert.ok(values.every(value => /^(?:KC_[A-Z0-9_]+|(?:S|A|ALGR)\(.*\))$/.test(value)), `${match[1]} has an invalid OS entry`);
+  table.set(match[1], values);
+}
+assert.equal(table.size, Object.keys(definitions).length, 'all symbol rows must exist exactly once');
 for (const [name, value] of Object.entries(definitions)) {
-  const match = source.match(new RegExp(`^#define\\s+${name}\\s+([^\\r\\n]+)`, 'm'));
-  assert.ok(match, `missing ${name}`);
-  assert.equal(match[1].replace(/\s+/g, ''), value, name);
+  const symbol = name.replace(/^MAC_/, 'SYM_');
+  assert.ok(table.has(symbol), `missing ${symbol} table row`);
+  assert.equal(table.get(symbol)[0], value, `${symbol} Mac mapping`);
 }
 const matches = [...source.matchAll(/\[(\d+)\]\s*=\s*LAYOUT\s*\(/g)];
 assert.equal(layers.length, 6);
@@ -93,4 +105,4 @@ for (let n = 0; n < 6; n++) {
     }
   });
 }
-console.log(`OK: 6 layers, 252 positions, ${printable} printable/dead-key mappings and ${Object.keys(definitions).length} Mac symbol definitions`);
+console.log(`OK: 6 layers, 252 positions, ${printable} printable/dead-key mappings and ${Object.keys(definitions).length} Mac/PC symbol rows`);

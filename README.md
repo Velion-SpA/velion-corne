@@ -1,6 +1,6 @@
 # Velion Corne
 
-**The Velion configuration for the [Corne](https://github.com/foostan/crkbd) split keyboard**: a QMK keymap built around macOS and the Latin American layout, an animated **VELION** logo on the OLED, a visual map of every layer, and a typing trainer that teaches the layout key by key.
+**The Velion configuration for the [Corne](https://github.com/foostan/crkbd) split keyboard**: a QMK keymap for macOS, Windows and Linux with the Latin American layout, an animated **VELION** logo on the OLED, a visual map of every layer, and a typing trainer that teaches the layout key by key.
 
 <p align="center">
   <img src="docs/img/oled-logo.png" alt="Animated Velion orb and VELION wordmark on the right OLED" height="260">
@@ -29,9 +29,9 @@ Made by [Velion](https://github.com/Velion-SpA) for the Corne rev1 (Pro Micro / 
   - Left: tap for **Navegación** (arrows on I J K L), hold for **Números** (numpad on the right hand, 0 on the right thumb).
   - Right: tap for **Sistema** (F-keys, macOS screenshots and shortcuts, media, `BOOT`), hold for **Símbolos** (brackets and signs on the left hand).
   - From Navegación or Sistema, the other middle thumb opens **Capa 3** (fixed numpad and lighting controls).
-- **Symbols for macOS:** every symbol is mapped for the macOS *Latin American* input source, which differs from the Windows layout QMK assumes.
-- **OLEDs:** the left screen shows the layer, modifier icons, Caps Lock and WPM with a live bar. With the companion running, it also shows the clock, CPU usage and a scrolling now-playing marquee; without it, it shows the Velion orb. The right screen shows the animated Velion orb and wordmark.
-- **Lighting:** solid Velion cyan on Base, a distinct color per layer, and brightness capped for the controller's safety.
+- **Symbols:** the firmware selects the macOS Latin American or Windows/Linux Latin American symbol map automatically; see the OS notes below.
+- **OLEDs:** the left screen shows the layer, modifiers, Caps Lock, WPM and detected OS. The clock, CPU and media widgets appear only while their respective data is fresh; when no host data is fresh, it shows the Velion orb. The right screen shows the animated Velion orb and wordmark.
+- **Lighting:** solid Velion cyan on Base, a distinct color per layer, and brightness capped for the controller's safety. The reactive lighting effect is disabled to save flash.
 
 ## Typing trainer
 
@@ -81,10 +81,17 @@ bash host/install.sh     # remove with: bash host/uninstall.sh
 
 macOS asks for Automation permission the first time it reads Music or Spotify. Browser audio is not detected. See [`host/README.md`](host/README.md).
 
-## macOS notes
+## OS and keyboard notes
+
+The firmware guesses the host OS during USB enumeration; no companion is needed for shortcuts or symbols. The left OLED shows `MAC`, `WIN` or `LNX`. Until detection resolves, or if QMK is unsure, it uses the macOS map. Detection is a best guess and may fail with some hubs, KVMs or OS versions; reconnecting can help. Select **Latin American** on macOS or Windows, or the `latam` XKB layout on Linux. The trainer and layer diagram still show the macOS shortcut labels.
 
 - **Keyboard type:** macOS must treat the Corne as an **ISO** keyboard, otherwise `<` and `>` cannot be typed. If they come out as `|` and `°`, go to System Settings → Keyboard → "Change Keyboard Type…" and choose ISO.
-- **Line navigation:** in Navegación, "line start/end" send `⌘←` / `⌘→`, because Home and End do not move the cursor in most macOS apps.
+- **Symbols:** macOS retains the verified ISO map, including `@` = Option+Q, `~` = Option+Ñ, and `\\` = Option+apostrophe. Windows/Linux use AltGr+Q for `@`, AltGr+apostrophe for `\\`, AltGr+plus for `~`, AltGr+left brace for `^`, and AltGr+right brace for grave. The AltGr tilde, circumflex and grave can be dead keys depending on the OS/input-layout variant; press Space afterwards to produce a standalone character. Exact behavior depends on the host layout and has not been hardware-verified on Windows/Linux.
+- **Modifiers:** on Windows/Linux the physical Command thumb sends Ctrl and the physical Ctrl key sends GUI/Super. The swap is in RAM only; macOS and unsure use the original modifier positions. The swap applies to standalone Ctrl/GUI keycodes, not modifiers embedded in VIA-assigned mod-tap or modified-key combinations.
+- **Navigation/editing:** line start/end use Command+arrows on macOS and Home/End elsewhere; word movement uses Option+arrows on macOS and Ctrl+arrows elsewhere; document start/end use Command+up/down on macOS and Ctrl+Home/End elsewhere. Editing uses Command on macOS and Ctrl elsewhere; redo is Ctrl+Y on Windows and Ctrl+Shift+Z on Linux. Paste plain is Ctrl+Shift+V on Windows/Linux where the application supports it.
+- **System:** area/tool screenshots use Win+Shift+S on Windows; full screen uses Print Screen. Linux uses Shift+Print Screen for area and Print Screen for full/tool (desktop behavior varies). Search/Launchpad use the Windows key or Super; Mission Control becomes Win+Tab on Windows and Super on Linux. Emoji uses Win+period on Windows and Ctrl+period on Linux (application/desktop support varies). Lock is Win/Super+L. macOS keeps its original shortcuts.
+- **VIA:** the new symbols and shortcuts are firmware custom keycodes. VIA stores numeric keycodes but may not show descriptive names or offer them in its picker; avoid replacing them unless you have a backup. A previously saved VIA dynamic keymap can retain the old mappings after flashing: reset/reload the keymap as described by the flashing workflow, which replaces saved custom mappings.
+- **Host widgets:** time, CPU/RAM and media each expire independently after 10 seconds; stopped media is hidden. A time-only sender shows just the clock, without stale CPU or media. CPU/RAM and media still need a companion that supplies them.
 
 ## License
 

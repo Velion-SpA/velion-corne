@@ -1,0 +1,12 @@
+[Unit]
+Description=Velion Corne host telemetry
+After=graphical-session.target
+
+[Service]
+Type=simple
+ExecStart=@PYTHON@ @SCRIPT@
+Restart=on-failure
+RestartSec=3
+
+[Install]
+WantedBy=default.target

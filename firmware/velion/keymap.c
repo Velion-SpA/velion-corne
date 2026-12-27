@@ -2,13 +2,14 @@
 #include "velion_anim.h"
 #include "via.h"
 #include "left_ui.h"
+#include "os_keys.h"
 #include <string.h>
 
 // HOST_STATUS_BEGIN
 typedef struct {
     uint8_t hour, minute, second, cpu, ram, media, length, seen;
     char text[48];
-    uint32_t time_at, last_at;
+    uint32_t time_at, metrics_at, media_at;
 } host_status_t;
 static host_status_t host_status;
 static uint8_t host_scroll;
@@ -44,15 +45,29 @@ void via_custom_value_command_kb(uint8_t *data, uint8_t length) {
             break;
         default: goto unhandled;
     }
-    host_status.seen |= 1;
-    host_status.last_at = timer_read32();
+    if (data[2] == 2 || data[2] == 3) {
+        host_status.seen |= 4;
+        host_status.metrics_at = timer_read32();
+    } else if (data[2] >= 4 && data[2] <= 6) {
+        host_status.seen |= 8;
+        host_status.media_at = timer_read32();
+    }
     return;
 unhandled:
     data[0] = id_unhandled;
 }
 
+static bool host_time_fresh(void) {
+    return (host_status.seen & 2) && timer_elapsed32(host_status.time_at) < 10000;
+}
+static bool host_metrics_fresh(void) {
+    return (host_status.seen & 4) && timer_elapsed32(host_status.metrics_at) < 10000;
+}
+static bool host_media_fresh(void) {
+    return (host_status.seen & 8) && host_status.media && timer_elapsed32(host_status.media_at) < 10000;
+}
 static bool host_present(void) {
-    return (host_status.seen & 1) && timer_elapsed32(host_status.last_at) < 10000;
+    return host_time_fresh() || host_metrics_fresh() || host_media_fresh();
 }
 
 static uint16_t host_minutes(void) {
@@ -62,43 +77,6 @@ static uint16_t host_minutes(void) {
 }
 // HOST_STATUS_END
 
-// macOS Latin American is not QMK's Windows Latin American layout. The macOS
-// keyboard type of this Corne must be ISO (with ANSI there is no key for < >).
-// Verified on hardware with ISO: KC_GRV types | (shift °), KC_NUBS types < (shift >).
-#define MAC_EXLM S(KC_1)
-#define MAC_AT A(KC_Q)
-#define MAC_HASH S(KC_3)
-#define MAC_DLR S(KC_4)
-#define MAC_PERC S(KC_5)
-#define MAC_AMPR S(KC_6)
-#define MAC_PIPE KC_GRV
-#define MAC_BSLS A(KC_MINS)
-#define MAC_TILD A(KC_SCLN)
-#define MAC_CIRC S(A(KC_QUOT))
-#define MAC_GRV S(A(KC_GRV))
-#define MAC_DQUO S(KC_2)
-#define MAC_QUOT KC_MINS
-#define MAC_SCLN S(KC_COMM)
-#define MAC_COLN S(KC_DOT)
-#define MAC_ASTR S(KC_RBRC)
-#define MAC_SLSH S(KC_7)
-#define MAC_PLUS KC_RBRC
-#define MAC_MINS KC_SLSH
-#define MAC_EQL S(KC_0)
-#define MAC_IEXL A(KC_1)
-#define MAC_IQUE KC_EQL
-#define MAC_QUES S(KC_MINS)
-#define MAC_LABK KC_NUBS
-#define MAC_RABK S(KC_NUBS)
-#define MAC_LPRN S(KC_8)
-#define MAC_RPRN S(KC_9)
-#define MAC_UNDS S(KC_SLSH)
-#define MAC_LCBR KC_QUOT
-#define MAC_RCBR KC_NUHS
-#define MAC_LBRC S(KC_QUOT)
-#define MAC_RBRC S(KC_NUHS)
-#define MAC_DEG S(KC_GRV)
-
 #define TH_LEFT LT(4, KC_F13)
 #define TH_RIGHT LT(5, KC_F14)
 
@@ -106,40 +84,53 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
     [0] = LAYOUT(
         KC_TAB,  KC_Q, KC_W, KC_E, KC_R, KC_T,                 KC_Y, KC_U, KC_I, KC_O, KC_P, KC_BSPC,
         KC_LCTL, KC_A, KC_S, KC_D, KC_F, KC_G,                 KC_H, KC_J, KC_K, KC_L, KC_SCLN, KC_LBRC,
-        KC_LSFT, KC_Z, KC_X, KC_C, KC_V, KC_B,                 KC_N, KC_M, KC_COMM, KC_DOT, MAC_MINS, KC_RSFT,
+        KC_LSFT, KC_Z, KC_X, KC_C, KC_V, KC_B,                 KC_N, KC_M, KC_COMM, KC_DOT, SYM_MINS, KC_RSFT,
         KC_LGUI, TH_LEFT, KC_SPC, KC_ENT, TH_RIGHT, KC_LALT
     ),
     [1] = LAYOUT(
-        KC_ESC, MAC_EXLM, MAC_AT, MAC_HASH, MAC_DLR, MAC_PERC, KC_PGUP, G(KC_LEFT), KC_UP, G(KC_RGHT), KC_DEL, KC_BSPC,
-        KC_TRNS, MAC_AMPR, MAC_PIPE, MAC_BSLS, MAC_TILD, MAC_CIRC, KC_PGDN, KC_LEFT, KC_DOWN, KC_RGHT, KC_TRNS, KC_TRNS,
-        KC_TRNS, MAC_GRV, MAC_DQUO, MAC_QUOT, MAC_SCLN, MAC_COLN, A(KC_LEFT), A(KC_RGHT), G(KC_UP), G(KC_DOWN), KC_TRNS, KC_TRNS,
+        KC_ESC, SYM_EXLM, SYM_AT, SYM_HASH, SYM_DLR, SYM_PERC, KC_PGUP, OSK_LINE_START, KC_UP, OSK_LINE_END, KC_DEL, KC_BSPC,
+        KC_TRNS, SYM_AMPR, SYM_PIPE, SYM_BSLS, SYM_TILD, SYM_CIRC, KC_PGDN, KC_LEFT, KC_DOWN, KC_RGHT, KC_TRNS, KC_TRNS,
+        KC_TRNS, SYM_GRV, SYM_DQUO, SYM_QUOT, SYM_SCLN, SYM_COLN, OSK_WORD_LEFT, OSK_WORD_RIGHT, OSK_DOC_START, OSK_DOC_END, KC_TRNS, KC_TRNS,
         KC_TRNS, TH_LEFT, KC_TRNS, KC_TRNS, TH_RIGHT, KC_TRNS
     ),
     [2] = LAYOUT(
         QK_BOOT, KC_F1, KC_F2, KC_F3, KC_F4, KC_F5, KC_F6, KC_F7, KC_F8, KC_F9, KC_F10, KC_F11,
-        SGUI(KC_4), SGUI(KC_3), SGUI(KC_5), C(SGUI(KC_4)), G(KC_SPC), C(G(KC_SPC)), KC_MCTL, KC_LPAD, KC_BRID, KC_BRIU, C(G(KC_Q)), KC_F12,
-        G(KC_Z), G(KC_X), G(KC_C), G(KC_V), S(G(KC_Z)), S(A(G(KC_V))), KC_MPRV, KC_MPLY, KC_MNXT, KC_VOLD, KC_VOLU, KC_MUTE,
+        OSK_SHOT_AREA, OSK_SHOT_FULL, OSK_SHOT_TOOL, OSK_SHOT_CLIP, OSK_SEARCH, OSK_EMOJI, OSK_MISSION, OSK_LAUNCH, KC_BRID, KC_BRIU, OSK_LOCK, KC_F12,
+        OSK_UNDO, OSK_CUT, OSK_COPY, OSK_PASTE, OSK_REDO, OSK_PLAIN, KC_MPRV, KC_MPLY, KC_MNXT, KC_VOLD, KC_VOLU, KC_MUTE,
         KC_TRNS, TH_LEFT, KC_TRNS, KC_TRNS, TH_RIGHT, KC_TRNS
     ),
     [3] = LAYOUT(
-        KC_TRNS, MAC_ASTR, KC_7, KC_8, KC_9, MAC_MINS, RM_TOGG, RM_PREV, RM_NEXT, KC_NO, KC_NO, KC_NO,
-        KC_TRNS, MAC_SLSH, KC_4, KC_5, KC_6, MAC_PLUS, RM_HUED, RM_HUEU, RM_VALD, RM_VALU, KC_NO, KC_NO,
-        KC_TRNS, KC_DOT, KC_1, KC_2, KC_3, MAC_EQL, RM_SATD, RM_SATU, RM_SPDD, RM_SPDU, KC_NO, KC_NO,
+        KC_TRNS, SYM_ASTR, KC_7, KC_8, KC_9, SYM_MINS, RM_TOGG, RM_PREV, RM_NEXT, KC_NO, KC_NO, KC_NO,
+        KC_TRNS, SYM_SLSH, KC_4, KC_5, KC_6, SYM_PLUS, RM_HUED, RM_HUEU, RM_VALD, RM_VALU, KC_NO, KC_NO,
+        KC_TRNS, KC_DOT, KC_1, KC_2, KC_3, SYM_EQL, RM_SATD, RM_SATU, RM_SPDD, RM_SPDU, KC_NO, KC_NO,
         KC_COMM, TH_LEFT, KC_0, KC_TRNS, TH_RIGHT, KC_TRNS
     ),
     [4] = LAYOUT(
-        KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, MAC_ASTR, KC_7, KC_8, KC_9, MAC_MINS, KC_TRNS,
-        KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, MAC_SLSH, KC_4, KC_5, KC_6, MAC_PLUS, MAC_EQL,
+        KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, SYM_ASTR, KC_7, KC_8, KC_9, SYM_MINS, KC_TRNS,
+        KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, SYM_SLSH, KC_4, KC_5, KC_6, SYM_PLUS, SYM_EQL,
         KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_COMM, KC_1, KC_2, KC_3, KC_DOT, KC_TRNS,
         KC_TRNS, KC_TRNS, KC_TRNS, KC_0, KC_TRNS, KC_TRNS
     ),
     [5] = LAYOUT(
-        KC_TRNS, MAC_IEXL, MAC_EXLM, MAC_IQUE, MAC_QUES, MAC_AT, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS,
-        KC_TRNS, MAC_LABK, MAC_RABK, MAC_LPRN, MAC_RPRN, MAC_UNDS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS,
-        KC_TRNS, MAC_LCBR, MAC_RCBR, MAC_LBRC, MAC_RBRC, MAC_DEG, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS,
+        KC_TRNS, SYM_IEXL, SYM_EXLM, SYM_IQUE, SYM_QUES, SYM_AT, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS,
+        KC_TRNS, SYM_LABK, SYM_RABK, SYM_LPRN, SYM_RPRN, SYM_UNDS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS,
+        KC_TRNS, SYM_LCBR, SYM_RCBR, SYM_LBRC, SYM_RBRC, SYM_DEG, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS,
         KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS
     )
 };
+
+
+// Ignore any saved swap until OS detection has resolved.
+void keyboard_post_init_user(void) {
+    process_detected_host_os_user(OS_UNSURE);
+}
+
+// Preserve QMK's normal WPM filtering for the original Mac keycode.
+bool wpm_keycode_kb(uint16_t keycode) {
+    if (keycode >= SYM_EXLM && keycode <= SYM_DEG)
+        keycode = pgm_read_word(&os_keymap[keycode - SYM_EXLM][0]);
+    return wpm_keycode_user(keycode);
+}
 
 bool get_hold_on_other_key_press(uint16_t keycode, keyrecord_t *record) {
     (void)record;
@@ -160,6 +151,7 @@ bool process_record_user(uint16_t keycode, keyrecord_t *record) {
     } else {
         shift_alone = false;
     }
+    if (!process_os_key(keycode, record->event.pressed, record->event.key.row, record->event.key.col)) return false;
     if ((keycode == TH_LEFT || keycode == TH_RIGHT) && record->tap.count) {
         if (record->event.pressed) {
             uint8_t layer = get_highest_layer(layer_state);
@@ -239,17 +231,19 @@ bool oled_task_user(void) {
     if (!is_oled_on()) { oled_on(); redraw = true; }
     if (is_keyboard_master()) {
         static left_ui_cache_t cache;
+        static uint8_t shown_os = 255;
         static uint16_t scroll_timer;
         uint8_t mods = get_mods();
         uint8_t icons = ((mods & MOD_MASK_SHIFT) ? 1 : 0) | ((mods & MOD_MASK_CTRL) ? 2 : 0) |
                         ((mods & MOD_MASK_ALT) ? 4 : 0) | ((mods & MOD_MASK_GUI) ? 8 : 0);
         bool present = host_present();
+        uint8_t host_flags = (host_time_fresh() ? 1 : 0) | (host_metrics_fresh() ? 2 : 0) | (host_media_fresh() ? 4 : 0);
         if (timer_elapsed(scroll_timer) >= 800) {
             scroll_timer = timer_read();
             if (host_status.length > 5 && ++host_scroll >= host_status.length + 3) host_scroll = 0;
         }
         char marquee[5] = {' ', ' ', ' ', ' ', ' '};
-        if (present && host_status.media && host_status.length) {
+        if ((host_flags & 4) && host_status.length) {
             for (uint8_t i = 0; i < 5; i++) {
                 uint8_t pos = (host_scroll + i) % (host_status.length + 3);
                 if (pos < host_status.length) {
@@ -259,10 +253,17 @@ bool oled_task_user(void) {
                 }
             }
         }
-        uint16_t minutes = present && (host_status.seen & 2) ? host_minutes() : 65535;
-        left_ui_render(&cache, get_highest_layer(layer_state), icons, host_keyboard_led_state().caps_lock,
-                       get_current_wpm(), present, minutes, present ? host_status.cpu : 0,
-                       present ? host_status.media : 0, marquee, redraw);
+        uint16_t minutes = (host_flags & 1) ? host_minutes() : 65535;
+        left_ui_render_fresh(&cache, get_highest_layer(layer_state), icons, host_keyboard_led_state().caps_lock,
+                             get_current_wpm(), present ? host_flags : 0, minutes, (host_flags & 2) ? host_status.cpu : 0,
+                             (host_flags & 4) ? host_status.media : 0, marquee, redraw);
+        if (redraw || shown_os != os_key_host) {
+            char label[3] = {os_key_host == 1 ? 'W' : os_key_host == 2 ? 'L' : 'M',
+                             os_key_host == 1 ? 'I' : os_key_host == 2 ? 'N' : 'A',
+                             os_key_host == 1 ? 'N' : os_key_host == 2 ? 'X' : 'C'};
+            left_text(7, 116, label, 3, 1, false);
+            shown_os = os_key_host;
+        }
         redraw = false;
     } else {
         if (redraw) {

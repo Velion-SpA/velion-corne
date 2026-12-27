@@ -17,5 +17,7 @@
   test('modo continuar: error avanza', () => { let result; const e = new TypingEngine('a', {stop:false}, () => {}, r => { result = r; }); e.key('b'); return e.pos === 1 && result.accuracy === 0 && result.events[0].expected === 'a'; });
   test('tilde compuesta cuenta como un carácter', () => { let result; const e = new TypingEngine('á', {stop:true}, () => {}, r => { result = r; }); e.key('a\u0301'); return result.correct === 1 && result.attempts === 1; });
   test('flechas se resuelven en I J K L', () => ['↑','←','↓','→'].map(c => resolve(c)[0].key).join(',') === 'r0-8,r1-7,r1-8,r1-9');
+  test('paquete de hora WebHID: 32 bytes sin report ID', () => { const expected = [7, 0, 1, 13, 5, 9, ...Array(26).fill(0)]; const packet = CorneHid.timePacket(new Date(2025, 0, 2, 13, 5, 9)); return packet instanceof Uint8Array && packet.length === 32 && expected.every((byte, i) => packet[i] === byte); });
+  test('sin WebHID: mensaje explica navegadores y archivo local', () => { const message = CorneHid.unsupportedMessage(undefined); return /Chrome/.test(message) && /Edge/.test(message) && /Safari/.test(message) && /Firefox/.test(message) && /archivo local/.test(message); });
   document.getElementById('results').textContent = lines.join('\n');
 })();

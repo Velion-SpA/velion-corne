@@ -8,6 +8,12 @@ La página carga `../layout.js` mediante un script clásico y construye el índi
 
 Las pulsaciones y los tiempos registrados representan lo que recibe el navegador, no una medición física del firmware. La voz depende de las voces españolas instaladas en el sistema. Las pruebas de ubicación entregan métricas, pero no desbloquean lecciones automáticamente.
 
+## Conectar el teclado
+
+En **Conectar**, autoriza el Corne por USB en Chrome o Edge con WebHID. La página publicada por HTTPS no requiere instalación y envía solo la hora local: al conectar y luego en cada límite de minuto y cada cinco segundos. El teclado confirma la recepción; si el firmware no soporta los datos, verás un aviso. Al volver a abrir la página se busca automáticamente un teclado autorizado, sin mostrar el selector; también se intenta reconectar al enchufarlo de nuevo. Si WebHID no está disponible, incluso al abrir el archivo local, prueba la página publicada por HTTPS. Safari y Firefox no son compatibles.
+
+Mantén la pestaña abierta, incluso mientras usas otras secciones del entrenador. Los navegadores pueden retrasar los temporizadores en segundo plano: la pantalla puede ocultar temporalmente los datos tras diez segundos sin mensajes y recuperarlos al volver a la pestaña. La web no lee CPU, RAM ni música; para eso instala el [compañero de escritorio](https://github.com/Velion-SpA/velion-corne/tree/main/host). Como el firmware conserva los últimos valores de CPU y música, al usar solo la web podrían mostrarse valores anteriores o CPU en cero, no mediciones actuales.
+
 ## Pruebas de interacción
 
 Desde la raíz del repositorio, ejecuta `node trainer/e2e/run.mjs` con Node 22 o posterior y Google Chrome instalado en `/Applications/Google Chrome.app`. La prueba abre Chrome sin interfaz, usa un perfil temporal y lo elimina al terminar; no modifica tu progreso. Simula pulsaciones y composición mediante el protocolo de Chrome, por lo que no sustituye la prueba con el teclado físico.

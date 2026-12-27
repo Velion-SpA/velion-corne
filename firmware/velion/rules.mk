@@ -10,5 +10,7 @@ COMMAND_ENABLE = no
 MOUSEKEY_ENABLE = no
 SPACE_CADET_ENABLE = no
 GRAVE_ESC_ENABLE = no
+# Physical Ctrl/GUI keys are handled explicitly in os_keys.h.
 MAGIC_ENABLE = no
+OS_DETECTION_ENABLE = yes
 MUSIC_ENABLE = no

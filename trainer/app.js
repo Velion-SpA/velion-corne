@@ -4,6 +4,12 @@
   let state; try { state = JSON.parse(localStorage.getItem('corne-trainer-v1')) || {}; } catch (_) { state = {}; }
   state.settings = Object.assign({}, defaults, state.settings); state.results = state.results || {}; state.history = state.history || []; state.heat = state.heat || {};
   let engine, cleanup = () => {}, audio;
+  const hid = navigator.hid;
+  const companion = CorneHid.create(hid, (message, busy, connected) => {
+    const status = document.getElementById('hid-status'), button = document.getElementById('hid-connect');
+    if (status) status.textContent = message;
+    if (button) button.disabled = !hid || busy || connected;
+  });
   function save() { try { localStorage.setItem('corne-trainer-v1', JSON.stringify(state)); } catch (_) { live.textContent = 'No se pudo guardar el progreso en este navegador.'; } }
   function esc(s) { return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
   function completed() { return Object.keys(state.results).length; }
@@ -74,6 +80,11 @@
     const word=document.getElementById('word'),input=document.getElementById('game-input');word.textContent=words[index];input.focus();let timer=setInterval(()=>{const now=performance.now();y+=(now-last)/1000*20;last=now;word.style.top=y+'px';if(y>225){clearInterval(timer);document.getElementById('game-status').textContent='Terminó el juego. Puntos: '+score;input.disabled=true;}},50);
     input.oninput=()=>{if(input.value.normalize('NFC')===words[index]){score++;document.getElementById('score').textContent='Puntos: '+score;index=(index+1)%words.length;word.textContent=words[index];input.value='';y=0;}};cleanup=()=>clearInterval(timer);
   }
-  function route() { cleanup();cleanup=()=>{};const hash=location.hash||'#map';if(hash.startsWith('#lesson=')){const id=Number(hash.slice(8)),lesson=lessons[id-1];if(lesson&&unlocked(id))lessonScreen(lesson);else map();} else if(hash==='#dashboard')dashboard();else if(hash==='#practice')practice();else if(hash==='#settings')settings();else if(hash==='#game')game();else map(); }
+  function conectar() {
+    app.innerHTML='<div class="eyebrow">TU CORNE · SIN INSTALACIÓN</div><h1>Conectar teclado.</h1><p class="muted">Lleva la hora de tu computador a la pantalla izquierda de tu Corne.</p><section class="panel connect-panel"><h2>La hora, siempre a mano</h2><p>Conecta tu teclado por USB y autoriza el acceso: enviaremos la hora a su pantalla OLED, sin instalar nada.</p><div class="controls"><button class="primary" id="hid-connect">Conectar</button></div><p id="hid-status" class="connect-status" role="status" aria-live="polite"></p><p class="muted">Mantén esta pestaña abierta. En segundo plano el navegador puede retrasar los envíos y ocultar temporalmente los datos de la pantalla.</p></section><section class="panel connect-panel"><h2>¿Quieres ver CPU, RAM o música?</h2><p>El navegador no puede leer esos datos. Para verlos, instala el <a href="https://github.com/Velion-SpA/velion-corne/tree/main/host">compañero de escritorio</a>.</p><p class="muted">Funciona con Chrome o Edge mediante WebHID. Safari y Firefox no son compatibles. El teclado recordado se reconecta sin pedir permiso otra vez.</p></section>';
+    const button=document.getElementById('hid-connect'); button.disabled=!hid||companion.isBusy()||companion.isConnected(); button.onclick=()=>companion.choose();
+    document.getElementById('hid-status').textContent=companion.getStatus();
+  }
+  function route() { cleanup();cleanup=()=>{};const hash=location.hash||'#map';if(hash.startsWith('#lesson=')){const id=Number(hash.slice(8)),lesson=lessons[id-1];if(lesson&&unlocked(id))lessonScreen(lesson);else map();} else if(hash==='#dashboard')dashboard();else if(hash==='#practice')practice();else if(hash==='#settings')settings();else if(hash==='#game')game();else if(hash==='#conectar')conectar();else map(); }
   addEventListener('hashchange',route);route();
 })();

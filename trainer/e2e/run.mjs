@@ -52,6 +52,42 @@ async function run() {
   await connect(target.webSocketDebuggerUrl); await cdp('Runtime.enable'); await cdp('Page.enable');
   await waitFor(() => exists('a.lesson-card'), 'lesson map');
 
+  const noHid = await cdp('Page.addScriptToEvaluateOnNewDocument', { source: `Object.defineProperty(navigator, 'hid', {value: undefined});` });
+  await cdp('Page.reload'); await route('#conectar', '#hid-status');
+  assert.match(await evaluate(`document.querySelector('#hid-status').textContent`), /WebHID no está disponible.*Chrome.*Edge.*Safari.*Firefox.*archivo local/);
+  assert.equal(await evaluate(`document.querySelector('#hid-connect').disabled`), true);
+  console.log('PASS no-WebHID fallback is visible and disables connection');
+  await cdp('Page.removeScriptToEvaluateOnNewDocument', {identifier: noHid.identifier});
+
+  const mockHid = await cdp('Page.addScriptToEvaluateOnNewDocument', { source: `
+    class FakeDevice extends EventTarget {
+      constructor() { super(); this.vendorId=0x4653; this.productId=1; this.collections=[{usagePage:0xff60,usage:0x61}]; this.opened=false; this.sent=[]; }
+      async open() { this.opened=true; }
+      async sendReport(id, data) { this.sent.push([id, Array.from(data)]); }
+      reply(bytes) { const e=new Event('inputreport'); Object.assign(e,{device:this,reportId:0,data:new DataView(new Uint8Array(bytes).buffer)}); this.dispatchEvent(e); }
+    }
+    const device=new FakeDevice(), hid=new EventTarget();
+    hid.granted=false; hid.calls=0; hid.getDevices=async()=>hid.granted?[device]:[];
+    hid.requestDevice=async options=>{hid.calls++;hid.options=options;hid.granted=true;return [device];};
+    hid.connection=(type)=>{const e=new Event(type);e.device=device;hid.dispatchEvent(e);};
+    window.fakeHid=hid; window.fakeDevice=device;
+    Object.defineProperty(navigator,'hid',{value:hid});
+  ` });
+  await cdp('Page.reload'); await waitFor(() => exists('#hid-connect'), 'connection route with mock HID');
+  await click('#hid-connect'); await waitFor(() => evaluate('fakeDevice.sent.length === 1'), 'initial clock packet');
+  assert.deepEqual(await evaluate('fakeHid.options'), {filters:[{vendorId:0x4653,productId:1,usagePage:0xff60,usage:0x61}]});
+  let sent = await evaluate('fakeDevice.sent[0]'); assert.equal(sent[0], 0); assert.equal(sent[1].length,32); assert.deepEqual(sent[1].slice(0,3),[7,0,1]); assert.ok(sent[1].slice(6).every(x=>x===0));
+  await evaluate('fakeDevice.reply(fakeDevice.sent[0][1])'); assert.equal(await evaluate(`document.querySelector('#hid-status').textContent`), 'Conectado: el teclado está recibiendo la hora');
+  await evaluate('fakeDevice.reply([255])'); assert.equal(await evaluate(`document.querySelector('#hid-status').textContent`), 'El firmware del teclado no soporta datos del computador.');
+  await evaluate(`fakeHid.connection('disconnect')`); assert.match(await evaluate(`document.querySelector('#hid-status').textContent`), /desconectado/);
+  await evaluate(`fakeHid.connection('connect')`); await waitFor(() => evaluate('fakeDevice.sent.length === 2'), 'automatic reconnection');
+  assert.equal(await evaluate('fakeHid.calls'), 1);
+  await route('#practice', '#timed'); await waitFor(() => evaluate('fakeDevice.sent.length >= 3'), 'clock refresh on another route', 6500);
+  sent = await evaluate('fakeDevice.sent[2]'); assert.equal(sent[0], 0); assert.deepEqual(sent[1].slice(0,3), [7,0,1]);
+  console.log('PASS WebHID selection, clock report, echo, old firmware, reconnect and refresh across routes');
+  await cdp('Page.removeScriptToEvaluateOnNewDocument', {identifier: mockHid.identifier});
+  await cdp('Page.navigate', {url: `${pageURL}#map`}); await waitFor(() => exists('a.lesson-card'), 'lesson map after WebHID checks');
+
   // Only real keyboard events navigate to and activate the first lesson card.
   let focused = false;
   for (let i = 0; i < 15; i++) { await key('Tab', 'Tab'); if (await evaluate(`document.activeElement.matches('a.lesson-card[href="#lesson=1"]')`)) { focused = true; break; } }

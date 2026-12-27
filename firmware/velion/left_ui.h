@@ -6,9 +6,9 @@
 #include "velion_anim.h"
 
 typedef struct {
-    uint8_t layer, mods, wpm, cpu, media;
+    uint8_t layer, mods, wpm, cpu, media, host_flags;
     uint16_t minutes;
-    bool caps, present, initialized;
+    bool caps, initialized;
     char marquee[5];
 } left_ui_cache_t;
 
@@ -77,17 +77,21 @@ static void left_wpm(uint8_t wpm) {
     left_bar(58, wpm, 120);
 }
 
-static void left_host(bool present, uint16_t minutes, uint8_t cpu, uint8_t media, const char *marquee, uint8_t changed) {
+static void left_host(uint8_t flags, uint16_t minutes, uint8_t cpu, uint8_t media, const char *marquee, uint8_t changed) {
     char clock[5] = {' ',' ',' ',' ',' '};
     char usage[5] = {' ',' ',' ',' ',' '};
     char label[4] = {' ',' ',' ',' '};
     char track[5] = {' ',' ',' ',' ',' '};
-    if (present) {
+    if (flags & 1) {
         if (minutes < 1440) {
             uint8_t hour = minutes / 60, min = minutes % 60;
             clock[0]='0'+hour/10; clock[1]='0'+hour%10; clock[2]=':'; clock[3]='0'+min/10; clock[4]='0'+min%10;
         } else { clock[0]='-'; clock[1]='-'; clock[2]=':'; clock[3]='-'; clock[4]='-'; }
+    }
+    if (flags & 2) {
         usage[0]='C'; usage[1]=cpu == 100 ? '1' : ' '; usage[2]=cpu >= 10 ? '0'+(cpu/10)%10 : ' '; usage[3]='0'+cpu%10; usage[4]='%';
+    }
+    if (flags & 4) {
         if (media == 1) { label[0]='P'; label[1]='L'; label[2]='A'; label[3]='Y'; }
         if (media == 2) { label[0]='P'; label[1]='A'; label[2]='U'; label[3]='S'; }
         if (media) for (uint8_t i = 0; i < 5; i++) track[i]=marquee[i];
@@ -95,13 +99,13 @@ static void left_host(bool present, uint16_t minutes, uint8_t cpu, uint8_t media
     if (changed & 1) left_text(1, 63, clock, 5, 1, false);
     if (changed & 2) {
         left_text(1, 73, usage, 5, 1, false);
-        if (present) left_bar(82, cpu, 100);
+        if (flags & 2) left_bar(82, cpu, 100);
         else for (uint8_t x=3; x<29; x++) for (uint8_t y=82; y<84; y++) oled_write_pixel(x, y, false);
     }
     if (changed & 4) {
         // Tiny play triangle or pause bars, plus a textual state label.
         for (uint8_t y=0; y<7; y++) for (uint8_t x=0; x<5; x++) {
-            bool on = present && ((media == 1 && x <= 2 && y >= x && y <= 6 - x) || (media == 2 && (x == 0 || x == 3) && y > 0 && y < 6));
+            bool on = (flags & 4) && ((media == 1 && x <= 2 && y >= x && y <= 6 - x) || (media == 2 && (x == 0 || x == 3) && y > 0 && y < 6));
             oled_write_pixel(1 + x, 87 + y, on);
         }
         left_text(7, 87, label, 4, 1, false);
@@ -120,27 +124,34 @@ static void left_orb(bool on) {
     }
 }
 
-static void left_ui_render(left_ui_cache_t *cache, uint8_t layer, uint8_t mods, bool caps, uint8_t wpm, bool present, uint16_t minutes, uint8_t cpu, uint8_t media, const char *marquee, bool force) {
+// flags: bit 0 clock, bit 1 CPU/RAM, bit 2 media. No flags draws the orb.
+static void left_ui_render_fresh(left_ui_cache_t *cache, uint8_t layer, uint8_t mods, bool caps, uint8_t wpm, uint8_t flags, uint16_t minutes, uint8_t cpu, uint8_t media, const char *marquee, bool force) {
     bool fresh = force || !cache->initialized;
     if (fresh) { oled_clear(); left_text(13, 116, "V", 1, 1, false); }
     if (fresh || cache->layer != layer) left_layer(layer);
     if (fresh || cache->mods != mods) left_modifiers(mods);
     if (fresh || cache->caps != caps) left_caps(caps);
     if (fresh || cache->wpm != wpm) left_wpm(wpm);
-    uint8_t changed = fresh || cache->present != present ? 15 : 0;
-    if (cache->minutes != minutes) changed |= 1;
-    if (cache->cpu != cpu) changed |= 2;
-    if (cache->media != media) changed |= 12;
+    uint8_t changed = fresh ? 15 : 0;
+    uint8_t toggled = cache->host_flags ^ flags;
+    if ((toggled & 1) || cache->minutes != minutes) changed |= 1;
+    if ((toggled & 2) || cache->cpu != cpu) changed |= 2;
+    if ((toggled & 4) || cache->media != media) changed |= 12;
     for (uint8_t i=0; i<5; i++) if (cache->marquee[i] != marquee[i]) changed |= 8;
-    if (fresh || cache->present != present) {
-        if (!fresh && !cache->present) left_orb(false);
-        left_host(present, minutes, cpu, media, marquee, 15);
-        if (!present) left_orb(true);
-    } else if (present && changed) {
-        left_host(true, minutes, cpu, media, marquee, changed);
+    if (fresh || (!cache->host_flags != !flags)) {
+        if (!fresh && !cache->host_flags) left_orb(false);
+        left_host(flags, minutes, cpu, media, marquee, 15);
+        if (!flags) left_orb(true);
+    } else if (flags && changed) {
+        left_host(flags, minutes, cpu, media, marquee, changed);
     }
     cache->layer=layer; cache->mods=mods; cache->caps=caps; cache->wpm=wpm;
-    cache->present=present; cache->minutes=minutes; cache->cpu=cpu; cache->media=media;
+    cache->host_flags=flags; cache->minutes=minutes; cache->cpu=cpu; cache->media=media;
     for (uint8_t i=0; i<5; i++) cache->marquee[i]=marquee[i];
     cache->initialized=true;
+}
+
+// Keep the host preview's original all-or-nothing interface.
+static void __attribute__((unused)) left_ui_render(left_ui_cache_t *cache, uint8_t layer, uint8_t mods, bool caps, uint8_t wpm, bool present, uint16_t minutes, uint8_t cpu, uint8_t media, const char *marquee, bool force) {
+    left_ui_render_fresh(cache, layer, mods, caps, wpm, present ? 7 : 0, minutes, cpu, media, marquee, force);
 }
