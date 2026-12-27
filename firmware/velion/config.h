@@ -11,7 +11,9 @@
 #define OLED_TIMEOUT 60000
 // Change to 1 if the right display is physically mounted the other way around.
 #define FLIP_RIGHT_OLED 0
-#define OLED_FONT_H "drivers/oled/glcdfont.c"
+#define OLED_FONT_H "velion_font.h"
+#define OLED_FONT_START 32
+#define OLED_FONT_END 95
 // Base layer: solid Velion cyan-turquoise (accent #00E5FF, nudged a little toward green
 // because WS2812 LEDs render cyan bluish). Change it live with Capa 3 → Color ← / →.
 #define RGB_MATRIX_DEFAULT_MODE RGB_MATRIX_SOLID_COLOR
@@ -19,8 +21,6 @@
 #define RGB_MATRIX_DEFAULT_SAT 255
 #define RGB_MATRIX_DEFAULT_VAL 100
 #define RGB_MATRIX_MAXIMUM_BRIGHTNESS 120
-#define ENABLE_RGB_MATRIX_BREATHING
-#define ENABLE_RGB_MATRIX_CYCLE_ALL
 #define ENABLE_RGB_MATRIX_SOLID_REACTIVE_SIMPLE
 
 // Flash savings for the ATmega32U4 (28,672 bytes).

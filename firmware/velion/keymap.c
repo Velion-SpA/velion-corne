@@ -1,5 +1,66 @@
 #include QMK_KEYBOARD_H
 #include "velion_anim.h"
+#include "via.h"
+#include "left_ui.h"
+#include <string.h>
+
+// HOST_STATUS_BEGIN
+typedef struct {
+    uint8_t hour, minute, second, cpu, ram, media, length, seen;
+    char text[48];
+    uint32_t time_at, last_at;
+} host_status_t;
+static host_status_t host_status;
+static uint8_t host_scroll;
+
+void via_custom_value_command_kb(uint8_t *data, uint8_t length) {
+    if (!length) return;
+    if (length < 3 || data[0] != id_custom_set_value || data[1] != id_custom_channel) goto unhandled;
+    switch (data[2]) {
+        case 1:
+            if (length < 6 || data[3] > 23 || data[4] > 59 || data[5] > 59) goto unhandled;
+            host_status.hour = data[3]; host_status.minute = data[4]; host_status.second = data[5];
+            host_status.time_at = timer_read32();
+            host_status.seen |= 2;
+            break;
+        case 2: case 3:
+            if (length < 4 || data[3] > 100) goto unhandled;
+            if (data[2] == 2) host_status.cpu = data[3]; else host_status.ram = data[3];
+            break;
+        case 4:
+            if (length < 4 || data[3] > 2) goto unhandled;
+            host_status.media = data[3];
+            break;
+        case 5: {
+            if (length < 5 || data[4] > 26 || data[3] > 48 || data[4] > 48 - data[3] || length - 5 < data[4]) goto unhandled;
+            for (uint8_t i = 0; i < data[4]; i++) if (data[5 + i] < 32 || data[5 + i] > 126) goto unhandled;
+            memcpy(host_status.text + data[3], data + 5, data[4]);
+            break;
+        }
+        case 6:
+            if (length < 4 || data[3] > 48) goto unhandled;
+            host_status.length = data[3];
+            host_scroll = 0;
+            break;
+        default: goto unhandled;
+    }
+    host_status.seen |= 1;
+    host_status.last_at = timer_read32();
+    return;
+unhandled:
+    data[0] = id_unhandled;
+}
+
+static bool host_present(void) {
+    return (host_status.seen & 1) && timer_elapsed32(host_status.last_at) < 10000;
+}
+
+static uint16_t host_minutes(void) {
+    uint32_t seconds = (uint32_t)host_status.hour * 3600 + (uint16_t)host_status.minute * 60 + host_status.second;
+    seconds += timer_elapsed32(host_status.time_at) / 1000;
+    return (seconds / 60) % 1440;
+}
+// HOST_STATUS_END
 
 // macOS Latin American is not QMK's Windows Latin American layout. The macOS
 // keyboard type of this Corne must be ISO (with ANSI there is no key for < >).
@@ -151,6 +212,21 @@ static void draw_bitmap(const uint8_t *bitmap, uint8_t first, uint8_t height, bo
     }
 }
 
+// Restore the fixed background under old satellites, then paint the new ones.
+static void draw_satellites(uint8_t frame, bool restore) {
+    for (uint8_t i = 0; i < 3; i++) {
+        uint8_t x = pgm_read_byte(&velion_satellites[frame][i][0]);
+        uint8_t y = pgm_read_byte(&velion_satellites[frame][i][1]);
+        for (int8_t dy = -1; dy <= 1; dy++) {
+            for (int8_t dx = -1; dx <= 1; dx++) {
+                uint8_t px = x + dx, py = y + dy;
+                uint8_t bits = pgm_read_byte(&velion_static[(uint16_t)py * 4 + px / 8]);
+                oled_write_pixel(px, py, !restore || (bits & (0x80 >> (px % 8))));
+            }
+        }
+    }
+}
+
 bool oled_task_user(void) {
     static bool redraw = true;
     static uint32_t frame_timer;
@@ -162,52 +238,44 @@ bool oled_task_user(void) {
     }
     if (!is_oled_on()) { oled_on(); redraw = true; }
     if (is_keyboard_master()) {
-        static uint8_t previous_layer = 255;
-        uint8_t layer = get_highest_layer(layer_state);
-        if (redraw || previous_layer != layer) {
-            // Stretch the default font vertically, without storing another font.
-            uint8_t glyphs[32];
-            oled_set_cursor(0, 0);
-            switch (layer) {
-                case 1: oled_write_P(PSTR("NAV  "), false); break;
-                case 2: oled_write_P(PSTR("SIST "), false); break;
-                case 3: oled_write_P(PSTR("NUM  "), false); break;
-                case 4: oled_write_P(PSTR("NUMS "), false); break;
-                case 5: oled_write_P(PSTR("SIMB "), false); break;
-                default: oled_write_P(PSTR("BASE "), false); break;
-            }
-            oled_buffer_reader_t reader = oled_read_raw(0);
-            for (uint8_t x = 0; x < 32; x++) glyphs[x] = reader.current_element[x];
-            for (uint8_t x = 0; x < 32; x++) {
-                for (uint8_t y = 0; y < 8; y++) {
-                    bool on = glyphs[x] & (1 << y);
-                    oled_write_pixel(x, 2 * y, on);
-                    oled_write_pixel(x, 2 * y + 1, on);
+        static left_ui_cache_t cache;
+        static uint16_t scroll_timer;
+        uint8_t mods = get_mods();
+        uint8_t icons = ((mods & MOD_MASK_SHIFT) ? 1 : 0) | ((mods & MOD_MASK_CTRL) ? 2 : 0) |
+                        ((mods & MOD_MASK_ALT) ? 4 : 0) | ((mods & MOD_MASK_GUI) ? 8 : 0);
+        bool present = host_present();
+        if (timer_elapsed(scroll_timer) >= 800) {
+            scroll_timer = timer_read();
+            if (host_status.length > 5 && ++host_scroll >= host_status.length + 3) host_scroll = 0;
+        }
+        char marquee[5] = {' ', ' ', ' ', ' ', ' '};
+        if (present && host_status.media && host_status.length) {
+            for (uint8_t i = 0; i < 5; i++) {
+                uint8_t pos = (host_scroll + i) % (host_status.length + 3);
+                if (pos < host_status.length) {
+                    uint8_t ch = host_status.text[pos];
+                    if (ch >= 'a' && ch <= 'z') ch -= 'a' - 'A';
+                    marquee[i] = ((ch >= 32 && ch <= 90) || ch == '_') ? ch : '?';
                 }
             }
-            previous_layer = layer;
-            redraw = false;
         }
-        uint8_t mods = get_mods();
-        // Explicit rows avoid advancing twice when a five-character line wraps.
-        oled_set_cursor(0, 2); oled_write_P(PSTR("SHIFT"), mods & MOD_MASK_SHIFT);
-        oled_set_cursor(0, 3); oled_write_P(PSTR("CTRL "), mods & MOD_MASK_CTRL);
-        oled_set_cursor(0, 4); oled_write_P(PSTR("ALT  "), mods & MOD_MASK_ALT);
-        oled_set_cursor(0, 5); oled_write_P(PSTR("CMD  "), mods & MOD_MASK_GUI);
-        oled_set_cursor(0, 6); oled_write_P(PSTR("MAYUS"), host_keyboard_led_state().caps_lock);
-        oled_set_cursor(0, 7); oled_write_P(PSTR("WPM  "), false);
-        oled_set_cursor(0, 8); oled_write(get_u8_str(get_current_wpm(), ' '), false);
+        uint16_t minutes = present && (host_status.seen & 2) ? host_minutes() : 65535;
+        left_ui_render(&cache, get_highest_layer(layer_state), icons, host_keyboard_led_state().caps_lock,
+                       get_current_wpm(), present, minutes, present ? host_status.cpu : 0,
+                       present ? host_status.media : 0, marquee, redraw);
+        redraw = false;
     } else {
         if (redraw) {
             oled_clear();
             draw_bitmap(velion_static, 0, 128, false);
-            draw_bitmap(velion_orb_frames[frame], VELION_ORB_Y, VELION_ORB_H, true);
+            draw_satellites(frame, false);
             frame_timer = timer_read32();
             redraw = false;
         } else if (timer_elapsed32(frame_timer) >= VELION_FRAME_MS) {
             frame_timer = timer_read32();
+            draw_satellites(frame, true);
             frame = (frame + 1) % VELION_ANIM_FRAMES;
-            draw_bitmap(velion_orb_frames[frame], VELION_ORB_Y, VELION_ORB_H, true);
+            draw_satellites(frame, false);
         }
     }
     return false;

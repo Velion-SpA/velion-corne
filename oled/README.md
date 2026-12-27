@@ -1,49 +1,38 @@
 # Velion para el OLED derecho
 
-El diseño final combina el orbe y el divisor fino de la propuesta 3 con **VELION apilado de arriba hacia abajo**, en letras más grandes. El orbe retoma la geometría asimétrica del símbolo original: dos órbitas exteriores inclinadas, un núcleo sólido con estrella y tres satélites. Las órbitas interiores se omiten para mantener limpio el centro a 32 píxeles. Los satélites recorren los trazos en 8 fotogramas; las órbitas, el núcleo y las letras permanecen fijos. El ciclo dura 1,28 segundos (160 ms por fotograma).
+El diseño final combina el orbe y el divisor fino de la propuesta 3 con **VELION apilado de arriba hacia abajo**. Dos órbitas inclinadas, un núcleo y tres satélites forman el orbe. Los satélites recorren los trazos en 8 fotogramas de 160 ms.
 
 - [`preview_final.png`](preview_final.png): primer fotograma, ampliado 8×.
-- [`anim_preview.html`](anim_preview.html): abre este archivo en tu navegador para ver el ciclo a escala 6×; necesita [`anim_frames.png`](anim_frames.png) en la misma carpeta.
-- [`anim_frames.png`](anim_frames.png): tira con los 8 fotogramas consecutivos, ampliados 6×.
-- [`preview_all.png`](preview_all.png): las tres propuestas anteriores, para comparar.
+- [`anim_preview.html`](anim_preview.html): animación ampliada 6× (necesita [`anim_frames.png`](anim_frames.png)).
+- [`preview_all.png`](preview_all.png): las tres propuestas anteriores.
 
-El lienzo **lógico** mide 32 × 128 píxeles con `OLED_ROTATION_270`; configura esa rotación al integrar el logo. Los píxeles se muestran blanco azulado sobre negro en las vistas previas. Conviene comprobar el contraste y la orientación en el OLED físico.
+El lienzo lógico es de 32 × 128 píxeles con `OLED_ROTATION_270`. Las vistas previas muestran los píxeles blanco azulado sobre negro; comprueba el contraste y la orientación en el OLED físico.
 
 ## Regenerar
-
-Desde la raíz del repositorio ejecuta:
 
 ```sh
 python3 oled/velion_logo.py
 ```
 
-Solo necesitas Python 3 y su biblioteca estándar. El script regenera el diseño final animado, las vistas previas y las tres propuestas originales con sus headers.
+El script solo necesita Python 3 y su biblioteca estándar. Regenera los headers y las vistas previas, además de la copia de respaldo `firmware/stub/velion_anim.h`. Comprueba que los 8 fotogramas y las 8 transiciones reconstruidas sean idénticos a los bitmaps originales.
 
 ## Formato e integración QMK
 
-[`velion_anim.h`](velion_anim.h) contiene `velion_static[512]` y `velion_orb_frames[VELION_ANIM_FRAMES][VELION_ORB_H * 4]` en `PROGMEM`. La imagen fija tiene **128 filas consecutivas de 4 bytes** y deja vacía la región del orbe. Cada fotograma contiene solo las filas de esa región, desde `VELION_ORB_Y` por `VELION_ORB_H` filas. En ambos arreglos, el bit más significativo de cada byte es el píxel más a la izquierda, y 1 significa encendido. El bitmap fijo ocupa 512 bytes y los 8 fotogramas de 32 filas ocupan 1.024 bytes: **1.536 bytes en total**. No es el formato por páginas de `oled_write_raw`.
+[`velion_anim.h`](velion_anim.h) contiene en `PROGMEM` un bitmap `velion_static[512]` de 128 filas consecutivas de 4 bytes, con el bit más significativo a la izquierda. Incluye el texto, las órbitas y el núcleo. `velion_satellites[8][3][2]` guarda las coordenadas lógicas x, y del centro de cada satélite de 3 × 3 píxeles. En total son **560 bytes** de datos, frente a 1.536 antes; el cambio neto de firmware debe medirse con una compilación.
 
-Dibuja mediante coordenadas lógicas para que QMK aplique la rotación. Por ejemplo, con el header accesible desde tu keymap:
+Dibuja el bitmap fijo y los tres satélites iniciales con `oled_write_pixel`. Para avanzar, restaura los 3 × 3 píxeles de cada satélite anterior a sus valores del bitmap fijo y después dibuja los tres satélites nuevos. Así se conservan las órbitas que quedan debajo sin redibujar toda la pantalla. `firmware/velion/keymap.c` implementa este procedimiento usando coordenadas lógicas y `VELION_FRAME_MS`.
 
-```c
-#include QMK_KEYBOARD_H
-#include "velion_anim.h"
+## Pantalla izquierda
 
-// En oled_init_user: return OLED_ROTATION_270;
-static void draw_velion(uint8_t frame) {
-    frame %= VELION_ANIM_FRAMES;
-    for (uint8_t y = 0; y < 128; ++y) {
-        for (uint8_t x = 0; x < 32; ++x) {
-            uint16_t offset = (uint16_t)y * 4 + x / 8;
-            uint8_t byte = pgm_read_byte(&velion_static[offset]);
-            if (y >= VELION_ORB_Y && y < VELION_ORB_Y + VELION_ORB_H) {
-                uint16_t orb_offset = (uint16_t)(y - VELION_ORB_Y) * 4 + x / 8;
-                byte |= pgm_read_byte(&velion_orb_frames[frame][orb_offset]);
-            }
-            oled_write_pixel(x, y, (byte & (0x80u >> (x % 8))) != 0);
-        }
-    }
-}
+[`left_preview.png`](left_preview.png) muestra, de izquierda a derecha, BASE sin datos del host, NAV con ⌘, NÚMEROS con 72 WPM y SÍMBOLOS con Caps Lock. Los últimos tres ejemplos también muestran datos de host ficticios. Sin host aparece el orbe fijo, reutilizando el bitmap de la pantalla derecha; desaparece al recibir datos y vuelve tras el tiempo de espera. `FIJO` indica una capa conmutada y `HOLD` una capa mantenida. La barra de WPM alcanza el máximo a 120 WPM; la barra `C` indica CPU. Los modificadores y Caps se invierten cuando están activos. La marquesina usa cinco caracteres, pasa a mayúsculas y reemplaza los caracteres no representables por `?`.
+
+```sh
+python3 -B oled/left_ui.py
+python3 -B oled/test_host_protocol.py
 ```
 
-Llama a `draw_velion(frame)` desde la tarea OLED del lado derecho y avanza `frame` cada `VELION_FRAME_MS` milisegundos, volviendo a cero tras el último fotograma. Adapta la detección de lado y la ruta del header a tu keymap. El ejemplo dibuja también los píxeles apagados, por lo que reemplaza el lienzo lógico completo. Los headers `velion_logo_<n>.h` se conservan para las propuestas anteriores; incluye solo el que uses.
+El generador crea `firmware/velion/velion_font.h` (384 bytes para el texto y 7 para el icono ⌘) y compila temporalmente el mismo `firmware/velion/left_ui.h` utilizado por el firmware para producir la vista previa. Comprueba que los cambios incrementales coincidan con redibujos completos y que un estado inalterado no dibuje. Necesita un compilador de C disponible como `cc`, además de Python 3. El OLED físico sigue necesitando comprobación de contraste y orientación.
+
+## Datos del host por VIA
+
+Se admiten informes `id_custom_set_value` (`0x07`), canal personalizado `0x00`: hora (`0x01`, h/m/s), CPU (`0x02`, 0–100), RAM (`0x03`, 0–100), estado multimedia (`0x04`, 0/1/2), fragmento ASCII (`0x05`, offset/longitud/hasta 26 bytes) y confirmación del texto (`0x06`, longitud hasta 48). El handler deja intacto un informe válido y devuelve `0xFF` en el primer byte para uno no admitido o inválido. La RAM se recibe pero no se muestra por falta de espacio. El reloj avanza localmente y los widgets del host se ocultan tras 10 segundos sin informes válidos; VIA y los controles de luces siguen usando sus propios canales.

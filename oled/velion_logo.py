@@ -6,6 +6,7 @@ Ejecuta este archivo para regenerar las imágenes y los headers junto a él.
 """
 
 import math
+import re
 import struct
 import zlib
 from pathlib import Path
@@ -284,30 +285,44 @@ def final_orb(frame):
 
 
 def write_anim_header(path, static, orbs):
-    static_data = bitmap(static)
-    frame_data = [bitmap(orb)[ORB_Y * 4:(ORB_Y + ORB_H) * 4] for orb in orbs]
-    assert 1 <= FRAMES <= 8 and ORB_H <= 40 and FRAMES * ORB_H * 4 <= 1280
-    assert 120 <= FRAME_MS <= 200 and ORB_Y + ORB_H <= HEIGHT
-    assert not any(static_data[ORB_Y * 4:(ORB_Y + ORB_H) * 4])
-    assert all(not any(bitmap(orb)[:ORB_Y * 4] + bitmap(orb)[(ORB_Y + ORB_H) * 4:])
-               for orb in orbs)
+    # Pixels shared by all original frames can be stored once. Reconstructing
+    # the full original frames below guards this optimization against drift.
+    fixed = bytearray(bitmap(static))
+    orb_data = [bitmap(orb) for orb in orbs]
+    for i in range(len(fixed)):
+        common = 0xFF
+        for data in orb_data:
+            common &= data[i]
+        fixed[i] |= common
+    static_data = bytes(fixed)
+    positions = []
+    for frame in range(FRAMES):
+        for path_index, start in ((0, 27), (1, 34), (1, 0)):
+            orbit = ORB_PATHS[path_index]
+            x, y = orbit[(start + frame * len(orbit) // FRAMES) % len(orbit)]
+            positions.extend((15 + x, ORB_Y + 16 + y))
+    assert 1 <= FRAMES <= 8 and 120 <= FRAME_MS <= 200
 
     def rows(data):
         return "\n".join("    " + ", ".join(f"0x{b:02X}" for b in data[i:i + 16]) + ","
                          for i in range(0, len(data), 16))
 
-    total = len(static_data) + sum(map(len, frame_data))
-    frames = ",\n".join("  {\n" + rows(data) + "\n  }" for data in frame_data)
+    total = len(static_data) + len(positions)
+    position_rows = []
+    for frame in range(FRAMES):
+        pairs = positions[frame * 6:frame * 6 + 6]
+        position_rows.append("    {" + ", ".join(
+            f"{{0x{pairs[i]:02X}, 0x{pairs[i + 1]:02X}}}" for i in range(0, 6, 2)) + "},")
     path.write_text(
-        f"// Velion: 32 x 128, filas MSB primero; {total} bytes "
-        f"(512 estaticos + {total - 512} de animacion).\n"
+        f"// Velion: 32 x 128, MSB-first rows; {total} bytes "
+        f"(512 static + {len(positions)} satellite coordinates).\n"
         "#pragma once\n\n#include <stdint.h>\n\n"
         f"#define VELION_ANIM_FRAMES {FRAMES}\n#define VELION_ORB_Y {ORB_Y}\n"
         f"#define VELION_ORB_H {ORB_H}\n#define VELION_FRAME_MS {FRAME_MS}\n\n"
         "static const uint8_t PROGMEM velion_static[512] = {\n"
         + rows(static_data) + "\n};\n\n"
-        "static const uint8_t PROGMEM velion_orb_frames[VELION_ANIM_FRAMES][VELION_ORB_H * 4] = {\n"
-        + frames + "\n};\n", encoding="utf-8")
+        "static const uint8_t PROGMEM velion_satellites[VELION_ANIM_FRAMES][3][2] = {\n"
+        + "\n".join(position_rows) + "\n};\n", encoding="utf-8")
 
 
 def write_anim_html(path):
@@ -334,6 +349,45 @@ image.src = 'anim_frames.png';
 ''', encoding="utf-8")
 
 
+def verify_animation_header(path, expected):
+    """Compare the emitted static bitmap and satellite positions to every original frame."""
+    header = path.read_text(encoding="utf-8")
+    def values(name):
+        match = re.search(r"\b" + name + r"\[[^=]+?=\s*\{(.*?)\};", header, re.S)
+        assert match, f"missing {name}"
+        return [int(value, 16) for value in re.findall(r"0x([0-9A-Fa-f]{2})", match.group(1))]
+    static = values("velion_static")
+    positions = values("velion_satellites")
+    assert len(static) == 512 and len(positions) == FRAMES * 3 * 2
+    for frame in range(FRAMES):
+        actual = static.copy()
+        for i in range(3):
+            x, y = positions[frame * 6 + i * 2:frame * 6 + i * 2 + 2]
+            for dy in (-1, 0, 1):
+                for dx in (-1, 0, 1):
+                    px, py = x + dx, y + dy
+                    assert 0 <= px < WIDTH and 0 <= py < HEIGHT
+                    actual[py * 4 + px // 8] |= 0x80 >> (px % 8)
+        assert bytes(actual) == bitmap(expected[frame]), f"frame {frame} differs"
+    # Check the same restore-old, draw-new transition used on the display.
+    for frame in range(FRAMES):
+        pixels = [row[:] for row in expected[frame]]
+        for i in range(3):
+            x, y = positions[frame * 6 + i * 2:frame * 6 + i * 2 + 2]
+            for dy in (-1, 0, 1):
+                for dx in (-1, 0, 1):
+                    px, py = x + dx, y + dy
+                    pixels[py][px] = bool(static[py * 4 + px // 8] & (0x80 >> (px % 8)))
+        next_frame = (frame + 1) % FRAMES
+        for i in range(3):
+            x, y = positions[next_frame * 6 + i * 2:next_frame * 6 + i * 2 + 2]
+            for dy in (-1, 0, 1):
+                for dx in (-1, 0, 1):
+                    pixels[y + dy][x + dx] = 1
+        assert bitmap(pixels) == bitmap(expected[next_frame]), f"transition {frame} differs"
+    print(f"OK: {FRAMES} satellite frames and transitions match the original bitmaps")
+
+
 def main():
     images = candidates()
     for number, image in enumerate(images, 1):
@@ -345,6 +399,10 @@ def main():
     final = [[[a | b for a, b in zip(static_row, orb_row)]
               for static_row, orb_row in zip(static, orb)] for orb in orbs]
     write_anim_header(HERE / "velion_anim.h", static, orbs)
+    verify_animation_header(HERE / "velion_anim.h", final)
+    # build.sh uses the stub if the generated OLED asset is unavailable.
+    (HERE.parent / "firmware/stub/velion_anim.h").write_text(
+        (HERE / "velion_anim.h").read_text(encoding="utf-8"), encoding="utf-8")
     write_preview(HERE / "preview_final.png", final[:1])
     write_preview(HERE / "anim_frames.png", final, scale=6, gap=0)
     write_anim_html(HERE / "anim_preview.html")

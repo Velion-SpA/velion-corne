@@ -16,7 +16,8 @@ Made by [Velion](https://github.com/Velion-SpA) for the Corne rev1 (Pro Micro / 
 | `mockup.html` | Visual map of all six layers. Open it in a browser. |
 | `trainer/` | TypingClub-style trainer for this layout. Open `trainer/index.html`. |
 | `firmware/` | QMK keymap (`firmware/velion`) plus build and flash scripts. |
-| `oled/` | Generator and data for the animated Velion logo. |
+| `oled/` | Generators and data for the OLED artwork (animated logo, status screen, font). |
+| `host/` | macOS companion that sends the clock, CPU, RAM and now-playing track to the left OLED. |
 | `docs/upgrades.md` | Research on controller swaps, color displays and going wireless. |
 
 ## The layout
@@ -29,7 +30,7 @@ Made by [Velion](https://github.com/Velion-SpA) for the Corne rev1 (Pro Micro / 
   - Right: tap for **Sistema** (F-keys, macOS screenshots and shortcuts, media, `BOOT`), hold for **Símbolos** (brackets and signs on the left hand).
   - From Navegación or Sistema, the other middle thumb opens **Capa 3** (fixed numpad and lighting controls).
 - **Symbols for macOS:** every symbol is mapped for the macOS *Latin American* input source, which differs from the Windows layout QMK assumes.
-- **OLEDs:** the left screen shows status (layer, modifiers, Caps Lock, WPM). The right screen shows the animated Velion orb and wordmark.
+- **OLEDs:** the left screen shows the layer, modifier icons, Caps Lock and WPM with a live bar. With the companion running, it also shows the clock, CPU usage and a scrolling now-playing marquee; without it, it shows the Velion orb. The right screen shows the animated Velion orb and wordmark.
 - **Lighting:** solid Velion cyan on Base, a distinct color per layer, and brightness capped for the controller's safety.
 
 ## Typing trainer
@@ -63,6 +64,22 @@ To enter the bootloader, do one of these:
 - Double-tap the reset button on the PCB quickly. A single tap opens the bootloader for less than a second.
 
 Reconnect the halves afterwards, with USB on the **left** half.
+
+## macOS companion
+
+`host/velion_corne_host.py` feeds the left OLED over the VIA raw-HID channel:
+
+- the clock (the keyboard keeps it ticking between updates),
+- CPU and RAM usage,
+- the current track from Music or Spotify.
+
+It uses under 1 % CPU. Install it as a login agent with:
+
+```sh
+bash host/install.sh     # remove with: bash host/uninstall.sh
+```
+
+macOS asks for Automation permission the first time it reads Music or Spotify. Browser audio is not detected. See [`host/README.md`](host/README.md).
 
 ## macOS notes
 
