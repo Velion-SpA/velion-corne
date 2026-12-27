@@ -156,32 +156,24 @@ static bool dispatch(uint16_t code, bool pressed, uint8_t row, uint8_t col) {
     if (dispatch(key,false,2,1) || ups!=u+1 || last_up!=(expected)) { fprintf(stderr,"modifier release %s os %d\n",#key,os); return 21; } \
 } while (0)
 int main(void) {
-    CHECK_MOD(OS_UNSURE, KC_LGUI, KC_LGUI);
-    CHECK_MOD(OS_MACOS, KC_LCTL, KC_LCTL);
-    CHECK_MOD(OS_WINDOWS, KC_LGUI, KC_LCTL);
-    CHECK_MOD(OS_WINDOWS, KC_LCTL, KC_LGUI);
-    CHECK_MOD(OS_LINUX, KC_RGUI, KC_RCTL);
-    CHECK_MOD(OS_LINUX, KC_RCTL, KC_RGUI);
-    process_detected_host_os_user(OS_MACOS);
-    if (dispatch(KC_LGUI,true,2,1)) return 22;
-    process_detected_host_os_user(OS_WINDOWS);
-    if (dispatch(KC_LGUI,false,2,1) || last_up!=KC_LGUI) return 23;
-    if (dispatch(KC_LCTL,true,2,1) || last_down!=KC_LGUI) return 24;
-    process_detected_host_os_user(OS_MACOS);
-    if (dispatch(KC_LCTL,false,2,1) || last_up!=KC_LGUI) return 25;
+    /* The Command thumb is the GUI key on every OS: Windows key on Windows,
+       Super on Linux. Modifiers pass through untouched (no Ctrl/GUI swap). */
+    const os_variant_t mod_oses[] = {OS_UNSURE, OS_MACOS, OS_WINDOWS, OS_LINUX};
+    const uint16_t mods[] = {KC_LGUI, KC_LCTL, KC_RGUI, KC_RCTL};
+    for (int o=0;o<4;o++) for (int m=0;m<4;m++) {
+        process_detected_host_os_user(mod_oses[o]);
+        unsigned d=downs,u=ups;
+        if (!dispatch(mods[m],true,2,1) || !dispatch(mods[m],false,2,1) || downs!=d || ups!=u) { fprintf(stderr,"modifier %x rewritten on os %d\n",mods[m],o); return 20; }
+        if (keymap_config.swap_lctl_lgui || keymap_config.swap_rctl_rgui) { fprintf(stderr,"swap flag set on os %d\n",o); return 21; }
+    }
 ''' + '\n'.join(cases) + r'''
     process_detected_host_os_user(OS_UNSURE);
-    if (keymap_config.swap_lctl_lgui || keymap_config.swap_rctl_rgui) return 2;
     dispatch(SYM_AT, true, 1, 1);
     if (last_down != A(KC_Q)) return 3;
     process_detected_host_os_user(OS_WINDOWS);
-    if (!keymap_config.swap_lctl_lgui || !keymap_config.swap_rctl_rgui) return 4;
     dispatch(SYM_AT, false, 1, 1);
     if (last_up != A(KC_Q)) return 5;
-    process_detected_host_os_user(OS_LINUX);
-    if (!keymap_config.swap_lctl_lgui || !keymap_config.swap_rctl_rgui) return 6;
     process_detected_host_os_user(OS_MACOS);
-    if (keymap_config.swap_lctl_lgui || keymap_config.swap_rctl_rgui) return 7;
     if (!dispatch(0, true, 0, 0)) return 8;
     if (!wpm_keycode_kb(SYM_AT) || wpm_code != A(KC_Q)) return 9;
     if (!wpm_keycode_kb(KC_Q) || wpm_code != KC_Q) return 10;

@@ -120,7 +120,7 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
 };
 
 
-// Ignore any saved swap until OS detection has resolved.
+// Behave as macOS until OS detection resolves.
 void keyboard_post_init_user(void) {
     process_detected_host_os_user(OS_UNSURE);
 }

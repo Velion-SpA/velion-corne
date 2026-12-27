@@ -123,15 +123,14 @@ static uint8_t os_key_host;
 static uint8_t os_key_pressed[(MATRIX_ROWS * MATRIX_COLS + 3) / 4];
 
 bool process_detected_host_os_user(os_variant_t os) {
+    // The Command thumb stays KC_LGUI on every OS: it is the Windows key on
+    // Windows and Super on Linux, so modifiers are never swapped.
     os_key_host = os == OS_WINDOWS ? 1 : os == OS_LINUX ? 2 : 0;
-    keymap_config.swap_lctl_lgui = os_key_host != 0;
-    keymap_config.swap_rctl_rgui = os_key_host != 0;
     return true;
 }
 
 static bool process_os_key(uint16_t keycode, bool pressed, uint8_t row, uint8_t col) {
-    bool modifier = keycode == KC_LCTL || keycode == KC_LGUI || keycode == KC_RCTL || keycode == KC_RGUI;
-    if (!modifier && (keycode < SYM_EXLM || keycode > OSK_LAUNCH)) return true;
+    if (keycode < SYM_EXLM || keycode > OSK_LAUNCH) return true;
     uint8_t position = row * MATRIX_COLS + col;
     uint8_t shift = (position & 3) * 2;
     uint8_t *slot = &os_key_pressed[position >> 2];
@@ -139,30 +138,17 @@ static bool process_os_key(uint16_t keycode, bool pressed, uint8_t row, uint8_t 
     if (pressed) *slot = (*slot & ~(3 << shift)) | (host << shift);
     else host = (*slot >> shift) & 3;
 
-    uint16_t code = keycode;
-    if (modifier) {
-        // Release uses the press-time OS even if detection changes while held.
-        if (host) {
-            switch (keycode) {
-                case KC_LCTL: code = KC_LGUI; break;
-                case KC_LGUI: code = KC_LCTL; break;
-                case KC_RCTL: code = KC_RGUI; break;
-                case KC_RGUI: code = KC_RCTL; break;
-            }
-        }
-    } else {
-        code = pgm_read_word(&os_keymap[keycode - SYM_EXLM][host != 0]);
-        if (host == 2) {
-            switch (keycode) {
-                case OSK_REDO: code = C(S(KC_Z)); break;
-                case OSK_SHOT_AREA: case OSK_SHOT_CLIP: code = S(KC_PSCR); break;
-                case OSK_SHOT_TOOL: code = KC_PSCR; break;
-                case OSK_EMOJI: code = C(KC_DOT); break;
-                case OSK_MISSION: code = KC_LGUI; break;
-            }
+    // Release uses the press-time OS even if detection changes while held.
+    uint16_t code = pgm_read_word(&os_keymap[keycode - SYM_EXLM][host != 0]);
+    if (host == 2) {
+        switch (keycode) {
+            case OSK_REDO: code = C(S(KC_Z)); break;
+            case OSK_SHOT_AREA: case OSK_SHOT_CLIP: code = S(KC_PSCR); break;
+            case OSK_SHOT_TOOL: code = KC_PSCR; break;
+            case OSK_EMOJI: code = C(KC_DOT); break;
+            case OSK_MISSION: code = KC_LGUI; break;
         }
     }
-    // register_code16 sends the requested modifiers directly, without MAGIC.
     if (pressed) register_code16(code); else unregister_code16(code);
     return false;
 }
