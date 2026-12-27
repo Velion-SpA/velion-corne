@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Corne — diseño de capas</title>
+<style>
+  :root { --bg: #0f1115; --panel: #171a21; --line: #262b36; --text: #e8eeF0; --muted: #8b93a7; --key: #222733; --hold: #34d399; --u: 54px; --gap: 5px; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 14px/1.4 -apple-system, BlinkMacSystemFont, "SF Pro Text", sans-serif; }
+  header, main { padding: 0 40px; }
+  header { padding-top: 24px; }
+  h1 { margin: 0 0 4px; font-size: 22px; }
+  header p { margin: 0; color: var(--muted); }
+  main { padding-bottom: 50px; }
+  .flow { margin-top: 18px; padding: 12px 16px; background: var(--panel); border: 1px solid var(--line); border-radius: 12px; }
+  .flow h2 { margin: 0 0 7px; font-size: 14px; }
+  .flow p { margin: 5px 0; color: var(--muted); }
+  .chip { display: inline-block; padding: 2px 7px; border: 1px solid; border-radius: 999px; color: var(--text); white-space: nowrap; }
+  .legend { display: flex; flex-wrap: wrap; gap: 8px 18px; color: var(--muted); margin: 12px 0; font-size: 12px; }
+  .legend span::before { content: ""; display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; background: var(--c); border: 1px dashed var(--b, transparent); }
+  .group-title { margin: 22px 0 0; font-size: 16px; color: var(--muted); }
+  .layer { background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 18px 24px 20px; margin-top: 14px; overflow-x: auto; }
+  .layer h2 { margin: 0 0 3px; font-size: 16px; display: flex; align-items: center; gap: 10px; }
+  .dot { width: 10px; height: 10px; flex: none; border-radius: 50%; }
+  .sub, .access { color: var(--muted); margin: 0; }
+  .access { margin: 3px 0 12px; font-size: 12px; }
+  .access strong { color: var(--text); }
+  .board { position: relative; }
+  .key { position: absolute; border-radius: 8px; background: var(--key); border: 1px solid #2f3646; box-shadow: inset 0 -3px 0 rgba(0,0,0,.35); display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 2px; overflow: hidden; }
+  .key .m { max-width: 100%; font-size: 15px; font-weight: 600; line-height: 1.05; overflow-wrap: anywhere; }
+  .key .m.small { font-size: 10px; }
+  .key .m.tiny { font-size: 8px; }
+  .key .h, .key .detail { font-size: 8px; line-height: 1.05; margin-top: 2px; font-weight: 600; }
+  .key .h { color: var(--hold); }
+  .key .detail { color: #a8b7ce; }
+  .key.trns { background: transparent; border-style: dashed; border-color: #313847; box-shadow: none; }
+  .key.trns .m { color: #596174; font-weight: 500; }
+  .key.blank { background: transparent; border-color: #1f242e; box-shadow: none; }
+  .key.lay { color: #0f1115; border: none; }
+  .key.lay .m { font-size: 10px; }
+  .key.lay .h { color: #064e3b; }
+  .info { position: absolute; top: 1px; right: 3px; font-size: 10px; line-height: 1; color: #a8b7ce; cursor: help; }
+  .oled { position: absolute; background: #050608; border: 6px solid #1d212b; border-radius: 6px; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+  .oled .txt { color: #cfe8ff; font: 600 9px/1.2 ui-monospace, Menlo, monospace; text-align: center; white-space: pre-line; overflow-wrap: anywhere; }
+  .oled .txt.long { font-size: 6px; }
+  .oled .logo { font-size: 11px; line-height: 1.12; }
+  @media (max-width: 700px) { header, main { padding-left: 16px; padding-right: 16px; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>Corne — diseño de capas</h1>
+  <p>Forma del Corne: 3 × 6 teclas y 3 pulgares por lado. Las pantallas están en el borde interior, sobre los pulgares grandes.</p>
+</header>
+<main>
+  <div class="flow" id="flow"><h2>Cómo navegar entre capas</h2></div>
+  <div class="legend">
+    <span style="--c:#34d399">verde = función al mantener</span>
+    <span style="--c:transparent;--b:#596174">borde discontinuo = tecla de Base</span>
+    <span style="--c:#38bdf8">color de relleno = capa de destino</span>
+    <span style="--c:transparent;--b:#1f242e">vacía = sin función</span>
+    <span style="--c:#222733">ⓘ = explicación al pasar el cursor</span>
+  </div>
+  <div id="layers"></div>
+</main>
+<script src="layout.js"></script>
+<script>
+// The positions describe the physical Corne, not the assignments of its keys.
+const { layers } = window.CORNE_LAYOUT;
+const base = layers.find(layer => layer.access.type === "default");
+const holds = layers.filter(layer => layer.access.type === "hold");
+const toggles = layers.filter(layer => layer.access.type === "toggle");
+const colY = [0.3, 0.3, 0.1, 0, 0.1, 0.2];
+const split = 1.6;
+const unit = 54;
+const gap = 5;
+
+function shortName(layer) {
+  return layer.name.split(" — ")[0].replace(" (mantener)", "");
+}
+function chip(layer) {
+  const element = document.createElement("span");
+  element.className = "chip";
+  element.style.borderColor = layer.color;
+  element.textContent = shortName(layer);
+  return element;
+}
+function addText(parent, text) { parent.appendChild(document.createTextNode(text)); }
+
+// Derive the toggle diagram from the same thumb keys used on the boards.
+const flow = document.getElementById("flow");
+for (const source of [base, ...toggles]) {
+  const transitions = source.th.map((key, index) => ({ key, index }))
+    .filter(({ key }) => key && key.kind === "layer" && Number.isInteger(key.tap));
+  const line = document.createElement("p");
+  line.appendChild(chip(source));
+  for (const { key, index } of transitions) {
+    addText(line, ` → toca pulgar medio ${index < 3 ? "izquierdo" : "derecho"} → `);
+    line.appendChild(chip(layers[key.tap]));
+    if (key !== transitions[transitions.length - 1].key) addText(line, " · ");
+  }
+  flow.appendChild(line);
+}
+const holdLine = document.createElement("p");
+addText(holdLine, "Al mantener: ");
+holds.forEach((layer, index) => {
+  if (index) addText(holdLine, " · ");
+  holdLine.appendChild(chip(layer));
+  addText(holdLine, `: ${layer.access.note}`);
+});
+flow.appendChild(holdLine);
+
+function geometry() {
+  const keys = [];
+  for (let row = 0; row < 3; row++) {
+    for (let col = 0; col < 6; col++) keys.push({ x: col, y: colY[col] + row, row: `r${row}`, index: col });
+    for (let col = 0; col < 6; col++) keys.push({ x: 9 + col + split, y: colY[5 - col] + row, row: `r${row}`, index: 6 + col });
+  }
+  [{ x: 4, y: 3.7 }, { x: 5, y: 3.7 }, { x: 6, y: 3.2, h: 1.5 }, { x: 8 + split, y: 3.2, h: 1.5 }, { x: 9 + split, y: 3.7 }, { x: 10 + split, y: 3.7 }]
+    .forEach((position, index) => keys.push({ ...position, row: "th", index }));
+  return keys;
+}
+function keyLabel(key) { return typeof key === "string" ? key : key.label; }
+function tooltip(key) {
+  if (key.kind === "boot") return "BOOT pone el teclado en modo carga de firmware; solo se usa al instalar un firmware nuevo. Si la tocas sin querer, el teclado deja de responder unos 8 segundos y vuelve solo.";
+  if (key.kind !== "rgb") return "";
+  if (key.label.startsWith("Luces")) return "Enciende o apaga las luces del teclado.";
+  if (key.label.startsWith("Efecto")) return "Cambia la animación: fija, respiración, arcoíris o reactiva al tipear.";
+  if (key.label.startsWith("Color")) return "Cambia el color o tono girando por la rueda de colores.";
+  if (key.label.startsWith("Satur.")) return "Ajusta la saturación: qué tan vivo es el color frente al blanco.";
+  if (key.label.startsWith("Brillo")) return "Ajusta el brillo de las luces.";
+  if (key.label.startsWith("Veloc.")) return "Ajusta la velocidad de la animación.";
+  return "Control de las luces del teclado.";
+}
+function addLabel(parent, className, text) {
+  const label = document.createElement("div");
+  label.className = className;
+  label.textContent = text;
+  parent.appendChild(label);
+}
+function renderKey(layer, position) {
+  const key = layer[position.row][position.index];
+  const transparent = key === null;
+  const shown = transparent ? base[position.row][position.index] : key;
+  const element = document.createElement("div");
+  element.className = "key";
+  element.style.left = `${position.x * unit}px`;
+  element.style.top = `${position.y * unit}px`;
+  element.style.width = `${unit - gap}px`;
+  element.style.height = `${(position.h || 1) * unit - gap}px`;
+  if (transparent) element.classList.add("trns");
+  if (key === "") element.classList.add("blank");
+  if (key === "") return element;
+
+  const label = keyLabel(shown);
+  const size = label.length > 13 ? " tiny" : label.length > 4 ? " small" : "";
+  if (!transparent && typeof key === "object" && key.kind === "layer") {
+    element.classList.add("lay");
+    element.style.background = key.held ? layer.color : layers[key.tap].color;
+  }
+  addLabel(element, `m${size}`, label);
+  if (!transparent && typeof key === "object") {
+    if (key.held) addLabel(element, "h", "manteniendo");
+    else if (key.hold) addLabel(element, "h", `mantener: ${key.hold}`);
+    if (key.combo) addLabel(element, "detail", key.combo);
+    if (key.dead) addLabel(element, "detail", "tilde");
+    const explanation = tooltip(key);
+    if (explanation) {
+      const info = document.createElement("span");
+      info.className = "info";
+      info.textContent = "ⓘ";
+      info.title = explanation;
+      info.setAttribute("aria-label", explanation);
+      element.appendChild(info);
+    }
+  }
+  return element;
+}
+function renderOled(board, x, text, logo = false) {
+  const oled = document.createElement("div");
+  oled.className = "oled";
+  oled.style.left = `${x * unit}px`;
+  oled.style.top = `${0.05 * unit}px`;
+  oled.style.width = `${0.9 * unit}px`;
+  oled.style.height = `${3 * unit}px`;
+  addLabel(oled, `txt${logo ? " logo" : text.length > 6 ? " long" : ""}`, text);
+  board.appendChild(oled);
+}
+function renderLayer(layer) {
+  const section = document.createElement("section");
+  section.className = "layer";
+  const heading = document.createElement("h2");
+  const dot = document.createElement("span");
+  dot.className = "dot";
+  dot.style.background = layer.color;
+  heading.appendChild(dot);
+  addText(heading, layer.name);
+  section.appendChild(heading);
+  addLabel(section, "sub", layer.description);
+  const access = document.createElement("p");
+  access.className = "access";
+  const prefix = document.createElement("strong");
+  prefix.textContent = "Acceso: ";
+  access.appendChild(prefix);
+  addText(access, layer.access.note || "Capa predeterminada al encender el teclado.");
+  section.appendChild(access);
+  const board = document.createElement("div");
+  board.className = "board";
+  board.style.width = `${(15 + split) * unit}px`;
+  board.style.height = `${4.8 * unit}px`;
+  geometry().forEach(position => board.appendChild(renderKey(layer, position)));
+  renderOled(board, 6.05, shortName(layer).toUpperCase());
+  renderOled(board, 8.05 + split, "◉\nV\nE\nL\nI\nO\nN", true);
+  section.appendChild(board);
+  return section;
+}
+const container = document.getElementById("layers");
+container.appendChild(renderLayer(base));
+for (const [title, group] of [["Al mantener", holds], ["Al tocar (alternar)", toggles]]) {
+  const heading = document.createElement("h2");
+  heading.className = "group-title";
+  heading.textContent = title;
+  container.appendChild(heading);
+  group.forEach(layer => container.appendChild(renderLayer(layer)));
+}
+</script>
+</body>
+</html>
