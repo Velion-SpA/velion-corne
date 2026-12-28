@@ -44,19 +44,32 @@ hex="$qmk_dir/crkbd_rev1_velion.hex"
 
 # Wait only for a NEW Caterina serial port (QMK's generic loop accepts any new
 # /dev/tty*, which can be a terminal pseudo-tty and makes avrdude fail).
+# A single reset tap opens the bootloader for under a second: if the port
+# vanishes before avrdude opens it, keep waiting for the next attempt.
 shopt -s nullglob
-before=" $(echo /dev/cu.usbmodem*) "
 echo "Waiting for the Caterina bootloader - double-tap reset or press BOOT now (Ctrl+C to cancel)"
-port=""
-while [[ -z "$port" ]]; do
-    sleep 0.2
-    for candidate in /dev/cu.usbmodem*; do
-        [[ "$before" == *" $candidate "* ]] || { port="$candidate"; break; }
+while true; do
+    before=" $(echo /dev/cu.usbmodem*) "
+    port=""
+    while [[ -z "$port" ]]; do
+        sleep 0.1
+        for candidate in /dev/cu.usbmodem*; do
+            [[ "$before" == *" $candidate "* ]] || { port="$candidate"; break; }
+        done
+        # Ports that disappeared must count as new if they come back.
+        [[ -n "$port" ]] || before=" $(echo /dev/cu.usbmodem*) "
     done
+    echo "Bootloader port: $port"
+    sleep 0.2
+    if avrdude -p atmega32u4 -c avr109 -P "$port" -U "flash:w:$hex:i"; then
+        break
+    fi
+    if [[ -e "$port" ]]; then
+        echo "avrdude failed with the bootloader still open" >&2
+        exit 1
+    fi
+    echo "The bootloader closed before flashing; double-tap reset again (quickly)."
 done
-echo "Bootloader port: $port"
-sleep 0.5
-avrdude -p atmega32u4 -c avr109 -P "$port" -U "flash:w:$hex:i"
 
 # Wait for the flashed keyboard's VIA raw-HID interface to return after USB re-enumeration.
 "$python_bin" "${python_args[@]}" - "$reset_script" <<'PY'
