@@ -170,19 +170,24 @@ class ScheduleTests(unittest.TestCase):
         for value in (2, 3):
             self.assertEqual([t for t, report in sent if report[3] == value],
                              [0, 2, 4, 6, 8, 10, 12])
-        media = [host.packet(5, b'\x00\x05A - B'), host.packet(6, b'\x05'),
-                 host.packet(4, b'\x01')]
-        for t in (0, 5, 10):
-            self.assertEqual([report for when, report in sent if when == t and report[3] in (4, 5, 6)], media)
+        # The text goes once; heartbeats refresh only the state so the OLED
+        # marquee is not restarted every 5 s.
+        full = [host.packet(5, b'\x00\x05A - B'), host.packet(6, b'\x05'), host.packet(4, b'\x01')]
+        self.assertEqual([report for when, report in sent if when == 0 and report[3] in (4, 5, 6)], full)
+        for t in (5, 10):
+            self.assertEqual([report for when, report in sent if when == t and report[3] in (4, 5, 6)],
+                             [host.packet(4, b'\x01')])
         self.assertEqual([t for t, report in sent if report[3] == 4], [0, 5, 10])
         self.assertEqual(provider.polls, [0, 3, 6, 9, 12])
         self.assertEqual(provider.samples, [0, 2, 4, 6, 8, 10, 12])
 
     def test_no_media_is_retransmitted(self):
         _, sent = self.run_schedule([(0, '')])
-        for t in (0, 5, 10):
+        self.assertEqual([report for when, report in sent if when == 0 and report[3] in (4, 5, 6)],
+                         [host.packet(6, b'\x00'), host.packet(4, b'\x00')])
+        for t in (5, 10):
             self.assertEqual([report for when, report in sent if when == t and report[3] in (4, 5, 6)],
-                             [host.packet(6, b'\x00'), host.packet(4, b'\x00')])
+                             [host.packet(4, b'\x00')])
 
     def test_failed_write_retries_complete_snapshot(self):
         _, sent = self.run_schedule([(1, 'A - B')], fail_at=5)
@@ -202,7 +207,8 @@ class ScheduleTests(unittest.TestCase):
         states = [(t, report[4]) for t, report in sent if report[3] == 4]
         self.assertEqual(states, [(0, 1), (5, 1), (6, 2), (11, 2)])
         self.assertIn((6, host.packet(5, b'\x00\x05C - D')), sent)
-        self.assertIn((11, host.packet(5, b'\x00\x05C - D')), sent)
+        self.assertNotIn((11, host.packet(5, b'\x00\x05C - D')), sent)
+        self.assertEqual([t for t, report in sent if report[3] == 6], [0, 6])
         self.assertEqual(provider.polls, [0, 3, 6, 9, 12])
 
 
@@ -244,9 +250,19 @@ class PlatformTests(unittest.TestCase):
         self.assertEqual(host.parse_playerctl(''), (0, ''))
         self.assertEqual(host.parse_playerctl('Stopped|A - B'), (0, ''))
 
+    def test_macos_media_sends_only_the_track_name(self):
+        def run(args, **kwargs):
+            if args[0] == 'pgrep':
+                return mock.Mock(returncode=0 if args[-1] == 'Music' else 1)
+            self.assertIn('name of current track', args[-1])
+            self.assertNotIn('artist', args[-1])
+            return mock.Mock(returncode=0, stdout='playing\nCancion\n', stderr='')
+        with mock.patch.object(host.subprocess, 'run', side_effect=run):
+            self.assertEqual(host.media(), (1, 'Cancion'))
+
     def test_windows_media_parsing(self):
-        self.assertEqual(host.parse_windows_media({'status': 'Playing', 'artist': 'A', 'title': 'B'}), (1, 'A - B'))
-        self.assertEqual(host.parse_windows_media({'status': 'Paused', 'artist': 'A', 'title': 'B'}), (2, 'A - B'))
+        self.assertEqual(host.parse_windows_media({'status': 'Playing', 'artist': 'A', 'title': 'B'}), (1, 'B'))
+        self.assertEqual(host.parse_windows_media({'status': 'Paused', 'artist': 'A', 'title': 'B'}), (2, 'B'))
         self.assertEqual(host.parse_windows_media(None), (0, ''))
         self.assertEqual(host.parse_windows_media({'status': 'Stopped'}), (0, ''))
 
@@ -255,12 +271,12 @@ class PlatformTests(unittest.TestCase):
         provider.manager = None
         with mock.patch.object(host.subprocess, 'run', return_value=mock.Mock(
                 returncode=0, stdout='{"status":"Playing","artist":"A","title":"B"}')) as run:
-            self.assertEqual(provider.media(), (1, 'A - B'))
+            self.assertEqual(provider.media(), (1, 'B'))
             self.assertEqual(run.call_args.kwargs['timeout'], 2)
         async def winrt():
             return {'status': 'Paused', 'artist': 'X', 'title': 'Y'}
         provider.manager, provider.media_thread, provider.winrt_media = object(), None, winrt
-        self.assertEqual(provider.media(), (2, 'X - Y'))
+        self.assertEqual(provider.media(), (2, 'Y'))
         provider.manager = None
         with mock.patch.object(host.subprocess, 'run', side_effect=FileNotFoundError):
             self.assertEqual(provider.media(), (0, ''))
@@ -268,8 +284,9 @@ class PlatformTests(unittest.TestCase):
     def test_linux_media_subprocess(self):
         provider = host.LinuxProvider.__new__(host.LinuxProvider)
         with mock.patch.object(host.subprocess, 'run', return_value=mock.Mock(
-                returncode=0, stdout='Playing|A - B')) as run:
-            self.assertEqual(provider.media(), (1, 'A - B'))
+                returncode=0, stdout='Playing|B')) as run:
+            self.assertEqual(provider.media(), (1, 'B'))
+            self.assertEqual(run.call_args.args[0][-1], '{{status}}|{{title}}')
             self.assertEqual(run.call_args.kwargs['timeout'], 2)
         with mock.patch.object(host.subprocess, 'run', side_effect=FileNotFoundError):
             self.assertEqual(provider.media(), (0, ''))

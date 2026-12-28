@@ -83,7 +83,7 @@ def media():
             script = ('tell application "' + app + '"\n'
                       'set s to player state as text\n'
                       'if s is "playing" or s is "paused" then\n'
-                      'return s & linefeed & (artist of current track as text) & " - " & (name of current track as text)\n'
+                      'return s & linefeed & (name of current track as text)\n'
                       'end if\nreturn "stopped"\nend tell')
             result = subprocess.run(['osascript', '-e', script], capture_output=True,
                                     text=True, timeout=3)
@@ -164,7 +164,7 @@ class LinuxProvider:
     def media(self):
         try:
             result = subprocess.run(['playerctl', 'metadata', '--format',
-                                     '{{status}}|{{artist}} - {{title}}'],
+                                     '{{status}}|{{title}}'],
                                     capture_output=True, text=True, timeout=2)
             return parse_playerctl(result.stdout) if result.returncode == 0 else (0, '')
         except (OSError, subprocess.TimeoutExpired):
@@ -191,7 +191,7 @@ def parse_windows_media(data):
     state = str(data.get('status', '')).lower()
     if state not in ('playing', 'paused'):
         return 0, ''
-    return (1 if state == 'playing' else 2), f"{data.get('artist') or ''} - {data.get('title') or ''}"
+    return (1 if state == 'playing' else 2), str(data.get('title') or '')
 
 
 # WinRT's asynchronous operations are converted to .NET Tasks for PowerShell 5.1.
@@ -447,7 +447,10 @@ def main():
                         LOG.info('media: %s', current_media)
             send_media = current_media != last_media or now >= next_media_send
             if send_media:
-                reports.extend(media_packets(current_media[1]))
+                # Text only when the track changes: every text commit restarts the
+                # OLED marquee, so the 5 s heartbeat refreshes just the state.
+                if last_media is None or current_media[1] != last_media[1]:
+                    reports.extend(media_packets(current_media[1]))
                 reports.append(packet(4, bytes([current_media[0]])))
             success = all(client.send(report) for report in reports)
             if not success:
