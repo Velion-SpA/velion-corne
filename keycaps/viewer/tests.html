@@ -1,0 +1,60 @@
+<!doctype html><html lang="es"><meta charset="utf-8"><title>Pruebas del visor</title><body><pre id="results">Ejecutando…</pre><script type="module">
+import * as viewerState from './state.js';
+const {encodeHash, decodeHash, parseManifest, fallbackManifest} = viewerState;
+const tests = [];
+function test(name, fn) { try { fn(); tests.push(`PASS ${name}`); } catch (error) { tests.push(`FAIL ${name}: ${error.message}`); } }
+function assert(value, message) { if (!value) throw Error(message); }
+test('hash conserva configuración personalizada', () => { const state = {preset:'custom', zones:{alpha:{profile:'sa', color:'#123456'}}, lights:true}; assert(JSON.stringify(decodeHash(encodeHash(state))) === JSON.stringify(state), 'no coincide'); });
+test('hash de preset y vista', () => { const state = decodeHash('#preset=artesanal&view=kit'); assert(state.preset === 'artesanal' && state.view === 'kit', 'no interpreta parámetros'); });
+test('hash inválido no falla', () => { assert(typeof decodeHash('#config=%7Bmal') === 'object', 'debe recuperar'); });
+test('manifest ausente usa 42 posiciones y zonas', () => { const m = parseManifest(null); assert(m.positions.length === 42 && m.positions.filter(p=>p.zone==='alpha').length===30 && m.positions.filter(p=>p.zone==='edge').length===6 && m.positions.filter(p=>p.zone==='thumb').length===6, 'distribución incorrecta'); });
+test('manifest completo conserva datos', () => { const m = fallbackManifest(); m.models.push({id:'ejemplo',body:'x.stl'}); assert(parseManifest(m).models[0].body === 'x.stl', 'modelo perdido'); });
+test('manifest parcial mantiene fallback de posiciones', () => { assert(parseManifest({profiles:[]}).positions.length===42, 'sin posiciones'); });
+test('catálogo completo con descripciones y variantes S11', () => {
+  const presets=viewerState.PRESETS;
+  assert(presets.length===8 && presets.every(p=>p.name && p.description), 'deben existir ocho descripciones');
+  assert(presets.map(p=>p.name).join('|')==='Velion núcleo|Órbita continua|Ergonómica Velion|Esculpida clásica|Artesanal|Gradiente|Aprendizaje|Seda minimal', 'orden o nombres incorrectos');
+  const m=fallbackManifest(), artesanal=viewerState.makePreset('artesanal',m), clasica=viewerState.makePreset('clasica',m), aprendizaje=viewerState.makePreset('aprendizaje',m), seda=viewerState.makePreset('seda',m);
+  assert(artesanal.zones.alpha.profile==='dsa' && artesanal.zones.edge.legend==='v' && artesanal.zones.thumb.finish==='marble', 'artesanal incorrecto');
+  assert(clasica.zones.alpha.profile==='sa' && clasica.zones.thumb.legend==='orb', 'clásica incorrecta');
+  assert(aprendizaje.zones.alpha.legend==='letter' && aprendizaje.frontLegends===true, 'aprendizaje incorrecto');
+  assert(seda.zones.alpha.finish==='silk' && seda.zones.edge.finish==='silk' && seda.zones.alpha.color===seda.zones.edge.color && seda.zones.edge.legendColor===seda.zones.edge.color, 'seda incorrecta');
+});
+test('ergonómica prefiere klp, luego mugika y luego low', () => {
+  const m=fallbackManifest();
+  assert(viewerState.makePreset('ergonomica',m).zones.alpha.profile==='low', 'fallback low');
+  m.profiles.push({id:'mugika'}); assert(viewerState.makePreset('ergonomica',m).zones.alpha.profile==='mugika', 'fallback mugika');
+  m.profiles.push({id:'klp'}); assert(viewerState.makePreset('ergonomica',m).zones.alpha.profile==='klp', 'preferencia klp');
+  m.profiles.find(p=>p.id==='klp').unavailable=true; assert(viewerState.makePreset('ergonomica',m).zones.alpha.profile==='mugika', 'klp no disponible');
+});
+test('comparación acepta entre dos y cuatro presets distintos', () => {
+  assert(viewerState.normalizeCompare(['velion','orbita','seda','clasica','gradiente']).join(',')==='velion,orbita,seda,clasica', 'límite superior');
+  assert(viewerState.normalizeCompare(['seda','seda','inválido']).length>=2, 'límite inferior');
+});
+test('leyendas frontales consultan las capas de mantener', () => {
+  const layout={layers:[{},{},{},{},{r0:[null,null,null,null,null,null,'7']},{r0:[null,'!']}]};
+  assert(viewerState.frontLegend(layout,{side:'L',col:1,row:'r1'})==='!', 'símbolos a la izquierda');
+  assert(viewerState.frontLegend(layout,{side:'R',col:0,row:'r1'})==='7', 'números a la derecha');
+  assert(viewerState.frontLegend(layout,{side:'L',col:0,row:'r1'})==='', 'transparente debe quedar vacío');
+});
+async function testAsync(name, fn) { try { await fn(); tests.push(`PASS ${name}`); } catch (error) { tests.push(`FAIL ${name}: ${error.message}`); } }
+await testAsync('manifest local presente combina perfiles y rutas sin alterar los públicos', async () => {
+  const publicManifest = fallbackManifest();
+  const local = {profiles:[{id:'klp',name:'KLP',local_only:true,source:{model:'Lame',author:'Autor',license:'CC BY-SA',url:'https://example.org'}}], models:[{id:'klp-1u-any',profile:'klp',body:'bodies/cap.stl'}], legends:[{profile:'klp',file:'legends/inlay.stl',body:'legends/body.stl'}]};
+  const calls = [];
+  const result = await viewerState.loadManifests(async url => { calls.push(url); return {ok:true,json:async()=>url.endsWith('manifest.local.json')?local:publicManifest}; });
+  assert(calls.join(',') === '../models/manifest.json,../models/upstream/manifest.local.json', 'rutas solicitadas incorrectas');
+  assert(result.profiles.some(p=>p.id==='flat') && result.profiles.some(p=>p.id==='klp' && p.source.author==='Autor'), 'perfiles o atribución perdidos');
+  assert(result.models.find(m=>m.profile==='klp').body === 'upstream/bodies/cap.stl', 'ruta del cuerpo incorrecta');
+  assert(result.legends.find(l=>l.profile==='klp').file === 'upstream/legends/inlay.stl' && result.legends.find(l=>l.profile==='klp').body === 'upstream/legends/body.stl', 'rutas de leyendas incorrectas');
+  assert(local.models[0].body === 'bodies/cap.stl', 'mutó el manifiesto local');
+});
+await testAsync('manifest local ausente deshabilita upstream y conserva el público', async () => {
+  const publicManifest = fallbackManifest();
+  const result = await viewerState.loadManifests(async url => url.endsWith('manifest.local.json') ? {ok:false,status:404} : {ok:true,json:async()=>publicManifest});
+  assert(result.profiles.some(p=>p.id==='flat' && !p.unavailable), 'perfil público perdido');
+  assert(['klp','mugika','simplemx'].every(id=>result.profiles.some(p=>p.id===id && p.unavailable)), 'faltan perfiles locales deshabilitados');
+  assert(result.models.length===0 && result.positions.length===42, 'cambió el manifiesto público');
+});
+document.querySelector('#results').textContent = tests.join('\n') + `\n${tests.filter(t=>t.startsWith('PASS')).length}/${tests.length} aprobadas`;
+</script></body></html>

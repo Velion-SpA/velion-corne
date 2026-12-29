@@ -9,3 +9,6 @@ oled/*.h
 trainer/e2e
 trainer/tests.html
 trainer/tests.js
+keycaps/upstream
+keycaps/models/upstream
+keycaps/gen
