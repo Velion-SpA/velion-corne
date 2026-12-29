@@ -56,5 +56,44 @@ await testAsync('manifest local ausente deshabilita upstream y conserva el públ
   assert(['klp','mugika','simplemx'].every(id=>result.profiles.some(p=>p.id===id && p.unavailable)), 'faltan perfiles locales deshabilitados');
   assert(result.models.length===0 && result.positions.length===42, 'cambió el manifiesto público');
 });
+const variants = [
+  {id:'normal-scaled',profile:'klp',size:'1u',row:'r2',footprint:'scaled'},
+  {id:'normal-original',profile:'klp',size:'1u',row:'r2',footprint:'original'},
+  {id:'home-scaled',profile:'klp',size:'1u',row:'r2',footprint:'scaled',variant_role:'homing',keys:['L1-4','R1-1']},
+  {id:'home-original',profile:'klp',size:'1u',row:'r2',footprint:'original',variant_role:'homing',keys:['L1-4','R1-1']},
+  {id:'thumb-scaled',profile:'klp',size:'1u',row:'thumb',footprint:'scaled'},
+  {id:'saddle-scaled',profile:'klp',size:'1u',row:'thumb',footprint:'scaled',variant_role:'saddle'},
+  {id:'mugika-thumb',profile:'mugika',size:'1u',row:'thumb',footprint:'scaled'},
+  {id:'public',profile:'dsa',size:'1u',row:'any'}
+];
+const findVariant = (p, profile, thumb='normal', size='scaled') => viewerState.selectModel({models:variants},p,profile,thumb,size)?.id;
+test('F y J usan homing y otras teclas conservan normal', () => {
+  for(const key of ['L1-4','R1-1']) assert(findVariant({key,size:'1u',row:'r2'},'klp','normal','original')==='home-original',key);
+  assert(findVariant({key:'L1-3',size:'1u',row:'r2'},'klp')==='normal-scaled','tecla normal');
+});
+test('pulgar sin Saddle vuelve a normal', () => {
+  const p={key:'L3-0',size:'1u',row:'thumb'};
+  assert(findVariant(p,'klp','saddle')==='saddle-scaled','saddle');
+  assert(findVariant(p,'mugika','saddle')==='mugika-thumb','fallback mugika');
+});
+test('tamaño original ausente vuelve a escalado', () => {
+  assert(findVariant({key:'L3-0',size:'1u',row:'thumb'},'klp','saddle','original')==='saddle-scaled','fallback escalado');
+  assert(findVariant({key:'L1-3',size:'1u',row:'r2'},'dsa','normal','original')==='public','perfil público');
+});
+test('leyenda y cuerpo corresponden al modelo exacto', () => {
+  const p={key:'L1-4',size:'1u',row:'r2'}, model={id:'home-original',local_only:true};
+  const common={profile:'klp',size:'1u',row:'r2',legend:'letter',key:p.key};
+  const m={legends:[{...common,model_id:'normal-scaled',body:'incorrecto.stl'}, {...common,model_id:model.id,body:'correcto.stl'}]};
+  assert(viewerState.selectLegend(m,p,'klp','letter',model)?.body==='correcto.stl','leyenda variante incorrecta');
+  assert(!viewerState.selectLegend({legends:[m.legends[0]]},p,'klp','letter',model),'no debe usar otra variante');
+  const publicModel={id:'public'}, publicLegend={...common,profile:'dsa',row:'any',body:'publico.stl'};
+  assert(viewerState.selectLegend({legends:[publicLegend]},p,'dsa','letter',publicModel)?.body==='publico.stl','leyenda pública');
+});
+test('hash conserva variantes por zona y tamaño global', () => {
+  const value={preset:'custom',size:'original',zones:{thumb:{thumbVariant:'saddle-tilted'},alpha:{thumbVariant:'normal'}}};
+  assert(JSON.stringify(decodeHash(encodeHash(value)))===JSON.stringify(value),'round-trip');
+  const simple=decodeHash('#preset=ergonomica&thumb=saddle&size=original');
+  assert(simple.zones?.thumb?.thumbVariant==='saddle' && simple.size==='original','parámetros simples');
+});
 document.querySelector('#results').textContent = tests.join('\n') + `\n${tests.filter(t=>t.startsWith('PASS')).length}/${tests.length} aprobadas`;
 </script></body></html>

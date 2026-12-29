@@ -15,7 +15,7 @@ export const PRESETS = [
   {id:'seda',name:'Seda minimal',description:'Un solo color sedoso con logos tono sobre tono.'}
 ];
 export function makePreset(id, manifest) {
-  const base={profile:'dsa',color:'#000000',finish:'matte',legend:'none',legendColor:'#00e5ff',lit:false};
+  const base={profile:'dsa',color:'#000000',finish:'matte',legend:'none',legendColor:'#00e5ff',lit:false,thumbVariant:'normal'};
   const accent={...base,profile:'flat',legend:'orb',lit:true};
   const zones={alpha:{...base},edge:{...accent},thumb:{...accent,legend:'v'}};
   if(id==='orbita') { for(const z of Object.values(zones)) Object.assign(z,{profile:'dsa',legend:'orbit',lit:true}); zones.alpha.legend='none'; }
@@ -25,7 +25,7 @@ export function makePreset(id, manifest) {
   if(id==='gradiente') for(const z of Object.values(zones)) Object.assign(z,{profile:'dsa',legend:'none'});
   if(id==='aprendizaje') { Object.assign(zones.alpha,{color:'#26363c',legend:'letter',legendColor:'#f2f8f3'}); for(const z of [zones.edge,zones.thumb]) Object.assign(z,{color:'#19444c',legend:'none',lit:false}); }
   if(id==='seda') for(const z of Object.values(zones)) Object.assign(z,{profile:'dsa',color:'#4f7380',finish:'silk',legend:'orb',legendColor:'#4f7380',lit:false});
-  return {preset:id,zones,lights:true,lightColor:'#00e5ff',intensity:1,frontLegends:id==='aprendizaje',view:'editor'};
+  return {preset:id,zones,size:'scaled',lights:true,lightColor:'#00e5ff',intensity:1,frontLegends:id==='aprendizaje',view:'editor'};
 }
 export function normalizeCompare(ids) {
   const list=[]; for(const id of Array.isArray(ids)?ids:[]) if(PRESETS.some(p=>p.id===id)&&!list.includes(id)&&list.length<4)list.push(id);
@@ -55,11 +55,32 @@ export async function loadManifests(fetcher=fetch) {
   for(const p of upstreamDefaults) if(!manifest.profiles.some(x=>x.id===p.id))manifest.profiles.push({...p,local_only:true,unavailable:true});
   return manifest;
 }
+// Prefer the requested shape, then its scaled footprint, without selecting a
+// different role or a homing model intended for another key.
+export function selectModel(manifest, p, profile, thumbVariant='normal', footprint='scaled') {
+  const candidates=manifest.models.filter(m=>m.profile===profile&&m.size===p.size&&(m.row===p.row||m.row==='any'));
+  const homing=candidates.some(m=>m.variant_role==='homing'&&m.keys?.includes(p.key));
+  const roles=homing?['homing',null]:p.row==='thumb'&&thumbVariant!=='normal'?[thumbVariant,null]:[null];
+  for(const role of roles) {
+    const matching=candidates.filter(m=>role ? m.variant_role===role && (role!=='homing'||m.keys?.includes(p.key)) : !m.variant_role);
+    for(const mode of [footprint,'scaled',undefined,'original']) {
+      const model=matching.find(m=>m.footprint===mode);
+      if(model)return model;
+    }
+  }
+  return undefined;
+}
+export function selectLegend(manifest,p,profile,legend,model) {
+  if(!model)return undefined;
+  return manifest.legends.find(l=>l.profile===profile&&l.size===p.size&&l.legend===legend&&(l.row===p.row||l.row==='any')&&(!l.key||l.key===p.key)&&(l.model_id?l.model_id===model.id:!model.local_only));
+}
 export function encodeHash(state) { return '#config=' + encodeURIComponent(JSON.stringify(state)); }
 export function decodeHash(hash) {
   const params = new URLSearchParams(String(hash || '').replace(/^#/, ''));
   if (params.has('config')) { try { const value = JSON.parse(params.get('config')); return value && typeof value === 'object' && !Array.isArray(value) ? value : {}; } catch { return {}; } }
-  const state = {}; for (const key of ['preset', 'view']) if (params.has(key)) state[key] = params.get(key); return state;
+  const state = {}; for (const key of ['preset', 'view', 'size', 'camera']) if (params.has(key)) state[key] = params.get(key);
+  if(params.has('thumb'))state.zones={thumb:{thumbVariant:params.get('thumb')}};
+  return state;
 }
 export function fallbackManifest() {
   const positions = [], stagger = [.3,.3,.1,0,.1,.2];

@@ -2,7 +2,7 @@ import * as THREE from 'three';
 import {OrbitControls} from './vendor/OrbitControls.js';
 import {STLLoader} from './vendor/STLLoader.js';
 import {RoomEnvironment} from './vendor/RoomEnvironment.js';
-import {loadManifests, decodeHash, encodeHash, PRESETS, makePreset, normalizeCompare, frontLegend} from './state.js';
+import {loadManifests, decodeHash, encodeHash, PRESETS, makePreset, normalizeCompare, frontLegend, selectModel, selectLegend} from './state.js';
 
 const $ = selector => document.querySelector(selector);
 const MODEL_ROOT = '../models/';
@@ -25,7 +25,10 @@ function safeState(value) {
     if (Object.hasOwn(legendNames,src.legend)) z.legend=src.legend;
     z.color=validColor(src.color,z.color); z.legendColor=validColor(src.legendColor,z.legendColor);
     if (typeof src.lit === 'boolean') z.lit=src.lit;
+    if (['normal','saddle','saddle-tilted'].includes(src.thumbVariant)) z.thumbVariant=src.thumbVariant;
   }
+  if (['scaled','original'].includes(value.size)) state.size=value.size;
+  if (['iso','front','top','side'].includes(value.camera)) state.camera=value.camera;
   if (typeof value.lights==='boolean') state.lights=value.lights;
   state.lightColor=validColor(value.lightColor,state.lightColor);
   if (Number.isFinite(Number(value.intensity))) state.intensity=Math.max(0,Math.min(2,Number(value.intensity)));
@@ -84,8 +87,8 @@ async function geometry(file){
   return geometries.get(file);
 }
 function ensureUV(g){if(g.getAttribute('uv'))return;g.computeBoundingBox();const p=g.getAttribute('position'),b=g.boundingBox,uv=new Float32Array(p.count*2),w=b.max.x-b.min.x||1,h=b.max.y-b.min.y||1;for(let i=0;i<p.count;i++){uv[i*2]=(p.getX(i)-b.min.x)/w;uv[i*2+1]=(p.getY(i)-b.min.y)/h;}g.setAttribute('uv',new THREE.BufferAttribute(uv,2));}
-function findModel(p,profile){return manifest.models.find(m=>m.profile===profile&&m.size===p.size&&(m.row===p.row||m.row==='any'));}
-function findLegend(p,profile,legend){return manifest.legends.find(l=>l.profile===profile&&l.size===p.size&&l.legend===legend&&(l.row===p.row||l.row==='any')&&(!l.key||l.key===p.key));}
+function findModel(p,z,config){return selectModel(manifest,p,z.profile,z.thumbVariant,config.size);}
+function findLegend(p,z,model){return selectLegend(manifest,p,z.profile,z.legend,model);}
 function available(legend,profile,z){return manifest.legends.some(l=>l.legend===legend&&l.profile===profile&&manifest.positions.some(p=>p.zone===z&&p.size===l.size&&(l.row==='any'||l.row===p.row)&&(!l.key||l.key===p.key)));}
 function marbleTexture(seed){
   const c=document.createElement('canvas');c.width=128;c.height=128;const ctx=c.getContext('2d');
@@ -139,7 +142,7 @@ function addFrontLegend(group,p,z,height){
   const mark=new THREE.Mesh(new THREE.PlaneGeometry(11,3.8),new THREE.MeshBasicMaterial({map:texture,transparent:true,depthWrite:false,side:THREE.DoubleSide}));mark.position.set(0,2+height*.42,(p.size==='1.5u'?27:18)*.5+.08);group.add(mark);
 }
 async function addKey(s,p,index,config){
-  const z=config.zones[p.zone]||config.zones.alpha, model=findModel(p,z.profile), legend=z.legend==='none'?null:findLegend(p,z.profile,z.legend);
+  const z=config.zones[p.zone]||config.zones.alpha, model=findModel(p,z,config), legend=z.legend==='none'?null:findLegend(p,z,model);
   const bodyFile=legend?.body||model?.body, body=await geometry(bodyFile), inlay=legend?await geometry(legend.file):null;
   if(!body || (z.legend!=='none'&&!inlay))missing=true;
   const pos=positionOf(p), group=new THREE.Group();group.position.set(pos[0],0,pos[1]);s.add(group);
@@ -205,8 +208,15 @@ function renderUI(){
   const profileNote=(source?`${escapeHtml(source.model||'')} · ${escapeHtml(source.author||'')} · ${escapeHtml(source.license||'')}`:'')+(manifest.profiles.some(p=>p.unavailable)?'<br>Solo disponible en tu copia local (licencia del autor)':'');
   const legendOptions=Object.entries(legendNames).filter(([id])=>id==='none'||!manifest.legends.length||available(id,z.profile,zone)).map(([id,name])=>`<option value="${id}">${name}</option>`).join('');
   const swatches=palette.map(c=>`<button class="swatch ${c===z.color?'active':''}" data-color="${c}" style="background:${c}" aria-label="Color ${c}" title="${c}"></button>`).join('');
-  $('#zone-fields').innerHTML=`<label class="field">Perfil<select id="profile">${profileOptions}</select></label><p class="profile-note">${profileNote}</p><label class="field">Color del cuerpo</label><div class="swatches">${swatches}<input class="color-input" id="body-color" type="color" value="${z.color}" aria-label="Elegir color del cuerpo"></div><label class="field">Acabado<select id="finish">${Object.entries(finishNames).map(([id,n])=>`<option value="${id}">${n}</option>`).join('')}</select></label><label class="field">Leyenda<select id="legend">${legendOptions}</select></label><label class="field">Color de la leyenda <input id="legend-color" type="color" value="${z.legendColor}" aria-label="Color de la leyenda"></label><label class="field"><input id="legend-lit" type="checkbox" ${z.lit?'checked':''}> Translúcida iluminada</label>`;
+  const thumbOptions=[['normal','Normal'],['saddle','Saddle'],['saddle-tilted','Saddle inclinada']];
+  const hasThumbVariants=zone==='thumb'&&manifest.models.some(m=>m.profile===z.profile&&m.row==='thumb'&&['saddle','saddle-tilted'].includes(m.variant_role));
+  const hasSizes=manifest.models.some(m=>m.footprint==='original'&&Object.values(state.zones).some(item=>item.profile===m.profile));
+  const sizeField=hasSizes?`<label class="field">Tamaño<select id="footprint"><option value="scaled">Escalado 18×18</option><option value="original">Original, más espacio entre teclas</option></select></label>`:'';
+  const thumbField=hasThumbVariants?`<label class="field">Variante de pulgar<select id="thumb-variant">${thumbOptions.map(([id,name])=>`<option value="${id}" ${id!=='normal'&&!manifest.models.some(m=>m.profile===z.profile&&m.row==='thumb'&&m.variant_role===id)?'disabled':''}>${name}</option>`).join('')}</select></label>`:'';
+  $('#zone-fields').innerHTML=`<label class="field">Perfil<select id="profile">${profileOptions}</select></label><p class="profile-note">${profileNote}</p>${sizeField}${thumbField}<label class="field">Color del cuerpo</label><div class="swatches">${swatches}<input class="color-input" id="body-color" type="color" value="${z.color}" aria-label="Elegir color del cuerpo"></div><label class="field">Acabado<select id="finish">${Object.entries(finishNames).map(([id,n])=>`<option value="${id}">${n}</option>`).join('')}</select></label><label class="field">Leyenda<select id="legend">${legendOptions}</select></label><label class="field">Color de la leyenda <input id="legend-color" type="color" value="${z.legendColor}" aria-label="Color de la leyenda"></label><label class="field"><input id="legend-lit" type="checkbox" ${z.lit?'checked':''}> Translúcida iluminada</label>`;
   $('#profile').value=z.profile;$('#finish').value=z.finish;$('#legend').value=z.legend;
+  if(hasSizes){$('#footprint').value=state.size;$('#footprint').onchange=e=>{state.size=e.target.value;customize();};}
+  if(hasThumbVariants){$('#thumb-variant').value=z.thumbVariant;$('#thumb-variant').onchange=e=>{z.thumbVariant=e.target.value;customize();};}
   $('#profile').onchange=e=>{z.profile=e.target.value;if(manifest.legends.length&&z.legend!=='none'&&!available(z.legend,z.profile,zone))z.legend='none';customize();};
   $('#finish').onchange=e=>{z.finish=e.target.value;customize();};$('#legend').onchange=e=>{z.legend=e.target.value;customize();};
   $('#legend-color').oninput=e=>{z.legendColor=e.target.value;customize();};$('#legend-lit').onchange=e=>{z.lit=e.target.checked;customize();};
@@ -217,13 +227,13 @@ function escapeHtml(value){return String(value??'').replace(/[&<>"']/g,c=>({'&':
 function fileLink(file){if(!file||file.includes('..')||file.startsWith('/')||!/^[a-z0-9_./-]+\.(stl|3mf)$/i.test(file))return escapeHtml(file||'No disponible');return `<a href="${MODEL_ROOT}${escapeHtml(file)}" download>${escapeHtml(file)}</a>`;}
 function renderPrint(){
   const counts=new Map(), missingItems=[];
-  function add(file,color){const key=JSON.stringify([file,color]);counts.set(key,(counts.get(key)||0)+1);}
-  for(const p of manifest.positions){const z=state.zones[p.zone]||state.zones.alpha, model=findModel(p,z.profile),legend=z.legend==='none'?null:findLegend(p,z.profile,z.legend);let color=z.color;
+  function add(file,color,key,part,local){const id=JSON.stringify([file,color,part,!!local]);if(!counts.has(id))counts.set(id,[]);counts.get(id).push(key);}
+  for(const p of manifest.positions){const z=state.zones[p.zone]||state.zones.alpha, model=findModel(p,z,state),legend=z.legend==='none'?null:findLegend(p,z,model);let color=z.color;
     if(state.preset==='gradiente'){const c=new THREE.Color('#080d11').lerp(new THREE.Color('#00e5ff'),Math.min(1,Math.abs(p.x-7.5)/7.5));color='#'+c.getHexString();}
-    if(legend?.body||model?.body)add(legend?.body||model.body,color);else missingItems.push(p.key);
-    if(legend?.file)add(legend.file,z.legendColor);else if(z.legend!=='none')missingItems.push(p.key+' (leyenda)');
+    if(legend?.body||model?.body)add(legend?.body||model.body,color,p.key,'Cuerpo',legend?.local_only||model?.local_only);else missingItems.push(p.key);
+    if(legend?.file)add(legend.file,z.legendColor,p.key,'Leyenda',legend.local_only);else if(z.legend!=='none')missingItems.push(p.key+' (leyenda)');
   }
-  $('#print-list').innerHTML=[...counts.entries()].map(([key,count])=>{const [file,color]=JSON.parse(key);return `<div class="print-row"><span><span class="dot-color" style="background:${color}"></span>${fileLink(file)}</span><span>${count} × ${color}</span></div>`;}).join('')+(missingItems.length?`<div class="empty">${missingItems.length} piezas aún no disponibles en el manifiesto; la vista aproximada no es imprimible.</div>`:'')+(state.frontLegends?'<div class="empty">Las leyendas frontales son una vista previa y aún no están generadas para impresión.</div>':'');
+  $('#print-list').innerHTML=[...counts.entries()].map(([key,keys])=>{const [file,color,part,local]=JSON.parse(key);return `<div class="print-row"><span><span class="dot-color" style="background:${color}"></span>${escapeHtml(part)}: ${fileLink(file)}${local?' · solo local':''}<br><small>${keys.map(escapeHtml).join(', ')}</small></span><span>${keys.length} × ${color}</span></div>`;}).join('')+(missingItems.length?`<div class="empty">${missingItems.length} piezas aún no disponibles en el manifiesto; la vista aproximada no es imprimible.</div>`:'')+(state.frontLegends?'<div class="empty">Las leyendas frontales son una vista previa y aún no están generadas para impresión.</div>':'');
 }
 function renderKit(){
   $('#kit-list').innerHTML=manifest.kit.length?manifest.kit.map(entry=>`<div class="kit-row"><strong>${escapeHtml(entry.name)}</strong><p>${escapeHtml(entry.purpose)}</p>${(entry.parts||[]).map(p=>`${fileLink(p.file)} · ${escapeHtml(p.role)} · ${escapeHtml(p.suggested_color||'sin color sugerido')}`).join('<br>')}</div>`).join(''):'<div class="empty">El kit aún no está disponible. Aparecerá aquí cuando termine la generación.</div>';
@@ -245,7 +255,7 @@ function setup(){
   $('#save').onclick=()=>{invalidate();requestAnimationFrame(()=>{const a=document.createElement('a');a.download='corne-keycaps.png';a.href=canvas.toDataURL('image/png');a.click();});};
   window.addEventListener('hashchange',()=>{state=safeState(decodeHash(location.hash));renderUI();rebuild();});
   window.addEventListener('pagehide',()=>{disposed=true;cancelAnimationFrame(raf);controls.dispose();viewScenes.forEach(disposeScene);fallbackGeometries.forEach(g=>g.dispose());primitiveGeometries.forEach(g=>g.dispose());geometries.forEach(p=>p.then(g=>g?.dispose()));environment.dispose();renderer.dispose();});
-  cameraPreset('iso');renderUI();rebuild();
+  cameraPreset(state.camera||'iso');renderUI();rebuild();
 }
 // Public preview is useful for verifying the site without exposing local-only shapes.
 const publicPreview=new URLSearchParams(location.search).get('public')==='1';
