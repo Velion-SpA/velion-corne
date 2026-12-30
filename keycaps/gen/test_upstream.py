@@ -149,6 +149,20 @@ class UpstreamTests(unittest.TestCase):
                 self.assertGreaterEqual(len(offsets), 100)
                 self.assertLess(max(offsets) - min(offsets), .05, (profile, variant, min(offsets), max(offsets)))
 
+    def test_rows_form_a_u_shaped_dish(self):
+        # Top row rises toward the back (+Y), bottom row toward the user (-Y).
+        data = json.loads((LOCAL / 'manifest.local.json').read_text(encoding='utf8'))
+        def raised_side(model):
+            mesh = trimesh.load(LOCAL / model['body'], force='mesh')
+            top = mesh.vertices[mesh.vertices[:, 2] > mesh.vertices[:, 2].max() - 1.0]
+            return float(np.mean(top[:, 1]))
+        for profile in ('klp', 'mugika'):
+            rows = {m['row']: m for m in data['models']
+                    if m['profile'] == profile and m['size'] == '1u' and m['footprint'] == 'scaled'
+                    and m['row'] in ('r1', 'r3') and not m.get('variant_role')}
+            self.assertGreater(raised_side(rows['r1']), 1.0, profile)
+            self.assertLess(raised_side(rows['r3']), -1.0, profile)
+
     def test_local_manifest_files_and_licenses(self):
         data = json.loads((LOCAL / 'manifest.local.json').read_text(encoding='utf8'))
         self.assertEqual(data['version'], 1)
@@ -156,7 +170,9 @@ class UpstreamTests(unittest.TestCase):
         models = {m['id']: m for m in data['models']}
         self.assertTrue(models)
         self.assertTrue(data['legends'])
-        self.assertLessEqual(sum(p.stat().st_size for p in LOCAL.rglob('*') if p.is_file()), 150 * 1024 * 1024)
+        # Budget for the converted library only; keycaps/models/upstream/marble has its own outputs.
+        library = [p for p in LOCAL.rglob('*') if p.is_file() and 'marble' not in p.relative_to(LOCAL).parts]
+        self.assertLessEqual(sum(p.stat().st_size for p in library), 150 * 1024 * 1024)
         for profile, variant in [('klp', 'normal_homing'), ('mugika', 'home_fixed')]:
             homing = [m for m in models.values() if m['profile'] == profile and m['variant'] == variant]
             self.assertTrue(homing)
@@ -180,7 +196,7 @@ class UpstreamTests(unittest.TestCase):
                         if key == 'body':
                             pieces = mesh.split()
                             self.assertEqual(len(pieces), 1, (entry.get('id'), [(round(p.volume, 7), p.bounds.round(3).tolist()) for p in pieces]))
-        self.assertTrue({'orb', 'v', 'orbit', 'letter'} <= {e['legend'] for e in data['legends']})
+        self.assertTrue({'orb', 'v', 'letter'} <= {e['legend'] for e in data['legends']})
         for entry in data['legends']:
             base = manifold(LOCAL / models[entry['model_id']]['body'])
             body = manifold(LOCAL / entry['body'])

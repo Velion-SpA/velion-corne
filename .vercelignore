@@ -12,3 +12,10 @@ trainer/tests.js
 keycaps/upstream
 keycaps/models/upstream
 keycaps/gen
+keycaps/renders/local
+keycaps/render
+keycaps/print
+keycaps/logos
+keycaps/marble
+keycaps/studio
+keycaps/reference

@@ -380,9 +380,7 @@ def build_local(build, args):
         for pos in positions:
             if pos['size'] != size or (row != 'any' and row != pos['row']):
                 continue
-            if pos['zone'] in ('edge', 'thumb'):
-                add_legend('orbit', build.orbit_shape(pos, args.quick), pos)
-            elif pos['zone'] == 'alpha':
+            if pos['zone'] == 'alpha':
                 char = pos['label'].upper()
                 add_legend('letter', k.legend_shape('letter', char, args.quick), pos, char)
         return item
@@ -396,6 +394,10 @@ def build_local(build, args):
         for size, row, variant, extra in selected:
             for mode in ('scaled','original'):
                 cap, top = convert(profile, variant, mode, args.clearance, args.quick, size)
+                if row == 'r3':
+                    # The bottom row reuses the top-row tilted cap turned around, so its raised
+                    # edge faces the user and the three rows form a U-shaped dish.
+                    cap, top = cap.rotate((0, 0, 180)), top.rotate((0, 0, 180))
                 add_model(profile, size, row, variant, mode, cap, top, extra)
                 if mode == 'scaled' and ((row in ('r1','r2','thumb') and not extra) or extra in ('saddle', 'saddle-tilted') and size == '1u'):
                     examples.append((f'{profile} {size} {extra or row}', cap, False))

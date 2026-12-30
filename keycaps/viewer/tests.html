@@ -4,6 +4,15 @@ const {encodeHash, decodeHash, parseManifest, fallbackManifest} = viewerState;
 const tests = [];
 function test(name, fn) { try { fn(); tests.push(`PASS ${name}`); } catch (error) { tests.push(`FAIL ${name}: ${error.message}`); } }
 function assert(value, message) { if (!value) throw Error(message); }
+test('rotación de tecla usa +Z y omisión es cero', () => {
+  assert(Math.abs(viewerState.keySceneRotation({rot:-30}) + Math.PI/6) < 1e-10, 'rotación incorrecta');
+  assert(viewerState.keySceneRotation({})===0, 'rotación ausente');
+});
+test('contorno oficial prevalece cuando está presente', () => {
+  const polygon=[[0,0],[2,0],[1,1],[0,0]], m={board:{outline:{L:polygon,R:polygon}}};
+  assert(viewerState.boardOutline(m,'L')===polygon, 'contorno oficial ignorado');
+  assert(viewerState.boardOutline({},'L')===null, 'fallback inesperado');
+});
 test('hash conserva configuración personalizada', () => { const state = {preset:'custom', zones:{alpha:{profile:'sa', color:'#123456'}}, lights:true}; assert(JSON.stringify(decodeHash(encodeHash(state))) === JSON.stringify(state), 'no coincide'); });
 test('hash de preset y vista', () => { const state = decodeHash('#preset=artesanal&view=kit'); assert(state.preset === 'artesanal' && state.view === 'kit', 'no interpreta parámetros'); });
 test('hash inválido no falla', () => { assert(typeof decodeHash('#config=%7Bmal') === 'object', 'debe recuperar'); });
@@ -13,8 +22,10 @@ test('manifest parcial mantiene fallback de posiciones', () => { assert(parseMan
 test('catálogo completo con descripciones y variantes S11', () => {
   const presets=viewerState.PRESETS;
   assert(presets.length===8 && presets.every(p=>p.name && p.description), 'deben existir ocho descripciones');
-  assert(presets.map(p=>p.name).join('|')==='Velion núcleo|Órbita continua|Ergonómica Velion|Esculpida clásica|Artesanal|Gradiente|Aprendizaje|Seda minimal', 'orden o nombres incorrectos');
+  assert(presets.map(p=>p.name).join('|')==='Velion núcleo|Orbes luminosos|Ergonómica Velion|Esculpida clásica|Artesanal|Gradiente|Aprendizaje|Seda minimal', 'orden o nombres incorrectos');
   const m=fallbackManifest(), artesanal=viewerState.makePreset('artesanal',m), clasica=viewerState.makePreset('clasica',m), aprendizaje=viewerState.makePreset('aprendizaje',m), seda=viewerState.makePreset('seda',m);
+  const luminous=viewerState.makePreset('orbita',m);
+  assert(luminous.zones.alpha.legend==='none' && luminous.zones.edge.legend==='orb' && luminous.zones.thumb.legend==='orb', 'acentos luminosos incorrectos');
   assert(artesanal.zones.alpha.profile==='dsa' && artesanal.zones.edge.legend==='v' && artesanal.zones.thumb.finish==='marble', 'artesanal incorrecto');
   assert(clasica.zones.alpha.profile==='sa' && clasica.zones.thumb.legend==='orb', 'clásica incorrecta');
   assert(aprendizaje.zones.alpha.legend==='letter' && aprendizaje.frontLegends===true, 'aprendizaje incorrecto');

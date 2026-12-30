@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generated": "2026-12-29T05:40:18.894942+00:00",
+  "generated": "2026-12-29T21:44:26.326276+00:00",
   "stem_clearance": 0.1,
   "profiles": [
     {
@@ -172,18 +172,6 @@
       "technique": "inlay"
     },
     {
-      "id": "orbit-flat-1u-any-L0-0",
-      "legend": "orbit",
-      "profile": "flat",
-      "size": "1u",
-      "row": "any",
-      "key": "L0-0",
-      "char": null,
-      "file": "legends/orbit-flat-1u-any-L0-0-inlay.stl",
-      "body": "legends/orbit-flat-1u-any-L0-0-body.stl",
-      "technique": "inlay"
-    },
-    {
       "id": "letter-flat-1u-any-L0-1",
       "legend": "letter",
       "profile": "flat",
@@ -241,90 +229,6 @@
       "char": "T",
       "file": "legends/letter-flat-1u-any-L0-5-inlay.stl",
       "body": "legends/letter-flat-1u-any-L0-5-body.stl",
-      "technique": "inlay"
-    },
-    {
-      "id": "letter-flat-1u-any-R0-0",
-      "legend": "letter",
-      "profile": "flat",
-      "size": "1u",
-      "row": "any",
-      "key": "R0-0",
-      "char": "Y",
-      "file": "legends/letter-flat-1u-any-R0-0-inlay.stl",
-      "body": "legends/letter-flat-1u-any-R0-0-body.stl",
-      "technique": "inlay"
-    },
-    {
-      "id": "letter-flat-1u-any-R0-1",
-      "legend": "letter",
-      "profile": "flat",
-      "size": "1u",
-      "row": "any",
-      "key": "R0-1",
-      "char": "U",
-      "file": "legends/letter-flat-1u-any-R0-1-inlay.stl",
-      "body": "legends/letter-flat-1u-any-R0-1-body.stl",
-      "technique": "inlay"
-    },
-    {
-      "id": "letter-flat-1u-any-R0-2",
-      "legend": "letter",
-      "profile": "flat",
-      "size": "1u",
-      "row": "any",
-      "key": "R0-2",
-      "char": "I",
-      "file": "legends/letter-flat-1u-any-R0-2-inlay.stl",
-      "body": "legends/letter-flat-1u-any-R0-2-body.stl",
-      "technique": "inlay"
-    },
-    {
-      "id": "letter-flat-1u-any-R0-3",
-      "legend": "letter",
-      "profile": "flat",
-      "size": "1u",
-      "row": "any",
-      "key": "R0-3",
-      "char": "O",
-      "file": "legends/letter-flat-1u-any-R0-3-inlay.stl",
-      "body": "legends/letter-flat-1u-any-R0-3-body.stl",
-      "technique": "inlay"
-    },
-    {
-      "id": "letter-flat-1u-any-R0-4",
-      "legend": "letter",
-      "profile": "flat",
-      "size": "1u",
-      "row": "any",
-      "key": "R0-4",
-      "char": "P",
-      "file": "legends/letter-flat-1u-any-R0-4-inlay.stl",
-      "body": "legends/letter-flat-1u-any-R0-4-body.stl",
-      "technique": "inlay"
-    },
-    {
-      "id": "orbit-flat-1u-any-R0-5",
-      "legend": "orbit",
-      "profile": "flat",
-      "size": "1u",
-      "row": "any",
-      "key": "R0-5",
-      "char": null,
-      "file": "legends/orbit-flat-1u-any-R0-5-inlay.stl",
-      "body": "legends/orbit-flat-1u-any-R0-5-body.stl",
-      "technique": "inlay"
-    },
-    {
-      "id": "orbit-flat-1u-any-L1-0",
-      "legend": "orbit",
-      "profile": "flat",
-      "size": "1u",
-      "row": "any",
-      "key": "L1-0",
-      "char": null,
-      "file": "legends/orbit-flat-1u-any-L1-0-inlay.stl",
-      "body": "legends/orbit-flat-1u-any-L1-0-body.stl",
       "technique": "inlay"
     },
     {
@@ -388,90 +292,6 @@
       "technique": "inlay"
     },
     {
-      "id": "letter-flat-1u-any-R1-0",
-      "legend": "letter",
-      "profile": "flat",
-      "size": "1u",
-      "row": "any",
-      "key": "R1-0",
-      "char": "H",
-      "file": "legends/letter-flat-1u-any-R1-0-inlay.stl",
-      "body": "legends/letter-flat-1u-any-R1-0-body.stl",
-      "technique": "inlay"
-    },
-    {
-      "id": "letter-flat-1u-any-R1-1",
-      "legend": "letter",
-      "profile": "flat",
-      "size": "1u",
-      "row": "any",
-      "key": "R1-1",
-      "char": "J",
-      "file": "legends/letter-flat-1u-any-R1-1-inlay.stl",
-      "body": "legends/letter-flat-1u-any-R1-1-body.stl",
-      "technique": "inlay"
-    },
-    {
-      "id": "letter-flat-1u-any-R1-2",
-      "legend": "letter",
-      "profile": "flat",
-      "size": "1u",
-      "row": "any",
-      "key": "R1-2",
-      "char": "K",
-      "file": "legends/letter-flat-1u-any-R1-2-inlay.stl",
-      "body": "legends/letter-flat-1u-any-R1-2-body.stl",
-      "technique": "inlay"
-    },
-    {
-      "id": "letter-flat-1u-any-R1-3",
-      "legend": "letter",
-      "profile": "flat",
-      "size": "1u",
-      "row": "any",
-      "key": "R1-3",
-      "char": "L",
-      "file": "legends/letter-flat-1u-any-R1-3-inlay.stl",
-      "body": "legends/letter-flat-1u-any-R1-3-body.stl",
-      "technique": "inlay"
-    },
-    {
-      "id": "letter-flat-1u-any-R1-4",
-      "legend": "letter",
-      "profile": "flat",
-      "size": "1u",
-      "row": "any",
-      "key": "R1-4",
-      "char": "Ñ",
-      "file": "legends/letter-flat-1u-any-R1-4-inlay.stl",
-      "body": "legends/letter-flat-1u-any-R1-4-body.stl",
-      "technique": "inlay"
-    },
-    {
-      "id": "orbit-flat-1u-any-R1-5",
-      "legend": "orbit",
-      "profile": "flat",
-      "size": "1u",
-      "row": "any",
-      "key": "R1-5",
-      "char": null,
-      "file": "legends/orbit-flat-1u-any-R1-5-inlay.stl",
-      "body": "legends/orbit-flat-1u-any-R1-5-body.stl",
-      "technique": "inlay"
-    },
-    {
-      "id": "orbit-flat-1u-any-L2-0",
-      "legend": "orbit",
-      "profile": "flat",
-      "size": "1u",
-      "row": "any",
-      "key": "L2-0",
-      "char": null,
-      "file": "legends/orbit-flat-1u-any-L2-0-inlay.stl",
-      "body": "legends/orbit-flat-1u-any-L2-0-body.stl",
-      "technique": "inlay"
-    },
-    {
       "id": "letter-flat-1u-any-L2-1",
       "legend": "letter",
       "profile": "flat",
@@ -529,6 +349,126 @@
       "char": "B",
       "file": "legends/letter-flat-1u-any-L2-5-inlay.stl",
       "body": "legends/letter-flat-1u-any-L2-5-body.stl",
+      "technique": "inlay"
+    },
+    {
+      "id": "letter-flat-1u-any-R0-0",
+      "legend": "letter",
+      "profile": "flat",
+      "size": "1u",
+      "row": "any",
+      "key": "R0-0",
+      "char": "Y",
+      "file": "legends/letter-flat-1u-any-R0-0-inlay.stl",
+      "body": "legends/letter-flat-1u-any-R0-0-body.stl",
+      "technique": "inlay"
+    },
+    {
+      "id": "letter-flat-1u-any-R0-1",
+      "legend": "letter",
+      "profile": "flat",
+      "size": "1u",
+      "row": "any",
+      "key": "R0-1",
+      "char": "U",
+      "file": "legends/letter-flat-1u-any-R0-1-inlay.stl",
+      "body": "legends/letter-flat-1u-any-R0-1-body.stl",
+      "technique": "inlay"
+    },
+    {
+      "id": "letter-flat-1u-any-R0-2",
+      "legend": "letter",
+      "profile": "flat",
+      "size": "1u",
+      "row": "any",
+      "key": "R0-2",
+      "char": "I",
+      "file": "legends/letter-flat-1u-any-R0-2-inlay.stl",
+      "body": "legends/letter-flat-1u-any-R0-2-body.stl",
+      "technique": "inlay"
+    },
+    {
+      "id": "letter-flat-1u-any-R0-3",
+      "legend": "letter",
+      "profile": "flat",
+      "size": "1u",
+      "row": "any",
+      "key": "R0-3",
+      "char": "O",
+      "file": "legends/letter-flat-1u-any-R0-3-inlay.stl",
+      "body": "legends/letter-flat-1u-any-R0-3-body.stl",
+      "technique": "inlay"
+    },
+    {
+      "id": "letter-flat-1u-any-R0-4",
+      "legend": "letter",
+      "profile": "flat",
+      "size": "1u",
+      "row": "any",
+      "key": "R0-4",
+      "char": "P",
+      "file": "legends/letter-flat-1u-any-R0-4-inlay.stl",
+      "body": "legends/letter-flat-1u-any-R0-4-body.stl",
+      "technique": "inlay"
+    },
+    {
+      "id": "letter-flat-1u-any-R1-0",
+      "legend": "letter",
+      "profile": "flat",
+      "size": "1u",
+      "row": "any",
+      "key": "R1-0",
+      "char": "H",
+      "file": "legends/letter-flat-1u-any-R1-0-inlay.stl",
+      "body": "legends/letter-flat-1u-any-R1-0-body.stl",
+      "technique": "inlay"
+    },
+    {
+      "id": "letter-flat-1u-any-R1-1",
+      "legend": "letter",
+      "profile": "flat",
+      "size": "1u",
+      "row": "any",
+      "key": "R1-1",
+      "char": "J",
+      "file": "legends/letter-flat-1u-any-R1-1-inlay.stl",
+      "body": "legends/letter-flat-1u-any-R1-1-body.stl",
+      "technique": "inlay"
+    },
+    {
+      "id": "letter-flat-1u-any-R1-2",
+      "legend": "letter",
+      "profile": "flat",
+      "size": "1u",
+      "row": "any",
+      "key": "R1-2",
+      "char": "K",
+      "file": "legends/letter-flat-1u-any-R1-2-inlay.stl",
+      "body": "legends/letter-flat-1u-any-R1-2-body.stl",
+      "technique": "inlay"
+    },
+    {
+      "id": "letter-flat-1u-any-R1-3",
+      "legend": "letter",
+      "profile": "flat",
+      "size": "1u",
+      "row": "any",
+      "key": "R1-3",
+      "char": "L",
+      "file": "legends/letter-flat-1u-any-R1-3-inlay.stl",
+      "body": "legends/letter-flat-1u-any-R1-3-body.stl",
+      "technique": "inlay"
+    },
+    {
+      "id": "letter-flat-1u-any-R1-4",
+      "legend": "letter",
+      "profile": "flat",
+      "size": "1u",
+      "row": "any",
+      "key": "R1-4",
+      "char": "Ñ",
+      "file": "legends/letter-flat-1u-any-R1-4-inlay.stl",
+      "body": "legends/letter-flat-1u-any-R1-4-body.stl",
       "technique": "inlay"
     },
     {
@@ -592,66 +532,6 @@
       "technique": "inlay"
     },
     {
-      "id": "orbit-flat-1u-any-R2-5",
-      "legend": "orbit",
-      "profile": "flat",
-      "size": "1u",
-      "row": "any",
-      "key": "R2-5",
-      "char": null,
-      "file": "legends/orbit-flat-1u-any-R2-5-inlay.stl",
-      "body": "legends/orbit-flat-1u-any-R2-5-body.stl",
-      "technique": "inlay"
-    },
-    {
-      "id": "orbit-flat-1u-any-L3-0",
-      "legend": "orbit",
-      "profile": "flat",
-      "size": "1u",
-      "row": "any",
-      "key": "L3-0",
-      "char": null,
-      "file": "legends/orbit-flat-1u-any-L3-0-inlay.stl",
-      "body": "legends/orbit-flat-1u-any-L3-0-body.stl",
-      "technique": "inlay"
-    },
-    {
-      "id": "orbit-flat-1u-any-L3-1",
-      "legend": "orbit",
-      "profile": "flat",
-      "size": "1u",
-      "row": "any",
-      "key": "L3-1",
-      "char": null,
-      "file": "legends/orbit-flat-1u-any-L3-1-inlay.stl",
-      "body": "legends/orbit-flat-1u-any-L3-1-body.stl",
-      "technique": "inlay"
-    },
-    {
-      "id": "orbit-flat-1u-any-R3-1",
-      "legend": "orbit",
-      "profile": "flat",
-      "size": "1u",
-      "row": "any",
-      "key": "R3-1",
-      "char": null,
-      "file": "legends/orbit-flat-1u-any-R3-1-inlay.stl",
-      "body": "legends/orbit-flat-1u-any-R3-1-body.stl",
-      "technique": "inlay"
-    },
-    {
-      "id": "orbit-flat-1u-any-R3-2",
-      "legend": "orbit",
-      "profile": "flat",
-      "size": "1u",
-      "row": "any",
-      "key": "R3-2",
-      "char": null,
-      "file": "legends/orbit-flat-1u-any-R3-2-inlay.stl",
-      "body": "legends/orbit-flat-1u-any-R3-2-body.stl",
-      "technique": "inlay"
-    },
-    {
       "id": "orb-flat-1.5u-any",
       "legend": "orb",
       "profile": "flat",
@@ -676,30 +556,6 @@
       "technique": "inlay"
     },
     {
-      "id": "orbit-flat-1.5u-any-L3-2",
-      "legend": "orbit",
-      "profile": "flat",
-      "size": "1.5u",
-      "row": "any",
-      "key": "L3-2",
-      "char": null,
-      "file": "legends/orbit-flat-1.5u-any-L3-2-inlay.stl",
-      "body": "legends/orbit-flat-1.5u-any-L3-2-body.stl",
-      "technique": "inlay"
-    },
-    {
-      "id": "orbit-flat-1.5u-any-R3-0",
-      "legend": "orbit",
-      "profile": "flat",
-      "size": "1.5u",
-      "row": "any",
-      "key": "R3-0",
-      "char": null,
-      "file": "legends/orbit-flat-1.5u-any-R3-0-inlay.stl",
-      "body": "legends/orbit-flat-1.5u-any-R3-0-body.stl",
-      "technique": "inlay"
-    },
-    {
       "id": "orb-dsa-1u-any",
       "legend": "orb",
       "profile": "dsa",
@@ -721,18 +577,6 @@
       "char": null,
       "file": "legends/v-dsa-1u-any-inlay.stl",
       "body": "legends/v-dsa-1u-any-body.stl",
-      "technique": "inlay"
-    },
-    {
-      "id": "orbit-dsa-1u-any-L0-0",
-      "legend": "orbit",
-      "profile": "dsa",
-      "size": "1u",
-      "row": "any",
-      "key": "L0-0",
-      "char": null,
-      "file": "legends/orbit-dsa-1u-any-L0-0-inlay.stl",
-      "body": "legends/orbit-dsa-1u-any-L0-0-body.stl",
       "technique": "inlay"
     },
     {
@@ -796,90 +640,6 @@
       "technique": "inlay"
     },
     {
-      "id": "letter-dsa-1u-any-R0-0",
-      "legend": "letter",
-      "profile": "dsa",
-      "size": "1u",
-      "row": "any",
-      "key": "R0-0",
-      "char": "Y",
-      "file": "legends/letter-dsa-1u-any-R0-0-inlay.stl",
-      "body": "legends/letter-dsa-1u-any-R0-0-body.stl",
-      "technique": "inlay"
-    },
-    {
-      "id": "letter-dsa-1u-any-R0-1",
-      "legend": "letter",
-      "profile": "dsa",
-      "size": "1u",
-      "row": "any",
-      "key": "R0-1",
-      "char": "U",
-      "file": "legends/letter-dsa-1u-any-R0-1-inlay.stl",
-      "body": "legends/letter-dsa-1u-any-R0-1-body.stl",
-      "technique": "inlay"
-    },
-    {
-      "id": "letter-dsa-1u-any-R0-2",
-      "legend": "letter",
-      "profile": "dsa",
-      "size": "1u",
-      "row": "any",
-      "key": "R0-2",
-      "char": "I",
-      "file": "legends/letter-dsa-1u-any-R0-2-inlay.stl",
-      "body": "legends/letter-dsa-1u-any-R0-2-body.stl",
-      "technique": "inlay"
-    },
-    {
-      "id": "letter-dsa-1u-any-R0-3",
-      "legend": "letter",
-      "profile": "dsa",
-      "size": "1u",
-      "row": "any",
-      "key": "R0-3",
-      "char": "O",
-      "file": "legends/letter-dsa-1u-any-R0-3-inlay.stl",
-      "body": "legends/letter-dsa-1u-any-R0-3-body.stl",
-      "technique": "inlay"
-    },
-    {
-      "id": "letter-dsa-1u-any-R0-4",
-      "legend": "letter",
-      "profile": "dsa",
-      "size": "1u",
-      "row": "any",
-      "key": "R0-4",
-      "char": "P",
-      "file": "legends/letter-dsa-1u-any-R0-4-inlay.stl",
-      "body": "legends/letter-dsa-1u-any-R0-4-body.stl",
-      "technique": "inlay"
-    },
-    {
-      "id": "orbit-dsa-1u-any-R0-5",
-      "legend": "orbit",
-      "profile": "dsa",
-      "size": "1u",
-      "row": "any",
-      "key": "R0-5",
-      "char": null,
-      "file": "legends/orbit-dsa-1u-any-R0-5-inlay.stl",
-      "body": "legends/orbit-dsa-1u-any-R0-5-body.stl",
-      "technique": "inlay"
-    },
-    {
-      "id": "orbit-dsa-1u-any-L1-0",
-      "legend": "orbit",
-      "profile": "dsa",
-      "size": "1u",
-      "row": "any",
-      "key": "L1-0",
-      "char": null,
-      "file": "legends/orbit-dsa-1u-any-L1-0-inlay.stl",
-      "body": "legends/orbit-dsa-1u-any-L1-0-body.stl",
-      "technique": "inlay"
-    },
-    {
       "id": "letter-dsa-1u-any-L1-1",
       "legend": "letter",
       "profile": "dsa",
@@ -937,90 +697,6 @@
       "char": "G",
       "file": "legends/letter-dsa-1u-any-L1-5-inlay.stl",
       "body": "legends/letter-dsa-1u-any-L1-5-body.stl",
-      "technique": "inlay"
-    },
-    {
-      "id": "letter-dsa-1u-any-R1-0",
-      "legend": "letter",
-      "profile": "dsa",
-      "size": "1u",
-      "row": "any",
-      "key": "R1-0",
-      "char": "H",
-      "file": "legends/letter-dsa-1u-any-R1-0-inlay.stl",
-      "body": "legends/letter-dsa-1u-any-R1-0-body.stl",
-      "technique": "inlay"
-    },
-    {
-      "id": "letter-dsa-1u-any-R1-1",
-      "legend": "letter",
-      "profile": "dsa",
-      "size": "1u",
-      "row": "any",
-      "key": "R1-1",
-      "char": "J",
-      "file": "legends/letter-dsa-1u-any-R1-1-inlay.stl",
-      "body": "legends/letter-dsa-1u-any-R1-1-body.stl",
-      "technique": "inlay"
-    },
-    {
-      "id": "letter-dsa-1u-any-R1-2",
-      "legend": "letter",
-      "profile": "dsa",
-      "size": "1u",
-      "row": "any",
-      "key": "R1-2",
-      "char": "K",
-      "file": "legends/letter-dsa-1u-any-R1-2-inlay.stl",
-      "body": "legends/letter-dsa-1u-any-R1-2-body.stl",
-      "technique": "inlay"
-    },
-    {
-      "id": "letter-dsa-1u-any-R1-3",
-      "legend": "letter",
-      "profile": "dsa",
-      "size": "1u",
-      "row": "any",
-      "key": "R1-3",
-      "char": "L",
-      "file": "legends/letter-dsa-1u-any-R1-3-inlay.stl",
-      "body": "legends/letter-dsa-1u-any-R1-3-body.stl",
-      "technique": "inlay"
-    },
-    {
-      "id": "letter-dsa-1u-any-R1-4",
-      "legend": "letter",
-      "profile": "dsa",
-      "size": "1u",
-      "row": "any",
-      "key": "R1-4",
-      "char": "Ñ",
-      "file": "legends/letter-dsa-1u-any-R1-4-inlay.stl",
-      "body": "legends/letter-dsa-1u-any-R1-4-body.stl",
-      "technique": "inlay"
-    },
-    {
-      "id": "orbit-dsa-1u-any-R1-5",
-      "legend": "orbit",
-      "profile": "dsa",
-      "size": "1u",
-      "row": "any",
-      "key": "R1-5",
-      "char": null,
-      "file": "legends/orbit-dsa-1u-any-R1-5-inlay.stl",
-      "body": "legends/orbit-dsa-1u-any-R1-5-body.stl",
-      "technique": "inlay"
-    },
-    {
-      "id": "orbit-dsa-1u-any-L2-0",
-      "legend": "orbit",
-      "profile": "dsa",
-      "size": "1u",
-      "row": "any",
-      "key": "L2-0",
-      "char": null,
-      "file": "legends/orbit-dsa-1u-any-L2-0-inlay.stl",
-      "body": "legends/orbit-dsa-1u-any-L2-0-body.stl",
       "technique": "inlay"
     },
     {
@@ -1084,6 +760,126 @@
       "technique": "inlay"
     },
     {
+      "id": "letter-dsa-1u-any-R0-0",
+      "legend": "letter",
+      "profile": "dsa",
+      "size": "1u",
+      "row": "any",
+      "key": "R0-0",
+      "char": "Y",
+      "file": "legends/letter-dsa-1u-any-R0-0-inlay.stl",
+      "body": "legends/letter-dsa-1u-any-R0-0-body.stl",
+      "technique": "inlay"
+    },
+    {
+      "id": "letter-dsa-1u-any-R0-1",
+      "legend": "letter",
+      "profile": "dsa",
+      "size": "1u",
+      "row": "any",
+      "key": "R0-1",
+      "char": "U",
+      "file": "legends/letter-dsa-1u-any-R0-1-inlay.stl",
+      "body": "legends/letter-dsa-1u-any-R0-1-body.stl",
+      "technique": "inlay"
+    },
+    {
+      "id": "letter-dsa-1u-any-R0-2",
+      "legend": "letter",
+      "profile": "dsa",
+      "size": "1u",
+      "row": "any",
+      "key": "R0-2",
+      "char": "I",
+      "file": "legends/letter-dsa-1u-any-R0-2-inlay.stl",
+      "body": "legends/letter-dsa-1u-any-R0-2-body.stl",
+      "technique": "inlay"
+    },
+    {
+      "id": "letter-dsa-1u-any-R0-3",
+      "legend": "letter",
+      "profile": "dsa",
+      "size": "1u",
+      "row": "any",
+      "key": "R0-3",
+      "char": "O",
+      "file": "legends/letter-dsa-1u-any-R0-3-inlay.stl",
+      "body": "legends/letter-dsa-1u-any-R0-3-body.stl",
+      "technique": "inlay"
+    },
+    {
+      "id": "letter-dsa-1u-any-R0-4",
+      "legend": "letter",
+      "profile": "dsa",
+      "size": "1u",
+      "row": "any",
+      "key": "R0-4",
+      "char": "P",
+      "file": "legends/letter-dsa-1u-any-R0-4-inlay.stl",
+      "body": "legends/letter-dsa-1u-any-R0-4-body.stl",
+      "technique": "inlay"
+    },
+    {
+      "id": "letter-dsa-1u-any-R1-0",
+      "legend": "letter",
+      "profile": "dsa",
+      "size": "1u",
+      "row": "any",
+      "key": "R1-0",
+      "char": "H",
+      "file": "legends/letter-dsa-1u-any-R1-0-inlay.stl",
+      "body": "legends/letter-dsa-1u-any-R1-0-body.stl",
+      "technique": "inlay"
+    },
+    {
+      "id": "letter-dsa-1u-any-R1-1",
+      "legend": "letter",
+      "profile": "dsa",
+      "size": "1u",
+      "row": "any",
+      "key": "R1-1",
+      "char": "J",
+      "file": "legends/letter-dsa-1u-any-R1-1-inlay.stl",
+      "body": "legends/letter-dsa-1u-any-R1-1-body.stl",
+      "technique": "inlay"
+    },
+    {
+      "id": "letter-dsa-1u-any-R1-2",
+      "legend": "letter",
+      "profile": "dsa",
+      "size": "1u",
+      "row": "any",
+      "key": "R1-2",
+      "char": "K",
+      "file": "legends/letter-dsa-1u-any-R1-2-inlay.stl",
+      "body": "legends/letter-dsa-1u-any-R1-2-body.stl",
+      "technique": "inlay"
+    },
+    {
+      "id": "letter-dsa-1u-any-R1-3",
+      "legend": "letter",
+      "profile": "dsa",
+      "size": "1u",
+      "row": "any",
+      "key": "R1-3",
+      "char": "L",
+      "file": "legends/letter-dsa-1u-any-R1-3-inlay.stl",
+      "body": "legends/letter-dsa-1u-any-R1-3-body.stl",
+      "technique": "inlay"
+    },
+    {
+      "id": "letter-dsa-1u-any-R1-4",
+      "legend": "letter",
+      "profile": "dsa",
+      "size": "1u",
+      "row": "any",
+      "key": "R1-4",
+      "char": "Ñ",
+      "file": "legends/letter-dsa-1u-any-R1-4-inlay.stl",
+      "body": "legends/letter-dsa-1u-any-R1-4-body.stl",
+      "technique": "inlay"
+    },
+    {
       "id": "letter-dsa-1u-any-R2-0",
       "legend": "letter",
       "profile": "dsa",
@@ -1144,66 +940,6 @@
       "technique": "inlay"
     },
     {
-      "id": "orbit-dsa-1u-any-R2-5",
-      "legend": "orbit",
-      "profile": "dsa",
-      "size": "1u",
-      "row": "any",
-      "key": "R2-5",
-      "char": null,
-      "file": "legends/orbit-dsa-1u-any-R2-5-inlay.stl",
-      "body": "legends/orbit-dsa-1u-any-R2-5-body.stl",
-      "technique": "inlay"
-    },
-    {
-      "id": "orbit-dsa-1u-any-L3-0",
-      "legend": "orbit",
-      "profile": "dsa",
-      "size": "1u",
-      "row": "any",
-      "key": "L3-0",
-      "char": null,
-      "file": "legends/orbit-dsa-1u-any-L3-0-inlay.stl",
-      "body": "legends/orbit-dsa-1u-any-L3-0-body.stl",
-      "technique": "inlay"
-    },
-    {
-      "id": "orbit-dsa-1u-any-L3-1",
-      "legend": "orbit",
-      "profile": "dsa",
-      "size": "1u",
-      "row": "any",
-      "key": "L3-1",
-      "char": null,
-      "file": "legends/orbit-dsa-1u-any-L3-1-inlay.stl",
-      "body": "legends/orbit-dsa-1u-any-L3-1-body.stl",
-      "technique": "inlay"
-    },
-    {
-      "id": "orbit-dsa-1u-any-R3-1",
-      "legend": "orbit",
-      "profile": "dsa",
-      "size": "1u",
-      "row": "any",
-      "key": "R3-1",
-      "char": null,
-      "file": "legends/orbit-dsa-1u-any-R3-1-inlay.stl",
-      "body": "legends/orbit-dsa-1u-any-R3-1-body.stl",
-      "technique": "inlay"
-    },
-    {
-      "id": "orbit-dsa-1u-any-R3-2",
-      "legend": "orbit",
-      "profile": "dsa",
-      "size": "1u",
-      "row": "any",
-      "key": "R3-2",
-      "char": null,
-      "file": "legends/orbit-dsa-1u-any-R3-2-inlay.stl",
-      "body": "legends/orbit-dsa-1u-any-R3-2-body.stl",
-      "technique": "inlay"
-    },
-    {
       "id": "orb-dsa-1.5u-any",
       "legend": "orb",
       "profile": "dsa",
@@ -1225,30 +961,6 @@
       "char": null,
       "file": "legends/v-dsa-1.5u-any-inlay.stl",
       "body": "legends/v-dsa-1.5u-any-body.stl",
-      "technique": "inlay"
-    },
-    {
-      "id": "orbit-dsa-1.5u-any-L3-2",
-      "legend": "orbit",
-      "profile": "dsa",
-      "size": "1.5u",
-      "row": "any",
-      "key": "L3-2",
-      "char": null,
-      "file": "legends/orbit-dsa-1.5u-any-L3-2-inlay.stl",
-      "body": "legends/orbit-dsa-1.5u-any-L3-2-body.stl",
-      "technique": "inlay"
-    },
-    {
-      "id": "orbit-dsa-1.5u-any-R3-0",
-      "legend": "orbit",
-      "profile": "dsa",
-      "size": "1.5u",
-      "row": "any",
-      "key": "R3-0",
-      "char": null,
-      "file": "legends/orbit-dsa-1.5u-any-R3-0-inlay.stl",
-      "body": "legends/orbit-dsa-1.5u-any-R3-0-body.stl",
       "technique": "inlay"
     },
     {
@@ -1276,30 +988,6 @@
       "technique": "inlay"
     },
     {
-      "id": "orbit-sa-1u-r1-L0-0",
-      "legend": "orbit",
-      "profile": "sa",
-      "size": "1u",
-      "row": "r1",
-      "key": "L0-0",
-      "char": null,
-      "file": "legends/orbit-sa-1u-r1-L0-0-inlay.stl",
-      "body": "legends/orbit-sa-1u-r1-L0-0-body.stl",
-      "technique": "inlay"
-    },
-    {
-      "id": "orbit-sa-1u-r1-R0-5",
-      "legend": "orbit",
-      "profile": "sa",
-      "size": "1u",
-      "row": "r1",
-      "key": "R0-5",
-      "char": null,
-      "file": "legends/orbit-sa-1u-r1-R0-5-inlay.stl",
-      "body": "legends/orbit-sa-1u-r1-R0-5-body.stl",
-      "technique": "inlay"
-    },
-    {
       "id": "orb-sa-1u-r2",
       "legend": "orb",
       "profile": "sa",
@@ -1321,30 +1009,6 @@
       "char": null,
       "file": "legends/v-sa-1u-r2-inlay.stl",
       "body": "legends/v-sa-1u-r2-body.stl",
-      "technique": "inlay"
-    },
-    {
-      "id": "orbit-sa-1u-r2-L1-0",
-      "legend": "orbit",
-      "profile": "sa",
-      "size": "1u",
-      "row": "r2",
-      "key": "L1-0",
-      "char": null,
-      "file": "legends/orbit-sa-1u-r2-L1-0-inlay.stl",
-      "body": "legends/orbit-sa-1u-r2-L1-0-body.stl",
-      "technique": "inlay"
-    },
-    {
-      "id": "orbit-sa-1u-r2-R1-5",
-      "legend": "orbit",
-      "profile": "sa",
-      "size": "1u",
-      "row": "r2",
-      "key": "R1-5",
-      "char": null,
-      "file": "legends/orbit-sa-1u-r2-R1-5-inlay.stl",
-      "body": "legends/orbit-sa-1u-r2-R1-5-body.stl",
       "technique": "inlay"
     },
     {
@@ -1372,30 +1036,6 @@
       "technique": "inlay"
     },
     {
-      "id": "orbit-sa-1u-r3-L2-0",
-      "legend": "orbit",
-      "profile": "sa",
-      "size": "1u",
-      "row": "r3",
-      "key": "L2-0",
-      "char": null,
-      "file": "legends/orbit-sa-1u-r3-L2-0-inlay.stl",
-      "body": "legends/orbit-sa-1u-r3-L2-0-body.stl",
-      "technique": "inlay"
-    },
-    {
-      "id": "orbit-sa-1u-r3-R2-5",
-      "legend": "orbit",
-      "profile": "sa",
-      "size": "1u",
-      "row": "r3",
-      "key": "R2-5",
-      "char": null,
-      "file": "legends/orbit-sa-1u-r3-R2-5-inlay.stl",
-      "body": "legends/orbit-sa-1u-r3-R2-5-body.stl",
-      "technique": "inlay"
-    },
-    {
       "id": "orb-sa-1u-thumb",
       "legend": "orb",
       "profile": "sa",
@@ -1417,54 +1057,6 @@
       "char": null,
       "file": "legends/v-sa-1u-thumb-inlay.stl",
       "body": "legends/v-sa-1u-thumb-body.stl",
-      "technique": "inlay"
-    },
-    {
-      "id": "orbit-sa-1u-thumb-L3-0",
-      "legend": "orbit",
-      "profile": "sa",
-      "size": "1u",
-      "row": "thumb",
-      "key": "L3-0",
-      "char": null,
-      "file": "legends/orbit-sa-1u-thumb-L3-0-inlay.stl",
-      "body": "legends/orbit-sa-1u-thumb-L3-0-body.stl",
-      "technique": "inlay"
-    },
-    {
-      "id": "orbit-sa-1u-thumb-L3-1",
-      "legend": "orbit",
-      "profile": "sa",
-      "size": "1u",
-      "row": "thumb",
-      "key": "L3-1",
-      "char": null,
-      "file": "legends/orbit-sa-1u-thumb-L3-1-inlay.stl",
-      "body": "legends/orbit-sa-1u-thumb-L3-1-body.stl",
-      "technique": "inlay"
-    },
-    {
-      "id": "orbit-sa-1u-thumb-R3-1",
-      "legend": "orbit",
-      "profile": "sa",
-      "size": "1u",
-      "row": "thumb",
-      "key": "R3-1",
-      "char": null,
-      "file": "legends/orbit-sa-1u-thumb-R3-1-inlay.stl",
-      "body": "legends/orbit-sa-1u-thumb-R3-1-body.stl",
-      "technique": "inlay"
-    },
-    {
-      "id": "orbit-sa-1u-thumb-R3-2",
-      "legend": "orbit",
-      "profile": "sa",
-      "size": "1u",
-      "row": "thumb",
-      "key": "R3-2",
-      "char": null,
-      "file": "legends/orbit-sa-1u-thumb-R3-2-inlay.stl",
-      "body": "legends/orbit-sa-1u-thumb-R3-2-body.stl",
       "technique": "inlay"
     },
     {
@@ -1492,30 +1084,6 @@
       "technique": "inlay"
     },
     {
-      "id": "orbit-sa-1.5u-thumb-L3-2",
-      "legend": "orbit",
-      "profile": "sa",
-      "size": "1.5u",
-      "row": "thumb",
-      "key": "L3-2",
-      "char": null,
-      "file": "legends/orbit-sa-1.5u-thumb-L3-2-inlay.stl",
-      "body": "legends/orbit-sa-1.5u-thumb-L3-2-body.stl",
-      "technique": "inlay"
-    },
-    {
-      "id": "orbit-sa-1.5u-thumb-R3-0",
-      "legend": "orbit",
-      "profile": "sa",
-      "size": "1.5u",
-      "row": "thumb",
-      "key": "R3-0",
-      "char": null,
-      "file": "legends/orbit-sa-1.5u-thumb-R3-0-inlay.stl",
-      "body": "legends/orbit-sa-1.5u-thumb-R3-0-body.stl",
-      "technique": "inlay"
-    },
-    {
       "id": "orb-low-1u-r1",
       "legend": "orb",
       "profile": "low",
@@ -1537,30 +1105,6 @@
       "char": null,
       "file": "legends/v-low-1u-r1-inlay.stl",
       "body": "legends/v-low-1u-r1-body.stl",
-      "technique": "inlay"
-    },
-    {
-      "id": "orbit-low-1u-r1-L0-0",
-      "legend": "orbit",
-      "profile": "low",
-      "size": "1u",
-      "row": "r1",
-      "key": "L0-0",
-      "char": null,
-      "file": "legends/orbit-low-1u-r1-L0-0-inlay.stl",
-      "body": "legends/orbit-low-1u-r1-L0-0-body.stl",
-      "technique": "inlay"
-    },
-    {
-      "id": "orbit-low-1u-r1-R0-5",
-      "legend": "orbit",
-      "profile": "low",
-      "size": "1u",
-      "row": "r1",
-      "key": "R0-5",
-      "char": null,
-      "file": "legends/orbit-low-1u-r1-R0-5-inlay.stl",
-      "body": "legends/orbit-low-1u-r1-R0-5-body.stl",
       "technique": "inlay"
     },
     {
@@ -1588,30 +1132,6 @@
       "technique": "inlay"
     },
     {
-      "id": "orbit-low-1u-r2-L1-0",
-      "legend": "orbit",
-      "profile": "low",
-      "size": "1u",
-      "row": "r2",
-      "key": "L1-0",
-      "char": null,
-      "file": "legends/orbit-low-1u-r2-L1-0-inlay.stl",
-      "body": "legends/orbit-low-1u-r2-L1-0-body.stl",
-      "technique": "inlay"
-    },
-    {
-      "id": "orbit-low-1u-r2-R1-5",
-      "legend": "orbit",
-      "profile": "low",
-      "size": "1u",
-      "row": "r2",
-      "key": "R1-5",
-      "char": null,
-      "file": "legends/orbit-low-1u-r2-R1-5-inlay.stl",
-      "body": "legends/orbit-low-1u-r2-R1-5-body.stl",
-      "technique": "inlay"
-    },
-    {
       "id": "orb-low-1u-r3",
       "legend": "orb",
       "profile": "low",
@@ -1633,30 +1153,6 @@
       "char": null,
       "file": "legends/v-low-1u-r3-inlay.stl",
       "body": "legends/v-low-1u-r3-body.stl",
-      "technique": "inlay"
-    },
-    {
-      "id": "orbit-low-1u-r3-L2-0",
-      "legend": "orbit",
-      "profile": "low",
-      "size": "1u",
-      "row": "r3",
-      "key": "L2-0",
-      "char": null,
-      "file": "legends/orbit-low-1u-r3-L2-0-inlay.stl",
-      "body": "legends/orbit-low-1u-r3-L2-0-body.stl",
-      "technique": "inlay"
-    },
-    {
-      "id": "orbit-low-1u-r3-R2-5",
-      "legend": "orbit",
-      "profile": "low",
-      "size": "1u",
-      "row": "r3",
-      "key": "R2-5",
-      "char": null,
-      "file": "legends/orbit-low-1u-r3-R2-5-inlay.stl",
-      "body": "legends/orbit-low-1u-r3-R2-5-body.stl",
       "technique": "inlay"
     },
     {
@@ -1684,54 +1180,6 @@
       "technique": "inlay"
     },
     {
-      "id": "orbit-low-1u-thumb-L3-0",
-      "legend": "orbit",
-      "profile": "low",
-      "size": "1u",
-      "row": "thumb",
-      "key": "L3-0",
-      "char": null,
-      "file": "legends/orbit-low-1u-thumb-L3-0-inlay.stl",
-      "body": "legends/orbit-low-1u-thumb-L3-0-body.stl",
-      "technique": "inlay"
-    },
-    {
-      "id": "orbit-low-1u-thumb-L3-1",
-      "legend": "orbit",
-      "profile": "low",
-      "size": "1u",
-      "row": "thumb",
-      "key": "L3-1",
-      "char": null,
-      "file": "legends/orbit-low-1u-thumb-L3-1-inlay.stl",
-      "body": "legends/orbit-low-1u-thumb-L3-1-body.stl",
-      "technique": "inlay"
-    },
-    {
-      "id": "orbit-low-1u-thumb-R3-1",
-      "legend": "orbit",
-      "profile": "low",
-      "size": "1u",
-      "row": "thumb",
-      "key": "R3-1",
-      "char": null,
-      "file": "legends/orbit-low-1u-thumb-R3-1-inlay.stl",
-      "body": "legends/orbit-low-1u-thumb-R3-1-body.stl",
-      "technique": "inlay"
-    },
-    {
-      "id": "orbit-low-1u-thumb-R3-2",
-      "legend": "orbit",
-      "profile": "low",
-      "size": "1u",
-      "row": "thumb",
-      "key": "R3-2",
-      "char": null,
-      "file": "legends/orbit-low-1u-thumb-R3-2-inlay.stl",
-      "body": "legends/orbit-low-1u-thumb-R3-2-body.stl",
-      "technique": "inlay"
-    },
-    {
       "id": "orb-low-1.5u-thumb",
       "legend": "orb",
       "profile": "low",
@@ -1753,30 +1201,6 @@
       "char": null,
       "file": "legends/v-low-1.5u-thumb-inlay.stl",
       "body": "legends/v-low-1.5u-thumb-body.stl",
-      "technique": "inlay"
-    },
-    {
-      "id": "orbit-low-1.5u-thumb-L3-2",
-      "legend": "orbit",
-      "profile": "low",
-      "size": "1.5u",
-      "row": "thumb",
-      "key": "L3-2",
-      "char": null,
-      "file": "legends/orbit-low-1.5u-thumb-L3-2-inlay.stl",
-      "body": "legends/orbit-low-1.5u-thumb-L3-2-body.stl",
-      "technique": "inlay"
-    },
-    {
-      "id": "orbit-low-1.5u-thumb-R3-0",
-      "legend": "orbit",
-      "profile": "low",
-      "size": "1.5u",
-      "row": "thumb",
-      "key": "R3-0",
-      "char": null,
-      "file": "legends/orbit-low-1.5u-thumb-R3-0-inlay.stl",
-      "body": "legends/orbit-low-1.5u-thumb-R3-0-body.stl",
       "technique": "inlay"
     }
   ],
@@ -1874,465 +1298,3796 @@
   "positions": [
     {
       "key": "L0-0",
+      "switch": "SW1",
       "side": "L",
-      "col": 0,
       "row": "r1",
-      "x": 0,
-      "y": 0.375,
+      "col": 0,
       "size": "1u",
       "zone": "edge",
-      "label": "Tab"
+      "label": "Tab",
+      "x_mm": 20.108,
+      "y_mm": 35.78,
+      "rot_deg": 0.0,
+      "x": 0.0,
+      "y": 0.375,
+      "rot": 0.0
     },
     {
       "key": "L0-1",
+      "switch": "SW2",
       "side": "L",
-      "col": 1,
       "row": "r1",
-      "x": 1,
-      "y": 0.375,
+      "col": 1,
       "size": "1u",
       "zone": "alpha",
-      "label": "Q"
+      "label": "Q",
+      "x_mm": 39.108,
+      "y_mm": 35.78,
+      "rot_deg": 0.0,
+      "x": 0.9974,
+      "y": 0.375,
+      "rot": 0.0
     },
     {
       "key": "L0-2",
+      "switch": "SW3",
       "side": "L",
-      "col": 2,
       "row": "r1",
-      "x": 2,
-      "y": 0.125,
+      "col": 2,
       "size": "1u",
       "zone": "alpha",
-      "label": "W"
+      "label": "W",
+      "x_mm": 58.108,
+      "y_mm": 31.03,
+      "rot_deg": 0.0,
+      "x": 1.9948,
+      "y": 0.1257,
+      "rot": 0.0
     },
     {
       "key": "L0-3",
+      "switch": "SW4",
       "side": "L",
-      "col": 3,
       "row": "r1",
-      "x": 3,
-      "y": 0,
+      "col": 3,
       "size": "1u",
       "zone": "alpha",
-      "label": "E"
+      "label": "E",
+      "x_mm": 77.108,
+      "y_mm": 28.655,
+      "rot_deg": 0.0,
+      "x": 2.9921,
+      "y": 0.001,
+      "rot": 0.0
     },
     {
       "key": "L0-4",
+      "switch": "SW5",
       "side": "L",
-      "col": 4,
       "row": "r1",
-      "x": 4,
-      "y": 0.125,
+      "col": 4,
       "size": "1u",
       "zone": "alpha",
-      "label": "R"
+      "label": "R",
+      "x_mm": 96.108,
+      "y_mm": 31.03,
+      "rot_deg": 0.0,
+      "x": 3.9895,
+      "y": 0.1257,
+      "rot": 0.0
     },
     {
       "key": "L0-5",
+      "switch": "SW6",
       "side": "L",
+      "row": "r1",
       "col": 5,
-      "row": "r1",
-      "x": 5,
-      "y": 0.25,
       "size": "1u",
       "zone": "alpha",
-      "label": "T"
-    },
-    {
-      "key": "R0-0",
-      "side": "R",
-      "col": 0,
-      "row": "r1",
-      "x": 9,
-      "y": 0.25,
-      "size": "1u",
-      "zone": "alpha",
-      "label": "Y"
-    },
-    {
-      "key": "R0-1",
-      "side": "R",
-      "col": 1,
-      "row": "r1",
-      "x": 10,
-      "y": 0.125,
-      "size": "1u",
-      "zone": "alpha",
-      "label": "U"
-    },
-    {
-      "key": "R0-2",
-      "side": "R",
-      "col": 2,
-      "row": "r1",
-      "x": 11,
-      "y": 0,
-      "size": "1u",
-      "zone": "alpha",
-      "label": "I"
-    },
-    {
-      "key": "R0-3",
-      "side": "R",
-      "col": 3,
-      "row": "r1",
-      "x": 12,
-      "y": 0.125,
-      "size": "1u",
-      "zone": "alpha",
-      "label": "O"
-    },
-    {
-      "key": "R0-4",
-      "side": "R",
-      "col": 4,
-      "row": "r1",
-      "x": 13,
-      "y": 0.375,
-      "size": "1u",
-      "zone": "alpha",
-      "label": "P"
-    },
-    {
-      "key": "R0-5",
-      "side": "R",
-      "col": 5,
-      "row": "r1",
-      "x": 14,
-      "y": 0.375,
-      "size": "1u",
-      "zone": "edge",
-      "label": "⌫"
+      "label": "T",
+      "x_mm": 115.108,
+      "y_mm": 33.405,
+      "rot_deg": 0.0,
+      "x": 4.9869,
+      "y": 0.2503,
+      "rot": 0.0
     },
     {
       "key": "L1-0",
+      "switch": "SW7",
       "side": "L",
-      "col": 0,
       "row": "r2",
-      "x": 0,
-      "y": 1.375,
+      "col": 0,
       "size": "1u",
       "zone": "edge",
-      "label": "Ctrl"
+      "label": "Ctrl",
+      "x_mm": 20.108,
+      "y_mm": 54.78,
+      "rot_deg": 0.0,
+      "x": 0.0,
+      "y": 1.3724,
+      "rot": 0.0
     },
     {
       "key": "L1-1",
+      "switch": "SW8",
       "side": "L",
-      "col": 1,
       "row": "r2",
-      "x": 1,
-      "y": 1.375,
+      "col": 1,
       "size": "1u",
       "zone": "alpha",
-      "label": "A"
+      "label": "A",
+      "x_mm": 39.108,
+      "y_mm": 54.78,
+      "rot_deg": 0.0,
+      "x": 0.9974,
+      "y": 1.3724,
+      "rot": 0.0
     },
     {
       "key": "L1-2",
+      "switch": "SW9",
       "side": "L",
-      "col": 2,
       "row": "r2",
-      "x": 2,
-      "y": 1.125,
+      "col": 2,
       "size": "1u",
       "zone": "alpha",
-      "label": "S"
+      "label": "S",
+      "x_mm": 58.108,
+      "y_mm": 50.03,
+      "rot_deg": 0.0,
+      "x": 1.9948,
+      "y": 1.123,
+      "rot": 0.0
     },
     {
       "key": "L1-3",
+      "switch": "SW10",
       "side": "L",
-      "col": 3,
       "row": "r2",
-      "x": 3,
-      "y": 1,
+      "col": 3,
       "size": "1u",
       "zone": "alpha",
-      "label": "D"
+      "label": "D",
+      "x_mm": 77.108,
+      "y_mm": 47.655,
+      "rot_deg": 0.0,
+      "x": 2.9921,
+      "y": 0.9984,
+      "rot": 0.0
     },
     {
       "key": "L1-4",
+      "switch": "SW11",
       "side": "L",
-      "col": 4,
       "row": "r2",
-      "x": 4,
-      "y": 1.125,
+      "col": 4,
       "size": "1u",
       "zone": "alpha",
-      "label": "F"
+      "label": "F",
+      "x_mm": 96.108,
+      "y_mm": 50.03,
+      "rot_deg": 0.0,
+      "x": 3.9895,
+      "y": 1.123,
+      "rot": 0.0
     },
     {
       "key": "L1-5",
+      "switch": "SW12",
       "side": "L",
+      "row": "r2",
       "col": 5,
-      "row": "r2",
-      "x": 5,
-      "y": 1.25,
       "size": "1u",
       "zone": "alpha",
-      "label": "G"
-    },
-    {
-      "key": "R1-0",
-      "side": "R",
-      "col": 0,
-      "row": "r2",
-      "x": 9,
-      "y": 1.25,
-      "size": "1u",
-      "zone": "alpha",
-      "label": "H"
-    },
-    {
-      "key": "R1-1",
-      "side": "R",
-      "col": 1,
-      "row": "r2",
-      "x": 10,
-      "y": 1.125,
-      "size": "1u",
-      "zone": "alpha",
-      "label": "J"
-    },
-    {
-      "key": "R1-2",
-      "side": "R",
-      "col": 2,
-      "row": "r2",
-      "x": 11,
-      "y": 1,
-      "size": "1u",
-      "zone": "alpha",
-      "label": "K"
-    },
-    {
-      "key": "R1-3",
-      "side": "R",
-      "col": 3,
-      "row": "r2",
-      "x": 12,
-      "y": 1.125,
-      "size": "1u",
-      "zone": "alpha",
-      "label": "L"
-    },
-    {
-      "key": "R1-4",
-      "side": "R",
-      "col": 4,
-      "row": "r2",
-      "x": 13,
-      "y": 1.375,
-      "size": "1u",
-      "zone": "alpha",
-      "label": "Ñ"
-    },
-    {
-      "key": "R1-5",
-      "side": "R",
-      "col": 5,
-      "row": "r2",
-      "x": 14,
-      "y": 1.375,
-      "size": "1u",
-      "zone": "edge",
-      "label": "´"
+      "label": "G",
+      "x_mm": 115.108,
+      "y_mm": 52.405,
+      "rot_deg": 0.0,
+      "x": 4.9869,
+      "y": 1.2477,
+      "rot": 0.0
     },
     {
       "key": "L2-0",
+      "switch": "SW13",
       "side": "L",
-      "col": 0,
       "row": "r3",
-      "x": 0,
-      "y": 2.375,
+      "col": 0,
       "size": "1u",
       "zone": "edge",
-      "label": "⇧"
+      "label": "⇧",
+      "x_mm": 20.108,
+      "y_mm": 73.78,
+      "rot_deg": 0.0,
+      "x": 0.0,
+      "y": 2.3698,
+      "rot": 0.0
     },
     {
       "key": "L2-1",
+      "switch": "SW14",
       "side": "L",
-      "col": 1,
       "row": "r3",
-      "x": 1,
-      "y": 2.375,
+      "col": 1,
       "size": "1u",
       "zone": "alpha",
-      "label": "Z"
+      "label": "Z",
+      "x_mm": 39.108,
+      "y_mm": 73.78,
+      "rot_deg": 0.0,
+      "x": 0.9974,
+      "y": 2.3698,
+      "rot": 0.0
     },
     {
       "key": "L2-2",
+      "switch": "SW15",
       "side": "L",
-      "col": 2,
       "row": "r3",
-      "x": 2,
-      "y": 2.125,
+      "col": 2,
       "size": "1u",
       "zone": "alpha",
-      "label": "X"
+      "label": "X",
+      "x_mm": 58.108,
+      "y_mm": 69.03,
+      "rot_deg": 0.0,
+      "x": 1.9948,
+      "y": 2.1204,
+      "rot": 0.0
     },
     {
       "key": "L2-3",
+      "switch": "SW16",
       "side": "L",
-      "col": 3,
       "row": "r3",
-      "x": 3,
-      "y": 2,
+      "col": 3,
       "size": "1u",
       "zone": "alpha",
-      "label": "C"
+      "label": "C",
+      "x_mm": 77.108,
+      "y_mm": 66.655,
+      "rot_deg": 0.0,
+      "x": 2.9921,
+      "y": 1.9957,
+      "rot": 0.0
     },
     {
       "key": "L2-4",
+      "switch": "SW17",
       "side": "L",
-      "col": 4,
       "row": "r3",
-      "x": 4,
-      "y": 2.125,
+      "col": 4,
       "size": "1u",
       "zone": "alpha",
-      "label": "V"
+      "label": "V",
+      "x_mm": 96.108,
+      "y_mm": 69.03,
+      "rot_deg": 0.0,
+      "x": 3.9895,
+      "y": 2.1204,
+      "rot": 0.0
     },
     {
       "key": "L2-5",
+      "switch": "SW18",
       "side": "L",
+      "row": "r3",
       "col": 5,
-      "row": "r3",
-      "x": 5,
-      "y": 2.25,
       "size": "1u",
       "zone": "alpha",
-      "label": "B"
-    },
-    {
-      "key": "R2-0",
-      "side": "R",
-      "col": 0,
-      "row": "r3",
-      "x": 9,
-      "y": 2.25,
-      "size": "1u",
-      "zone": "alpha",
-      "label": "N"
-    },
-    {
-      "key": "R2-1",
-      "side": "R",
-      "col": 1,
-      "row": "r3",
-      "x": 10,
-      "y": 2.125,
-      "size": "1u",
-      "zone": "alpha",
-      "label": "M"
-    },
-    {
-      "key": "R2-2",
-      "side": "R",
-      "col": 2,
-      "row": "r3",
-      "x": 11,
-      "y": 2,
-      "size": "1u",
-      "zone": "alpha",
-      "label": ","
-    },
-    {
-      "key": "R2-3",
-      "side": "R",
-      "col": 3,
-      "row": "r3",
-      "x": 12,
-      "y": 2.125,
-      "size": "1u",
-      "zone": "alpha",
-      "label": "."
-    },
-    {
-      "key": "R2-4",
-      "side": "R",
-      "col": 4,
-      "row": "r3",
-      "x": 13,
-      "y": 2.375,
-      "size": "1u",
-      "zone": "alpha",
-      "label": "-"
-    },
-    {
-      "key": "R2-5",
-      "side": "R",
-      "col": 5,
-      "row": "r3",
-      "x": 14,
-      "y": 2.375,
-      "size": "1u",
-      "zone": "edge",
-      "label": "⇧"
+      "label": "B",
+      "x_mm": 115.108,
+      "y_mm": 71.405,
+      "rot_deg": 0.0,
+      "x": 4.9869,
+      "y": 2.2451,
+      "rot": 0.0
     },
     {
       "key": "L3-0",
+      "switch": "SW19",
       "side": "L",
-      "col": 0,
       "row": "thumb",
-      "x": 4,
-      "y": 3.7,
+      "col": 0,
       "size": "1u",
       "zone": "thumb",
-      "label": "⌘"
+      "label": "⌘",
+      "x_mm": 86.608,
+      "y_mm": 88.655,
+      "rot_deg": 0.0,
+      "x": 3.4908,
+      "y": 3.1506,
+      "rot": 0.0
     },
     {
       "key": "L3-1",
+      "switch": "SW20",
       "side": "L",
-      "col": 1,
       "row": "thumb",
-      "x": 5,
-      "y": 3.7,
+      "col": 1,
       "size": "1u",
       "zone": "thumb",
-      "label": "Navegación"
+      "label": "Navegación",
+      "x_mm": 107.608,
+      "y_mm": 91.405,
+      "rot_deg": -15.0,
+      "x": 4.5932,
+      "y": 3.2949,
+      "rot": -15.0
     },
     {
       "key": "L3-2",
+      "switch": "SW21",
       "side": "L",
-      "col": 2,
       "row": "thumb",
-      "x": 6,
-      "y": 3.2,
+      "col": 2,
       "size": "1.5u",
       "zone": "thumb",
-      "label": "Space"
+      "label": "Space",
+      "x_mm": 129.857,
+      "y_mm": 95.155,
+      "rot_deg": -30.0,
+      "x": 5.7612,
+      "y": 3.4918,
+      "rot": -30.0
+    },
+    {
+      "key": "R0-0",
+      "switch": "SW27",
+      "side": "R",
+      "row": "r1",
+      "col": 0,
+      "size": "1u",
+      "zone": "alpha",
+      "label": "Y",
+      "x_mm": 181.607,
+      "y_mm": 33.405,
+      "rot_deg": 0.0,
+      "x": 8.4777,
+      "y": 0.2503,
+      "rot": 0.0
+    },
+    {
+      "key": "R0-1",
+      "switch": "SW26",
+      "side": "R",
+      "row": "r1",
+      "col": 1,
+      "size": "1u",
+      "zone": "alpha",
+      "label": "U",
+      "x_mm": 200.614,
+      "y_mm": 31.025,
+      "rot_deg": 0.0,
+      "x": 9.4754,
+      "y": 0.1254,
+      "rot": 0.0
+    },
+    {
+      "key": "R0-2",
+      "switch": "SW25",
+      "side": "R",
+      "row": "r1",
+      "col": 2,
+      "size": "1u",
+      "zone": "alpha",
+      "label": "I",
+      "x_mm": 219.614,
+      "y_mm": 28.65,
+      "rot_deg": 0.0,
+      "x": 10.4728,
+      "y": 0.0007,
+      "rot": 0.0
+    },
+    {
+      "key": "R0-3",
+      "switch": "SW24",
+      "side": "R",
+      "row": "r1",
+      "col": 3,
+      "size": "1u",
+      "zone": "alpha",
+      "label": "O",
+      "x_mm": 238.614,
+      "y_mm": 31.025,
+      "rot_deg": 0.0,
+      "x": 11.4702,
+      "y": 0.1254,
+      "rot": 0.0
+    },
+    {
+      "key": "R0-4",
+      "switch": "SW23",
+      "side": "R",
+      "row": "r1",
+      "col": 4,
+      "size": "1u",
+      "zone": "alpha",
+      "label": "P",
+      "x_mm": 257.615,
+      "y_mm": 35.775,
+      "rot_deg": 0.0,
+      "x": 12.4676,
+      "y": 0.3747,
+      "rot": 0.0
+    },
+    {
+      "key": "R0-5",
+      "switch": "SW22",
+      "side": "R",
+      "row": "r1",
+      "col": 5,
+      "size": "1u",
+      "zone": "edge",
+      "label": "⌫",
+      "x_mm": 276.615,
+      "y_mm": 35.775,
+      "rot_deg": 0.0,
+      "x": 13.4649,
+      "y": 0.3747,
+      "rot": 0.0
+    },
+    {
+      "key": "R1-0",
+      "switch": "SW33",
+      "side": "R",
+      "row": "r2",
+      "col": 0,
+      "size": "1u",
+      "zone": "alpha",
+      "label": "H",
+      "x_mm": 181.614,
+      "y_mm": 52.4,
+      "rot_deg": 0.0,
+      "x": 8.4781,
+      "y": 1.2474,
+      "rot": 0.0
+    },
+    {
+      "key": "R1-1",
+      "switch": "SW32",
+      "side": "R",
+      "row": "r2",
+      "col": 1,
+      "size": "1u",
+      "zone": "alpha",
+      "label": "J",
+      "x_mm": 200.614,
+      "y_mm": 50.025,
+      "rot_deg": 0.0,
+      "x": 9.4754,
+      "y": 1.1228,
+      "rot": 0.0
+    },
+    {
+      "key": "R1-2",
+      "switch": "SW31",
+      "side": "R",
+      "row": "r2",
+      "col": 2,
+      "size": "1u",
+      "zone": "alpha",
+      "label": "K",
+      "x_mm": 219.614,
+      "y_mm": 47.65,
+      "rot_deg": 0.0,
+      "x": 10.4728,
+      "y": 0.9981,
+      "rot": 0.0
+    },
+    {
+      "key": "R1-3",
+      "switch": "SW30",
+      "side": "R",
+      "row": "r2",
+      "col": 3,
+      "size": "1u",
+      "zone": "alpha",
+      "label": "L",
+      "x_mm": 238.614,
+      "y_mm": 50.025,
+      "rot_deg": 0.0,
+      "x": 11.4702,
+      "y": 1.1228,
+      "rot": 0.0
+    },
+    {
+      "key": "R1-4",
+      "switch": "SW29",
+      "side": "R",
+      "row": "r2",
+      "col": 4,
+      "size": "1u",
+      "zone": "alpha",
+      "label": "Ñ",
+      "x_mm": 257.615,
+      "y_mm": 54.775,
+      "rot_deg": 0.0,
+      "x": 12.4676,
+      "y": 1.3721,
+      "rot": 0.0
+    },
+    {
+      "key": "R1-5",
+      "switch": "SW28",
+      "side": "R",
+      "row": "r2",
+      "col": 5,
+      "size": "1u",
+      "zone": "edge",
+      "label": "´",
+      "x_mm": 276.615,
+      "y_mm": 54.775,
+      "rot_deg": 0.0,
+      "x": 13.4649,
+      "y": 1.3721,
+      "rot": 0.0
+    },
+    {
+      "key": "R2-0",
+      "switch": "SW39",
+      "side": "R",
+      "row": "r3",
+      "col": 0,
+      "size": "1u",
+      "zone": "alpha",
+      "label": "N",
+      "x_mm": 181.614,
+      "y_mm": 71.4,
+      "rot_deg": 0.0,
+      "x": 8.4781,
+      "y": 2.2448,
+      "rot": 0.0
+    },
+    {
+      "key": "R2-1",
+      "switch": "SW38",
+      "side": "R",
+      "row": "r3",
+      "col": 1,
+      "size": "1u",
+      "zone": "alpha",
+      "label": "M",
+      "x_mm": 200.614,
+      "y_mm": 69.025,
+      "rot_deg": 0.0,
+      "x": 9.4754,
+      "y": 2.1201,
+      "rot": 0.0
+    },
+    {
+      "key": "R2-2",
+      "switch": "SW37",
+      "side": "R",
+      "row": "r3",
+      "col": 2,
+      "size": "1u",
+      "zone": "alpha",
+      "label": ",",
+      "x_mm": 219.614,
+      "y_mm": 66.65,
+      "rot_deg": 0.0,
+      "x": 10.4728,
+      "y": 1.9955,
+      "rot": 0.0
+    },
+    {
+      "key": "R2-3",
+      "switch": "SW36",
+      "side": "R",
+      "row": "r3",
+      "col": 3,
+      "size": "1u",
+      "zone": "alpha",
+      "label": ".",
+      "x_mm": 238.614,
+      "y_mm": 69.025,
+      "rot_deg": 0.0,
+      "x": 11.4702,
+      "y": 2.1201,
+      "rot": 0.0
+    },
+    {
+      "key": "R2-4",
+      "switch": "SW35",
+      "side": "R",
+      "row": "r3",
+      "col": 4,
+      "size": "1u",
+      "zone": "alpha",
+      "label": "-",
+      "x_mm": 257.615,
+      "y_mm": 73.775,
+      "rot_deg": 0.0,
+      "x": 12.4676,
+      "y": 2.3695,
+      "rot": 0.0
+    },
+    {
+      "key": "R2-5",
+      "switch": "SW34",
+      "side": "R",
+      "row": "r3",
+      "col": 5,
+      "size": "1u",
+      "zone": "edge",
+      "label": "⇧",
+      "x_mm": 276.615,
+      "y_mm": 73.775,
+      "rot_deg": 0.0,
+      "x": 13.4649,
+      "y": 2.3695,
+      "rot": 0.0
     },
     {
       "key": "R3-0",
+      "switch": "SW42",
       "side": "R",
-      "col": 0,
       "row": "thumb",
-      "x": 8,
-      "y": 3.2,
+      "col": 0,
       "size": "1.5u",
       "zone": "thumb",
-      "label": "Enter"
+      "label": "Enter",
+      "x_mm": 166.864,
+      "y_mm": 95.15,
+      "rot_deg": 30.0,
+      "x": 7.7038,
+      "y": 3.4915,
+      "rot": 30.0
     },
     {
       "key": "R3-1",
+      "switch": "SW41",
       "side": "R",
-      "col": 1,
       "row": "thumb",
-      "x": 9,
-      "y": 3.7,
+      "col": 1,
       "size": "1u",
       "zone": "thumb",
-      "label": "Sistema"
+      "label": "Sistema",
+      "x_mm": 189.114,
+      "y_mm": 91.4,
+      "rot_deg": 15.0,
+      "x": 8.8718,
+      "y": 3.2947,
+      "rot": 15.0
     },
     {
       "key": "R3-2",
+      "switch": "SW40",
       "side": "R",
-      "col": 2,
       "row": "thumb",
-      "x": 10,
-      "y": 3.7,
+      "col": 2,
       "size": "1u",
       "zone": "thumb",
-      "label": "⌥"
+      "label": "⌥",
+      "x_mm": 210.114,
+      "y_mm": 88.65,
+      "rot_deg": 0.0,
+      "x": 9.9741,
+      "y": 3.1503,
+      "rot": 0.0
     }
-  ]
+  ],
+  "board": {
+    "outline": {
+      "L": [
+        [
+          4.487696,
+          -0.222136
+        ],
+        [
+          4.485905,
+          -0.222197
+        ],
+        [
+          4.484122,
+          -0.222381
+        ],
+        [
+          4.482356,
+          -0.222685
+        ],
+        [
+          4.480615,
+          -0.22311
+        ],
+        [
+          4.478906,
+          -0.223652
+        ],
+        [
+          4.477239,
+          -0.224309
+        ],
+        [
+          4.475621,
+          -0.225079
+        ],
+        [
+          4.474059,
+          -0.225957
+        ],
+        [
+          4.47256,
+          -0.22694
+        ],
+        [
+          4.471132,
+          -0.228023
+        ],
+        [
+          4.469781,
+          -0.229201
+        ],
+        [
+          4.468514,
+          -0.230468
+        ],
+        [
+          4.467336,
+          -0.231819
+        ],
+        [
+          4.466253,
+          -0.233247
+        ],
+        [
+          4.46527,
+          -0.234746
+        ],
+        [
+          4.464392,
+          -0.236308
+        ],
+        [
+          4.463622,
+          -0.237926
+        ],
+        [
+          4.462965,
+          -0.239594
+        ],
+        [
+          4.462423,
+          -0.241302
+        ],
+        [
+          4.461998,
+          -0.243043
+        ],
+        [
+          4.461694,
+          -0.244809
+        ],
+        [
+          4.461511,
+          -0.246592
+        ],
+        [
+          4.461449,
+          -0.248383
+        ],
+        [
+          4.46145,
+          -0.327123
+        ],
+        [
+          4.461389,
+          -0.328914
+        ],
+        [
+          4.461205,
+          -0.330697
+        ],
+        [
+          4.460901,
+          -0.332463
+        ],
+        [
+          4.460477,
+          -0.334205
+        ],
+        [
+          4.459935,
+          -0.335913
+        ],
+        [
+          4.459277,
+          -0.33758
+        ],
+        [
+          4.458507,
+          -0.339199
+        ],
+        [
+          4.457629,
+          -0.340761
+        ],
+        [
+          4.456646,
+          -0.342259
+        ],
+        [
+          4.455563,
+          -0.343687
+        ],
+        [
+          4.454385,
+          -0.345038
+        ],
+        [
+          4.453118,
+          -0.346305
+        ],
+        [
+          4.451767,
+          -0.347483
+        ],
+        [
+          4.450339,
+          -0.348566
+        ],
+        [
+          4.448841,
+          -0.349549
+        ],
+        [
+          4.447279,
+          -0.350427
+        ],
+        [
+          4.44566,
+          -0.351197
+        ],
+        [
+          4.443993,
+          -0.351855
+        ],
+        [
+          4.442285,
+          -0.352397
+        ],
+        [
+          4.440543,
+          -0.352821
+        ],
+        [
+          4.438777,
+          -0.353126
+        ],
+        [
+          4.436995,
+          -0.353309
+        ],
+        [
+          4.435203,
+          -0.35337
+        ],
+        [
+          3.490321,
+          -0.353377
+        ],
+        [
+          3.48853,
+          -0.353438
+        ],
+        [
+          3.486748,
+          -0.353621
+        ],
+        [
+          3.484981,
+          -0.353926
+        ],
+        [
+          3.48324,
+          -0.35435
+        ],
+        [
+          3.481532,
+          -0.354892
+        ],
+        [
+          3.479865,
+          -0.35555
+        ],
+        [
+          3.478246,
+          -0.356319
+        ],
+        [
+          3.476684,
+          -0.357198
+        ],
+        [
+          3.475186,
+          -0.358181
+        ],
+        [
+          3.473758,
+          -0.359264
+        ],
+        [
+          3.472407,
+          -0.360441
+        ],
+        [
+          3.471139,
+          -0.361709
+        ],
+        [
+          3.469962,
+          -0.36306
+        ],
+        [
+          3.468879,
+          -0.364488
+        ],
+        [
+          3.467896,
+          -0.365986
+        ],
+        [
+          3.467018,
+          -0.367548
+        ],
+        [
+          3.466248,
+          -0.369167
+        ],
+        [
+          3.46559,
+          -0.370834
+        ],
+        [
+          3.465048,
+          -0.372542
+        ],
+        [
+          3.464624,
+          -0.374284
+        ],
+        [
+          3.464319,
+          -0.37605
+        ],
+        [
+          3.464136,
+          -0.377832
+        ],
+        [
+          3.464075,
+          -0.379624
+        ],
+        [
+          3.464075,
+          -0.44524
+        ],
+        [
+          3.464014,
+          -0.447032
+        ],
+        [
+          3.463831,
+          -0.448814
+        ],
+        [
+          3.463526,
+          -0.45058
+        ],
+        [
+          3.463102,
+          -0.452322
+        ],
+        [
+          3.46256,
+          -0.45403
+        ],
+        [
+          3.461903,
+          -0.455697
+        ],
+        [
+          3.461133,
+          -0.457316
+        ],
+        [
+          3.460254,
+          -0.458878
+        ],
+        [
+          3.459272,
+          -0.460376
+        ],
+        [
+          3.458189,
+          -0.461804
+        ],
+        [
+          3.457011,
+          -0.463155
+        ],
+        [
+          3.455744,
+          -0.464422
+        ],
+        [
+          3.454393,
+          -0.4656
+        ],
+        [
+          3.452965,
+          -0.466683
+        ],
+        [
+          3.451466,
+          -0.467666
+        ],
+        [
+          3.449904,
+          -0.468545
+        ],
+        [
+          3.448286,
+          -0.469314
+        ],
+        [
+          3.446618,
+          -0.469972
+        ],
+        [
+          3.44491,
+          -0.470514
+        ],
+        [
+          3.443169,
+          -0.470938
+        ],
+        [
+          3.441403,
+          -0.471243
+        ],
+        [
+          3.43962,
+          -0.471426
+        ],
+        [
+          3.437829,
+          -0.471487
+        ],
+        [
+          2.54544,
+          -0.471493
+        ],
+        [
+          2.543649,
+          -0.471432
+        ],
+        [
+          2.541866,
+          -0.471249
+        ],
+        [
+          2.5401,
+          -0.470944
+        ],
+        [
+          2.538359,
+          -0.47052
+        ],
+        [
+          2.536651,
+          -0.469978
+        ],
+        [
+          2.534984,
+          -0.469321
+        ],
+        [
+          2.533365,
+          -0.468551
+        ],
+        [
+          2.531803,
+          -0.467672
+        ],
+        [
+          2.530304,
+          -0.46669
+        ],
+        [
+          2.528876,
+          -0.465607
+        ],
+        [
+          2.527526,
+          -0.464429
+        ],
+        [
+          2.526258,
+          -0.463162
+        ],
+        [
+          2.52508,
+          -0.461811
+        ],
+        [
+          2.523998,
+          -0.460383
+        ],
+        [
+          2.523015,
+          -0.458884
+        ],
+        [
+          2.522136,
+          -0.457322
+        ],
+        [
+          2.521367,
+          -0.455704
+        ],
+        [
+          2.520709,
+          -0.454036
+        ],
+        [
+          2.520167,
+          -0.452328
+        ],
+        [
+          2.519743,
+          -0.450587
+        ],
+        [
+          2.519438,
+          -0.448821
+        ],
+        [
+          2.519255,
+          -0.447038
+        ],
+        [
+          2.519194,
+          -0.445247
+        ],
+        [
+          2.519193,
+          -0.37963
+        ],
+        [
+          2.519132,
+          -0.377839
+        ],
+        [
+          2.518949,
+          -0.376056
+        ],
+        [
+          2.518644,
+          -0.37429
+        ],
+        [
+          2.51822,
+          -0.372549
+        ],
+        [
+          2.517678,
+          -0.370841
+        ],
+        [
+          2.51702,
+          -0.369173
+        ],
+        [
+          2.51625,
+          -0.367555
+        ],
+        [
+          2.515372,
+          -0.365993
+        ],
+        [
+          2.514389,
+          -0.364494
+        ],
+        [
+          2.513306,
+          -0.363066
+        ],
+        [
+          2.512128,
+          -0.361715
+        ],
+        [
+          2.510861,
+          -0.360448
+        ],
+        [
+          2.50951,
+          -0.35927
+        ],
+        [
+          2.508082,
+          -0.358187
+        ],
+        [
+          2.506584,
+          -0.357204
+        ],
+        [
+          2.505021,
+          -0.356326
+        ],
+        [
+          2.503403,
+          -0.355556
+        ],
+        [
+          2.501736,
+          -0.354899
+        ],
+        [
+          2.500027,
+          -0.354357
+        ],
+        [
+          2.498286,
+          -0.353932
+        ],
+        [
+          2.49652,
+          -0.353628
+        ],
+        [
+          2.494737,
+          -0.353445
+        ],
+        [
+          2.492946,
+          -0.353384
+        ],
+        [
+          1.548064,
+          -0.35339
+        ],
+        [
+          1.546273,
+          -0.353329
+        ],
+        [
+          1.54449,
+          -0.353146
+        ],
+        [
+          1.542724,
+          -0.352841
+        ],
+        [
+          1.540983,
+          -0.352417
+        ],
+        [
+          1.539275,
+          -0.351875
+        ],
+        [
+          1.537608,
+          -0.351217
+        ],
+        [
+          1.535989,
+          -0.350447
+        ],
+        [
+          1.534427,
+          -0.349569
+        ],
+        [
+          1.532928,
+          -0.348586
+        ],
+        [
+          1.5315,
+          -0.347503
+        ],
+        [
+          1.530149,
+          -0.346325
+        ],
+        [
+          1.528882,
+          -0.345058
+        ],
+        [
+          1.527704,
+          -0.343707
+        ],
+        [
+          1.526621,
+          -0.342279
+        ],
+        [
+          1.525638,
+          -0.340781
+        ],
+        [
+          1.52476,
+          -0.339219
+        ],
+        [
+          1.52399,
+          -0.3376
+        ],
+        [
+          1.523333,
+          -0.335933
+        ],
+        [
+          1.522791,
+          -0.334225
+        ],
+        [
+          1.522366,
+          -0.332484
+        ],
+        [
+          1.522062,
+          -0.330717
+        ],
+        [
+          1.521879,
+          -0.328935
+        ],
+        [
+          1.521817,
+          -0.327143
+        ],
+        [
+          1.521816,
+          -0.130293
+        ],
+        [
+          1.521755,
+          -0.128502
+        ],
+        [
+          1.521572,
+          -0.126719
+        ],
+        [
+          1.521267,
+          -0.124953
+        ],
+        [
+          1.520843,
+          -0.123212
+        ],
+        [
+          1.5203,
+          -0.121504
+        ],
+        [
+          1.519643,
+          -0.119836
+        ],
+        [
+          1.518873,
+          -0.118218
+        ],
+        [
+          1.517995,
+          -0.116656
+        ],
+        [
+          1.517012,
+          -0.115157
+        ],
+        [
+          1.515929,
+          -0.113729
+        ],
+        [
+          1.514751,
+          -0.112378
+        ],
+        [
+          1.513484,
+          -0.111111
+        ],
+        [
+          1.512133,
+          -0.109933
+        ],
+        [
+          1.510705,
+          -0.10885
+        ],
+        [
+          1.509207,
+          -0.107867
+        ],
+        [
+          1.507644,
+          -0.106989
+        ],
+        [
+          1.506026,
+          -0.106219
+        ],
+        [
+          1.504359,
+          -0.105562
+        ],
+        [
+          1.50265,
+          -0.10502
+        ],
+        [
+          1.500909,
+          -0.104595
+        ],
+        [
+          1.499143,
+          -0.104291
+        ],
+        [
+          1.49736,
+          -0.104108
+        ],
+        [
+          1.495569,
+          -0.104047
+        ],
+        [
+          -0.446688,
+          -0.10406
+        ],
+        [
+          -0.448479,
+          -0.103999
+        ],
+        [
+          -0.450262,
+          -0.103815
+        ],
+        [
+          -0.452028,
+          -0.103511
+        ],
+        [
+          -0.453769,
+          -0.103087
+        ],
+        [
+          -0.455478,
+          -0.102544
+        ],
+        [
+          -0.457145,
+          -0.101887
+        ],
+        [
+          -0.458763,
+          -0.101117
+        ],
+        [
+          -0.460325,
+          -0.100239
+        ],
+        [
+          -0.461824,
+          -0.099256
+        ],
+        [
+          -0.463252,
+          -0.098173
+        ],
+        [
+          -0.464603,
+          -0.096995
+        ],
+        [
+          -0.46587,
+          -0.095728
+        ],
+        [
+          -0.467048,
+          -0.094377
+        ],
+        [
+          -0.468131,
+          -0.092949
+        ],
+        [
+          -0.469114,
+          -0.091451
+        ],
+        [
+          -0.469992,
+          -0.089889
+        ],
+        [
+          -0.470762,
+          -0.08827
+        ],
+        [
+          -0.471419,
+          -0.086603
+        ],
+        [
+          -0.471962,
+          -0.084895
+        ],
+        [
+          -0.472386,
+          -0.083153
+        ],
+        [
+          -0.472691,
+          -0.081387
+        ],
+        [
+          -0.472874,
+          -0.079604
+        ],
+        [
+          -0.472935,
+          -0.077813
+        ],
+        [
+          -0.472955,
+          2.822449
+        ],
+        [
+          -0.472894,
+          2.82424
+        ],
+        [
+          -0.47271,
+          2.826023
+        ],
+        [
+          -0.472406,
+          2.827789
+        ],
+        [
+          -0.471982,
+          2.82953
+        ],
+        [
+          -0.47144,
+          2.831239
+        ],
+        [
+          -0.470782,
+          2.832906
+        ],
+        [
+          -0.470012,
+          2.834524
+        ],
+        [
+          -0.469134,
+          2.836087
+        ],
+        [
+          -0.468151,
+          2.837585
+        ],
+        [
+          -0.467068,
+          2.839013
+        ],
+        [
+          -0.46589,
+          2.840364
+        ],
+        [
+          -0.464623,
+          2.841631
+        ],
+        [
+          -0.463272,
+          2.842809
+        ],
+        [
+          -0.461844,
+          2.843892
+        ],
+        [
+          -0.460346,
+          2.844875
+        ],
+        [
+          -0.458784,
+          2.845753
+        ],
+        [
+          -0.457165,
+          2.846523
+        ],
+        [
+          -0.455498,
+          2.84718
+        ],
+        [
+          -0.45379,
+          2.847723
+        ],
+        [
+          -0.452048,
+          2.848147
+        ],
+        [
+          -0.450282,
+          2.848452
+        ],
+        [
+          -0.4485,
+          2.848635
+        ],
+        [
+          -0.446708,
+          2.848696
+        ],
+        [
+          2.440431,
+          2.848716
+        ],
+        [
+          2.442147,
+          2.848772
+        ],
+        [
+          2.443857,
+          2.84894
+        ],
+        [
+          2.445551,
+          2.84922
+        ],
+        [
+          2.447224,
+          2.84961
+        ],
+        [
+          2.448867,
+          2.850109
+        ],
+        [
+          2.450475,
+          2.850714
+        ],
+        [
+          2.452039,
+          2.851423
+        ],
+        [
+          2.453554,
+          2.852232
+        ],
+        [
+          2.455013,
+          2.853139
+        ],
+        [
+          2.456409,
+          2.85414
+        ],
+        [
+          2.457736,
+          2.855229
+        ],
+        [
+          2.45899,
+          2.856403
+        ],
+        [
+          3.012417,
+          3.61531
+        ],
+        [
+          3.013671,
+          3.616485
+        ],
+        [
+          3.014999,
+          3.617574
+        ],
+        [
+          3.016395,
+          3.618575
+        ],
+        [
+          3.017853,
+          3.619482
+        ],
+        [
+          3.019368,
+          3.620291
+        ],
+        [
+          3.020932,
+          3.621
+        ],
+        [
+          3.02254,
+          3.621605
+        ],
+        [
+          3.024183,
+          3.622104
+        ],
+        [
+          3.025856,
+          3.622494
+        ],
+        [
+          3.027551,
+          3.622774
+        ],
+        [
+          3.02926,
+          3.622942
+        ],
+        [
+          3.030977,
+          3.622998
+        ],
+        [
+          4.955938,
+          3.873423
+        ],
+        [
+          4.96753,
+          3.874943
+        ],
+        [
+          4.978997,
+          3.877215
+        ],
+        [
+          4.990292,
+          3.880229
+        ],
+        [
+          5.740644,
+          4.313881
+        ],
+        [
+          5.744869,
+          4.316522
+        ],
+        [
+          5.749265,
+          4.318869
+        ],
+        [
+          5.753811,
+          4.320909
+        ],
+        [
+          5.758486,
+          4.322634
+        ],
+        [
+          5.763268,
+          4.324034
+        ],
+        [
+          5.768135,
+          4.325104
+        ],
+        [
+          5.773064,
+          4.325839
+        ],
+        [
+          5.778031,
+          4.326235
+        ],
+        [
+          5.783014,
+          4.32629
+        ],
+        [
+          5.787988,
+          4.326004
+        ],
+        [
+          5.792932,
+          4.325379
+        ],
+        [
+          5.797821,
+          4.324416
+        ],
+        [
+          5.802633,
+          4.323122
+        ],
+        [
+          5.807345,
+          4.321501
+        ],
+        [
+          5.811935,
+          4.319562
+        ],
+        [
+          5.816382,
+          4.317313
+        ],
+        [
+          5.820665,
+          4.314765
+        ],
+        [
+          5.824763,
+          4.311931
+        ],
+        [
+          5.828658,
+          4.308822
+        ],
+        [
+          5.83233,
+          4.305455
+        ],
+        [
+          5.835764,
+          4.301844
+        ],
+        [
+          5.838943,
+          4.298006
+        ],
+        [
+          5.841852,
+          4.29396
+        ],
+        [
+          6.490297,
+          3.167641
+        ],
+        [
+          6.492939,
+          3.163416
+        ],
+        [
+          6.495286,
+          3.15902
+        ],
+        [
+          6.497326,
+          3.154474
+        ],
+        [
+          6.49905,
+          3.149799
+        ],
+        [
+          6.500451,
+          3.145017
+        ],
+        [
+          6.501521,
+          3.14015
+        ],
+        [
+          6.502256,
+          3.135221
+        ],
+        [
+          6.502652,
+          3.130254
+        ],
+        [
+          6.502707,
+          3.125272
+        ],
+        [
+          6.502421,
+          3.120297
+        ],
+        [
+          6.501795,
+          3.115353
+        ],
+        [
+          6.500833,
+          3.110464
+        ],
+        [
+          6.499538,
+          3.105652
+        ],
+        [
+          6.497918,
+          3.10094
+        ],
+        [
+          6.495978,
+          3.09635
+        ],
+        [
+          6.49373,
+          3.091903
+        ],
+        [
+          6.491182,
+          3.08762
+        ],
+        [
+          6.488347,
+          3.083522
+        ],
+        [
+          6.485239,
+          3.079628
+        ],
+        [
+          6.481871,
+          3.075955
+        ],
+        [
+          6.47826,
+          3.072521
+        ],
+        [
+          6.474423,
+          3.069342
+        ],
+        [
+          6.470377,
+          3.066433
+        ],
+        [
+          5.477179,
+          2.493094
+        ],
+        [
+          5.474865,
+          2.491308
+        ],
+        [
+          5.472673,
+          2.489374
+        ],
+        [
+          5.470613,
+          2.487302
+        ],
+        [
+          5.468692,
+          2.485099
+        ],
+        [
+          5.46692,
+          2.482775
+        ],
+        [
+          5.465304,
+          2.48034
+        ],
+        [
+          5.46385,
+          2.477804
+        ],
+        [
+          5.462566,
+          2.475179
+        ],
+        [
+          5.461456,
+          2.472475
+        ],
+        [
+          5.460525,
+          2.469705
+        ],
+        [
+          5.459778,
+          2.46688
+        ],
+        [
+          5.459217,
+          2.464011
+        ],
+        [
+          5.458845,
+          2.461112
+        ],
+        [
+          5.458663,
+          2.458195
+        ],
+        [
+          5.458824,
+          -0.195883
+        ],
+        [
+          5.458763,
+          -0.197674
+        ],
+        [
+          5.45858,
+          -0.199457
+        ],
+        [
+          5.458275,
+          -0.201223
+        ],
+        [
+          5.457851,
+          -0.202964
+        ],
+        [
+          5.457309,
+          -0.204672
+        ],
+        [
+          5.456651,
+          -0.20634
+        ],
+        [
+          5.455882,
+          -0.207958
+        ],
+        [
+          5.455003,
+          -0.20952
+        ],
+        [
+          5.454021,
+          -0.211019
+        ],
+        [
+          5.452938,
+          -0.212447
+        ],
+        [
+          5.45176,
+          -0.213798
+        ],
+        [
+          5.450493,
+          -0.215065
+        ],
+        [
+          5.449142,
+          -0.216243
+        ],
+        [
+          5.447714,
+          -0.217326
+        ],
+        [
+          5.446215,
+          -0.218309
+        ],
+        [
+          5.444653,
+          -0.219187
+        ],
+        [
+          5.443035,
+          -0.219957
+        ],
+        [
+          5.441367,
+          -0.220614
+        ],
+        [
+          5.439659,
+          -0.221156
+        ],
+        [
+          5.437918,
+          -0.221581
+        ],
+        [
+          5.436152,
+          -0.221885
+        ],
+        [
+          5.434369,
+          -0.222069
+        ],
+        [
+          5.432578,
+          -0.22213
+        ],
+        [
+          4.487696,
+          -0.222136
+        ]
+      ],
+      "R": [
+        [
+          8.977201,
+          -0.222367
+        ],
+        [
+          8.978992,
+          -0.222428
+        ],
+        [
+          8.980775,
+          -0.222611
+        ],
+        [
+          8.982541,
+          -0.222916
+        ],
+        [
+          8.984282,
+          -0.22334
+        ],
+        [
+          8.985991,
+          -0.223882
+        ],
+        [
+          8.987658,
+          -0.22454
+        ],
+        [
+          8.989276,
+          -0.22531
+        ],
+        [
+          8.990838,
+          -0.226188
+        ],
+        [
+          8.992337,
+          -0.227171
+        ],
+        [
+          8.993765,
+          -0.228254
+        ],
+        [
+          8.995116,
+          -0.229432
+        ],
+        [
+          8.996383,
+          -0.230699
+        ],
+        [
+          8.997561,
+          -0.23205
+        ],
+        [
+          8.998644,
+          -0.233478
+        ],
+        [
+          8.999627,
+          -0.234977
+        ],
+        [
+          9.000505,
+          -0.236539
+        ],
+        [
+          9.001275,
+          -0.238157
+        ],
+        [
+          9.001932,
+          -0.239824
+        ],
+        [
+          9.002474,
+          -0.241533
+        ],
+        [
+          9.002898,
+          -0.243274
+        ],
+        [
+          9.003203,
+          -0.24504
+        ],
+        [
+          9.003386,
+          -0.246823
+        ],
+        [
+          9.003447,
+          -0.248614
+        ],
+        [
+          9.003446,
+          -0.327354
+        ],
+        [
+          9.003507,
+          -0.329145
+        ],
+        [
+          9.00369,
+          -0.330928
+        ],
+        [
+          9.003995,
+          -0.332694
+        ],
+        [
+          9.004419,
+          -0.334435
+        ],
+        [
+          9.004961,
+          -0.336144
+        ],
+        [
+          9.005619,
+          -0.337811
+        ],
+        [
+          9.006388,
+          -0.339429
+        ],
+        [
+          9.007267,
+          -0.340992
+        ],
+        [
+          9.00825,
+          -0.34249
+        ],
+        [
+          9.009332,
+          -0.343918
+        ],
+        [
+          9.01051,
+          -0.345269
+        ],
+        [
+          9.011777,
+          -0.346536
+        ],
+        [
+          9.013128,
+          -0.347714
+        ],
+        [
+          9.014556,
+          -0.348797
+        ],
+        [
+          9.016055,
+          -0.34978
+        ],
+        [
+          9.017617,
+          -0.350658
+        ],
+        [
+          9.019235,
+          -0.351428
+        ],
+        [
+          9.020903,
+          -0.352086
+        ],
+        [
+          9.022611,
+          -0.352628
+        ],
+        [
+          9.024352,
+          -0.353052
+        ],
+        [
+          9.026118,
+          -0.353357
+        ],
+        [
+          9.027901,
+          -0.35354
+        ],
+        [
+          9.029692,
+          -0.353601
+        ],
+        [
+          9.974574,
+          -0.353619
+        ],
+        [
+          9.976365,
+          -0.35368
+        ],
+        [
+          9.978148,
+          -0.353863
+        ],
+        [
+          9.979914,
+          -0.354168
+        ],
+        [
+          9.981655,
+          -0.354592
+        ],
+        [
+          9.983363,
+          -0.355134
+        ],
+        [
+          9.985031,
+          -0.355792
+        ],
+        [
+          9.986649,
+          -0.356562
+        ],
+        [
+          9.988211,
+          -0.35744
+        ],
+        [
+          9.98971,
+          -0.358423
+        ],
+        [
+          9.991138,
+          -0.359506
+        ],
+        [
+          9.992489,
+          -0.360684
+        ],
+        [
+          9.993756,
+          -0.361951
+        ],
+        [
+          9.994934,
+          -0.363302
+        ],
+        [
+          9.996017,
+          -0.36473
+        ],
+        [
+          9.996999,
+          -0.366228
+        ],
+        [
+          9.997878,
+          -0.367791
+        ],
+        [
+          9.998647,
+          -0.369409
+        ],
+        [
+          9.999305,
+          -0.371076
+        ],
+        [
+          9.999847,
+          -0.372785
+        ],
+        [
+          10.000271,
+          -0.374526
+        ],
+        [
+          10.000576,
+          -0.376292
+        ],
+        [
+          10.000759,
+          -0.378075
+        ],
+        [
+          10.00082,
+          -0.379866
+        ],
+        [
+          10.000819,
+          -0.445483
+        ],
+        [
+          10.00088,
+          -0.447274
+        ],
+        [
+          10.001063,
+          -0.449057
+        ],
+        [
+          10.001368,
+          -0.450823
+        ],
+        [
+          10.001792,
+          -0.452564
+        ],
+        [
+          10.002334,
+          -0.454272
+        ],
+        [
+          10.002992,
+          -0.455939
+        ],
+        [
+          10.003761,
+          -0.457558
+        ],
+        [
+          10.00464,
+          -0.45912
+        ],
+        [
+          10.005623,
+          -0.460619
+        ],
+        [
+          10.006706,
+          -0.462047
+        ],
+        [
+          10.007883,
+          -0.463398
+        ],
+        [
+          10.009151,
+          -0.464665
+        ],
+        [
+          10.010501,
+          -0.465843
+        ],
+        [
+          10.011929,
+          -0.466926
+        ],
+        [
+          10.013428,
+          -0.467909
+        ],
+        [
+          10.01499,
+          -0.468787
+        ],
+        [
+          10.016609,
+          -0.469557
+        ],
+        [
+          10.018276,
+          -0.470214
+        ],
+        [
+          10.019984,
+          -0.470756
+        ],
+        [
+          10.021725,
+          -0.471181
+        ],
+        [
+          10.023491,
+          -0.471485
+        ],
+        [
+          10.025274,
+          -0.471669
+        ],
+        [
+          10.027065,
+          -0.47173
+        ],
+        [
+          10.919454,
+          -0.471746
+        ],
+        [
+          10.921245,
+          -0.471685
+        ],
+        [
+          10.923028,
+          -0.471502
+        ],
+        [
+          10.924794,
+          -0.471197
+        ],
+        [
+          10.926535,
+          -0.470773
+        ],
+        [
+          10.928243,
+          -0.470231
+        ],
+        [
+          10.92991,
+          -0.469574
+        ],
+        [
+          10.931529,
+          -0.468804
+        ],
+        [
+          10.933091,
+          -0.467926
+        ],
+        [
+          10.93459,
+          -0.466943
+        ],
+        [
+          10.936018,
+          -0.46586
+        ],
+        [
+          10.937369,
+          -0.464682
+        ],
+        [
+          10.938636,
+          -0.463415
+        ],
+        [
+          10.939814,
+          -0.462064
+        ],
+        [
+          10.940897,
+          -0.460636
+        ],
+        [
+          10.94188,
+          -0.459137
+        ],
+        [
+          10.942758,
+          -0.457575
+        ],
+        [
+          10.943528,
+          -0.455957
+        ],
+        [
+          10.944185,
+          -0.454289
+        ],
+        [
+          10.944727,
+          -0.452581
+        ],
+        [
+          10.945152,
+          -0.45084
+        ],
+        [
+          10.945456,
+          -0.449074
+        ],
+        [
+          10.94564,
+          -0.447291
+        ],
+        [
+          10.945701,
+          -0.4455
+        ],
+        [
+          10.945702,
+          -0.379883
+        ],
+        [
+          10.945763,
+          -0.378092
+        ],
+        [
+          10.945947,
+          -0.376309
+        ],
+        [
+          10.946251,
+          -0.374543
+        ],
+        [
+          10.946676,
+          -0.372802
+        ],
+        [
+          10.947218,
+          -0.371094
+        ],
+        [
+          10.947875,
+          -0.369427
+        ],
+        [
+          10.948645,
+          -0.367808
+        ],
+        [
+          10.949523,
+          -0.366246
+        ],
+        [
+          10.950506,
+          -0.364747
+        ],
+        [
+          10.951589,
+          -0.363319
+        ],
+        [
+          10.952767,
+          -0.361969
+        ],
+        [
+          10.954034,
+          -0.360701
+        ],
+        [
+          10.955385,
+          -0.359524
+        ],
+        [
+          10.956813,
+          -0.358441
+        ],
+        [
+          10.958312,
+          -0.357458
+        ],
+        [
+          10.959874,
+          -0.356579
+        ],
+        [
+          10.961493,
+          -0.35581
+        ],
+        [
+          10.96316,
+          -0.355152
+        ],
+        [
+          10.964868,
+          -0.35461
+        ],
+        [
+          10.966609,
+          -0.354186
+        ],
+        [
+          10.968375,
+          -0.353881
+        ],
+        [
+          10.970158,
+          -0.353698
+        ],
+        [
+          10.971949,
+          -0.353637
+        ],
+        [
+          11.916831,
+          -0.353654
+        ],
+        [
+          11.918622,
+          -0.353593
+        ],
+        [
+          11.920405,
+          -0.35341
+        ],
+        [
+          11.922171,
+          -0.353105
+        ],
+        [
+          11.923913,
+          -0.352681
+        ],
+        [
+          11.925621,
+          -0.352139
+        ],
+        [
+          11.927288,
+          -0.351482
+        ],
+        [
+          11.928906,
+          -0.350712
+        ],
+        [
+          11.930469,
+          -0.349834
+        ],
+        [
+          11.931967,
+          -0.348851
+        ],
+        [
+          11.933395,
+          -0.347768
+        ],
+        [
+          11.934746,
+          -0.34659
+        ],
+        [
+          11.936013,
+          -0.345323
+        ],
+        [
+          11.937191,
+          -0.343972
+        ],
+        [
+          11.938274,
+          -0.342544
+        ],
+        [
+          11.939257,
+          -0.341045
+        ],
+        [
+          11.940136,
+          -0.339483
+        ],
+        [
+          11.940905,
+          -0.337865
+        ],
+        [
+          11.941563,
+          -0.336198
+        ],
+        [
+          11.942105,
+          -0.334489
+        ],
+        [
+          11.942529,
+          -0.332748
+        ],
+        [
+          11.942834,
+          -0.330982
+        ],
+        [
+          11.943017,
+          -0.329199
+        ],
+        [
+          11.943078,
+          -0.327408
+        ],
+        [
+          11.943082,
+          -0.130558
+        ],
+        [
+          11.943143,
+          -0.128767
+        ],
+        [
+          11.943327,
+          -0.126984
+        ],
+        [
+          11.943631,
+          -0.125218
+        ],
+        [
+          11.944055,
+          -0.123476
+        ],
+        [
+          11.944598,
+          -0.121768
+        ],
+        [
+          11.945255,
+          -0.120101
+        ],
+        [
+          11.946025,
+          -0.118483
+        ],
+        [
+          11.946903,
+          -0.11692
+        ],
+        [
+          11.947886,
+          -0.115422
+        ],
+        [
+          11.948969,
+          -0.113994
+        ],
+        [
+          11.950147,
+          -0.112643
+        ],
+        [
+          11.951414,
+          -0.111376
+        ],
+        [
+          11.952765,
+          -0.110198
+        ],
+        [
+          11.954193,
+          -0.109115
+        ],
+        [
+          11.955692,
+          -0.108132
+        ],
+        [
+          11.957254,
+          -0.107254
+        ],
+        [
+          11.958872,
+          -0.106484
+        ],
+        [
+          11.96054,
+          -0.105827
+        ],
+        [
+          11.962248,
+          -0.105285
+        ],
+        [
+          11.963989,
+          -0.10486
+        ],
+        [
+          11.965755,
+          -0.104556
+        ],
+        [
+          11.967538,
+          -0.104373
+        ],
+        [
+          11.969329,
+          -0.104311
+        ],
+        [
+          13.911586,
+          -0.104347
+        ],
+        [
+          13.913378,
+          -0.104286
+        ],
+        [
+          13.91516,
+          -0.104103
+        ],
+        [
+          13.916927,
+          -0.103798
+        ],
+        [
+          13.918668,
+          -0.103374
+        ],
+        [
+          13.920376,
+          -0.102832
+        ],
+        [
+          13.922043,
+          -0.102174
+        ],
+        [
+          13.923662,
+          -0.101405
+        ],
+        [
+          13.925224,
+          -0.100526
+        ],
+        [
+          13.926723,
+          -0.099544
+        ],
+        [
+          13.928151,
+          -0.098461
+        ],
+        [
+          13.929501,
+          -0.097283
+        ],
+        [
+          13.930769,
+          -0.096016
+        ],
+        [
+          13.931947,
+          -0.094665
+        ],
+        [
+          13.933029,
+          -0.093237
+        ],
+        [
+          13.934012,
+          -0.091738
+        ],
+        [
+          13.934891,
+          -0.090176
+        ],
+        [
+          13.935661,
+          -0.088558
+        ],
+        [
+          13.936318,
+          -0.08689
+        ],
+        [
+          13.93686,
+          -0.085182
+        ],
+        [
+          13.937285,
+          -0.083441
+        ],
+        [
+          13.937589,
+          -0.081675
+        ],
+        [
+          13.937772,
+          -0.079892
+        ],
+        [
+          13.937834,
+          -0.078101
+        ],
+        [
+          13.937887,
+          2.822162
+        ],
+        [
+          13.937826,
+          2.823953
+        ],
+        [
+          13.937643,
+          2.825735
+        ],
+        [
+          13.937338,
+          2.827502
+        ],
+        [
+          13.936914,
+          2.829243
+        ],
+        [
+          13.936372,
+          2.830951
+        ],
+        [
+          13.935714,
+          2.832618
+        ],
+        [
+          13.934945,
+          2.834237
+        ],
+        [
+          13.934066,
+          2.835799
+        ],
+        [
+          13.933083,
+          2.837298
+        ],
+        [
+          13.932,
+          2.838726
+        ],
+        [
+          13.930823,
+          2.840076
+        ],
+        [
+          13.929555,
+          2.841344
+        ],
+        [
+          13.928205,
+          2.842522
+        ],
+        [
+          13.926777,
+          2.843605
+        ],
+        [
+          13.925278,
+          2.844587
+        ],
+        [
+          13.923716,
+          2.845466
+        ],
+        [
+          13.922097,
+          2.846236
+        ],
+        [
+          13.92043,
+          2.846893
+        ],
+        [
+          13.918722,
+          2.847435
+        ],
+        [
+          13.916981,
+          2.84786
+        ],
+        [
+          13.915215,
+          2.848164
+        ],
+        [
+          13.913432,
+          2.848348
+        ],
+        [
+          13.911641,
+          2.848409
+        ],
+        [
+          11.024502,
+          2.848462
+        ],
+        [
+          11.022785,
+          2.848518
+        ],
+        [
+          11.021076,
+          2.848686
+        ],
+        [
+          11.019381,
+          2.848966
+        ],
+        [
+          11.017708,
+          2.849356
+        ],
+        [
+          11.016065,
+          2.849855
+        ],
+        [
+          11.014457,
+          2.85046
+        ],
+        [
+          11.012893,
+          2.851169
+        ],
+        [
+          11.011378,
+          2.851978
+        ],
+        [
+          11.00992,
+          2.852885
+        ],
+        [
+          11.008524,
+          2.853886
+        ],
+        [
+          11.007196,
+          2.854975
+        ],
+        [
+          11.005942,
+          2.85615
+        ],
+        [
+          10.452524,
+          3.615063
+        ],
+        [
+          10.45127,
+          3.616237
+        ],
+        [
+          10.449943,
+          3.617327
+        ],
+        [
+          10.448546,
+          3.618327
+        ],
+        [
+          10.447088,
+          3.619234
+        ],
+        [
+          10.445573,
+          3.620044
+        ],
+        [
+          10.444009,
+          3.620753
+        ],
+        [
+          10.442401,
+          3.621358
+        ],
+        [
+          10.440758,
+          3.621856
+        ],
+        [
+          10.439085,
+          3.622246
+        ],
+        [
+          10.437391,
+          3.622526
+        ],
+        [
+          10.435681,
+          3.622695
+        ],
+        [
+          10.433965,
+          3.622751
+        ],
+        [
+          8.509006,
+          3.873198
+        ],
+        [
+          8.497414,
+          3.874718
+        ],
+        [
+          8.485947,
+          3.87699
+        ],
+        [
+          8.474652,
+          3.880005
+        ],
+        [
+          7.724305,
+          4.313664
+        ],
+        [
+          7.72008,
+          4.316306
+        ],
+        [
+          7.715684,
+          4.318653
+        ],
+        [
+          7.711138,
+          4.320693
+        ],
+        [
+          7.706463,
+          4.322418
+        ],
+        [
+          7.701681,
+          4.323818
+        ],
+        [
+          7.696814,
+          4.324889
+        ],
+        [
+          7.691886,
+          4.325623
+        ],
+        [
+          7.686918,
+          4.326019
+        ],
+        [
+          7.681936,
+          4.326074
+        ],
+        [
+          7.676961,
+          4.325789
+        ],
+        [
+          7.672017,
+          4.325163
+        ],
+        [
+          7.667128,
+          4.324201
+        ],
+        [
+          7.662316,
+          4.322906
+        ],
+        [
+          7.657604,
+          4.321286
+        ],
+        [
+          7.653014,
+          4.319346
+        ],
+        [
+          7.648567,
+          4.317098
+        ],
+        [
+          7.644284,
+          4.31455
+        ],
+        [
+          7.640186,
+          4.311715
+        ],
+        [
+          7.636292,
+          4.308607
+        ],
+        [
+          7.632619,
+          4.30524
+        ],
+        [
+          7.629185,
+          4.301629
+        ],
+        [
+          7.626006,
+          4.297791
+        ],
+        [
+          7.623097,
+          4.293746
+        ],
+        [
+          6.974639,
+          3.167434
+        ],
+        [
+          6.971997,
+          3.163209
+        ],
+        [
+          6.96965,
+          3.158813
+        ],
+        [
+          6.96761,
+          3.154267
+        ],
+        [
+          6.965885,
+          3.149592
+        ],
+        [
+          6.964485,
+          3.144809
+        ],
+        [
+          6.963415,
+          3.139943
+        ],
+        [
+          6.96268,
+          3.135014
+        ],
+        [
+          6.962284,
+          3.130047
+        ],
+        [
+          6.962229,
+          3.125064
+        ],
+        [
+          6.962515,
+          3.120089
+        ],
+        [
+          6.96314,
+          3.115146
+        ],
+        [
+          6.964102,
+          3.110257
+        ],
+        [
+          6.965397,
+          3.105445
+        ],
+        [
+          6.967017,
+          3.100732
+        ],
+        [
+          6.968957,
+          3.096142
+        ],
+        [
+          6.971205,
+          3.091695
+        ],
+        [
+          6.973753,
+          3.087413
+        ],
+        [
+          6.976588,
+          3.083315
+        ],
+        [
+          6.979696,
+          3.07942
+        ],
+        [
+          6.983064,
+          3.075747
+        ],
+        [
+          6.986674,
+          3.072313
+        ],
+        [
+          6.990512,
+          3.069134
+        ],
+        [
+          6.994558,
+          3.066225
+        ],
+        [
+          7.98775,
+          2.492875
+        ],
+        [
+          7.990063,
+          2.491089
+        ],
+        [
+          7.992255,
+          2.489155
+        ],
+        [
+          7.994315,
+          2.487083
+        ],
+        [
+          7.996236,
+          2.48488
+        ],
+        [
+          7.998008,
+          2.482556
+        ],
+        [
+          7.999624,
+          2.480121
+        ],
+        [
+          8.001078,
+          2.477585
+        ],
+        [
+          8.002362,
+          2.47496
+        ],
+        [
+          8.003472,
+          2.472256
+        ],
+        [
+          8.004403,
+          2.469486
+        ],
+        [
+          8.00515,
+          2.46666
+        ],
+        [
+          8.005711,
+          2.463792
+        ],
+        [
+          8.006083,
+          2.460893
+        ],
+        [
+          8.006264,
+          2.457976
+        ],
+        [
+          8.006073,
+          -0.196102
+        ],
+        [
+          8.006134,
+          -0.197893
+        ],
+        [
+          8.006317,
+          -0.199676
+        ],
+        [
+          8.006622,
+          -0.201442
+        ],
+        [
+          8.007046,
+          -0.203183
+        ],
+        [
+          8.007588,
+          -0.204892
+        ],
+        [
+          8.008246,
+          -0.206559
+        ],
+        [
+          8.009015,
+          -0.208177
+        ],
+        [
+          8.009894,
+          -0.20974
+        ],
+        [
+          8.010877,
+          -0.211238
+        ],
+        [
+          8.011959,
+          -0.212666
+        ],
+        [
+          8.013137,
+          -0.214017
+        ],
+        [
+          8.014405,
+          -0.215284
+        ],
+        [
+          8.015755,
+          -0.216462
+        ],
+        [
+          8.017183,
+          -0.217545
+        ],
+        [
+          8.018682,
+          -0.218528
+        ],
+        [
+          8.020244,
+          -0.219407
+        ],
+        [
+          8.021863,
+          -0.220176
+        ],
+        [
+          8.02353,
+          -0.220834
+        ],
+        [
+          8.025238,
+          -0.221376
+        ],
+        [
+          8.026979,
+          -0.2218
+        ],
+        [
+          8.028745,
+          -0.222105
+        ],
+        [
+          8.030528,
+          -0.222288
+        ],
+        [
+          8.032319,
+          -0.222349
+        ],
+        [
+          8.977201,
+          -0.222367
+        ]
+      ]
+    },
+    "components": [
+      {
+        "kind": "standoff",
+        "ref": "Ref**",
+        "side": "R",
+        "x_mm": 168.851,
+        "y_mm": 74.264,
+        "rot_deg": 180.0,
+        "layer": "B.Cu",
+        "x": 7.808031496062991,
+        "y": 2.3951706036745404
+      },
+      {
+        "kind": "standoff",
+        "ref": "Ref**",
+        "side": "R",
+        "x_mm": 269.188,
+        "y_mm": 54.125,
+        "rot_deg": 180.0,
+        "layer": "B.Cu",
+        "x": 13.075065616797898,
+        "y": 1.338005249343832
+      },
+      {
+        "kind": "standoff",
+        "ref": "Ref**",
+        "side": "R",
+        "x_mm": 191.144,
+        "y_mm": 41.776,
+        "rot_deg": 180.0,
+        "layer": "F.Cu",
+        "x": 8.978267716535433,
+        "y": 0.6897637795275593
+      },
+      {
+        "kind": "standoff",
+        "ref": "Ref**",
+        "side": "R",
+        "x_mm": 267.099,
+        "y_mm": 45.266,
+        "rot_deg": 180.0,
+        "layer": "F.Cu",
+        "x": 12.96540682414698,
+        "y": 0.8729658792650917
+      },
+      {
+        "kind": "standoff",
+        "ref": "Ref**",
+        "side": "R",
+        "x_mm": 223.956,
+        "y_mm": 81.531,
+        "rot_deg": 180.0,
+        "layer": "F.Cu",
+        "x": 10.70068241469816,
+        "y": 2.776640419947507
+      },
+      {
+        "kind": "standoff",
+        "ref": "Ref**",
+        "side": "R",
+        "x_mm": 154.418,
+        "y_mm": 82.785,
+        "rot_deg": 180.0,
+        "layer": "B.Cu",
+        "x": 7.050393700787401,
+        "y": 2.8424671916010498
+      },
+      {
+        "kind": "standoff",
+        "ref": "Ref**",
+        "side": "R",
+        "x_mm": 177.389,
+        "y_mm": 89.145,
+        "rot_deg": 180.0,
+        "layer": "F.Cu",
+        "x": 8.256220472440944,
+        "y": 3.176325459317585
+      },
+      {
+        "kind": "standoff",
+        "ref": "Ref**",
+        "side": "L",
+        "x_mm": 142.302,
+        "y_mm": 82.775,
+        "rot_deg": 0.0,
+        "layer": "F.Cu",
+        "x": 6.414383202099737,
+        "y": 2.8419422572178483
+      },
+      {
+        "kind": "standoff",
+        "ref": "Ref**",
+        "side": "L",
+        "x_mm": 127.87,
+        "y_mm": 74.254,
+        "rot_deg": 0.0,
+        "layer": "F.Cu",
+        "x": 5.656797900262467,
+        "y": 2.394645669291339
+      },
+      {
+        "kind": "standoff",
+        "ref": "Ref**",
+        "side": "L",
+        "x_mm": 119.331,
+        "y_mm": 89.135,
+        "rot_deg": 0.0,
+        "layer": "F.Cu",
+        "x": 5.208556430446194,
+        "y": 3.1758005249343837
+      },
+      {
+        "kind": "standoff",
+        "ref": "Ref**",
+        "side": "L",
+        "x_mm": 72.764,
+        "y_mm": 81.52,
+        "rot_deg": 0.0,
+        "layer": "F.Cu",
+        "x": 2.764094488188976,
+        "y": 2.776062992125984
+      },
+      {
+        "kind": "standoff",
+        "ref": "Ref**",
+        "side": "L",
+        "x_mm": 105.576,
+        "y_mm": 41.766,
+        "rot_deg": 0.0,
+        "layer": "F.Cu",
+        "x": 4.4865091863517055,
+        "y": 0.6892388451443568
+      },
+      {
+        "kind": "standoff",
+        "ref": "Ref**",
+        "side": "L",
+        "x_mm": 27.52,
+        "y_mm": 54.139,
+        "rot_deg": 0.0,
+        "layer": "F.Cu",
+        "x": 0.38908136482939626,
+        "y": 1.338740157480315
+      },
+      {
+        "kind": "standoff",
+        "ref": "Ref**",
+        "side": "L",
+        "x_mm": 29.608,
+        "y_mm": 45.28,
+        "rot_deg": 0.0,
+        "layer": "F.Cu",
+        "x": 0.4986876640419947,
+        "y": 0.8737007874015749
+      },
+      {
+        "kind": "pro_micro",
+        "ref": "U1",
+        "side": "L",
+        "x_mm": 134.812,
+        "y_mm": 46.42,
+        "rot_deg": 0.0,
+        "layer": "F.Cu",
+        "x": 6.021207349081365,
+        "y": 0.9335433070866143
+      },
+      {
+        "kind": "pro_micro",
+        "ref": "U2",
+        "side": "R",
+        "x_mm": 161.988,
+        "y_mm": 46.39,
+        "rot_deg": 0.0,
+        "layer": "F.Cu",
+        "x": 7.447769028871391,
+        "y": 0.9319685039370079
+      },
+      {
+        "kind": "reset",
+        "ref": "RSW2",
+        "side": "R",
+        "x_mm": 154.304,
+        "y_mm": 66.522,
+        "rot_deg": 270.0,
+        "layer": "F.Cu",
+        "x": 7.0444094488188975,
+        "y": 1.9887664041994755
+      },
+      {
+        "kind": "reset",
+        "ref": "RSW1",
+        "side": "L",
+        "x_mm": 142.424,
+        "y_mm": 66.531,
+        "rot_deg": 270.0,
+        "layer": "F.Cu",
+        "x": 6.420787401574803,
+        "y": 1.9892388451443574
+      },
+      {
+        "kind": "oled",
+        "ref": "J4",
+        "side": "R",
+        "x_mm": 158.178,
+        "y_mm": 67.02,
+        "rot_deg": 0.0,
+        "layer": "F.Cu",
+        "x": 7.2477690288713905,
+        "y": 2.0149081364829398
+      },
+      {
+        "kind": "oled",
+        "ref": "J2",
+        "side": "L",
+        "x_mm": 130.948,
+        "y_mm": 67.028,
+        "rot_deg": 0.0,
+        "layer": "F.Cu",
+        "x": 5.818372703412074,
+        "y": 2.015328083989502
+      },
+      {
+        "kind": "trrs",
+        "ref": "J3",
+        "side": "R",
+        "x_mm": 152.537,
+        "y_mm": 74.27,
+        "rot_deg": 90.0,
+        "layer": "F.Cu",
+        "x": 6.951653543307087,
+        "y": 2.3954855643044617
+      },
+      {
+        "kind": "trrs",
+        "ref": "J1",
+        "side": "L",
+        "x_mm": 144.135,
+        "y_mm": 74.292,
+        "rot_deg": 270.0,
+        "layer": "F.Cu",
+        "x": 6.510603674540682,
+        "y": 2.3966404199475067
+      }
+    ],
+    "stackup_mm": {
+      "pcb": 1.6,
+      "switch_plate": 1.5,
+      "plate_top_above_pcb_top": 3.5
+    }
+  }
 }

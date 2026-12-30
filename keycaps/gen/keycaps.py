@@ -73,7 +73,9 @@ def build_cap(profile, size, row, clearance=.1, quick=False):
     cap = shell + stem
     width = 1.25 + clearance
     depth = 3.35 if profile == 'low' else 4.0
-    cross = (CrossSection.square((4.0, width), True) + CrossSection.square((width, 4.0), True)).extrude(depth + .04).translate((0, 0, stem_bottom - .02))
+    # Proven socket (Printables "Simple Cherry MX keycap"): 4.10 x 1.35 mm at 0.10 clearance.
+    arm = 4.0 + clearance
+    cross = (CrossSection.square((arm, width), True) + CrossSection.square((width, arm), True)).extrude(depth + .04).translate((0, 0, stem_bottom - .02))
     return cap - cross
 
 

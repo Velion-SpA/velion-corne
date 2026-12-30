@@ -20,6 +20,15 @@ spec.loader.exec_module(k)
 
 
 def positions():
+    reference = HERE.parent / 'reference' / 'layout.json'
+    if reference.is_file():
+        layout = json.loads(reference.read_text(encoding='utf8'))
+        return [dict(p, rot=p['rot_deg']) for p in layout['keys']]
+    print(f'Warning: {reference} missing; using approximate legacy positions')
+    return [dict(p, rot=0) for p in fallback_positions()]
+
+
+def fallback_positions():
     # Physical key order and labels match layout.js; y grows toward the user.
     rows = [
         ['Tab','Q','W','E','R','T','Y','U','I','O','P','⌫'],
@@ -40,19 +49,6 @@ def positions():
         for col, (x, label) in enumerate(zip(xs, labels)):
             out.append(dict(key=f'{side}3-{col}', side=side, col=col, row='thumb', x=x, y=3.2 if x in (6,8) else 3.7, size='1.5u' if x in (6,8) else '1u', zone='thumb', label=label))
     return out
-
-
-def orbit_shape(position, quick=False):
-    """Two rings in shared keyboard XY coordinates, then transformed to cap XY."""
-    q = 64 if quick else 128
-    # Millimetres, same drawing on all caps; 1 mm line width.
-    major, minor = 9.78005 * 19.05, 4.39216 * 19.05
-    outer = CrossSection.circle(1, q).scale((major+.5, minor+.5))
-    inner = CrossSection.circle(1, q).scale((major-.5, minor-.5))
-    ring = outer - inner
-    global_shape = (ring.rotate(-13) + ring.rotate(72)).translate((9.24308*19.05, -.97650*19.05))
-    # Keyboard Y grows toward the user; cap -Y points toward the user.
-    return global_shape.translate((-position['x']*19.05, -position['y']*19.05)).mirror((0, 1))
 
 
 def save_stl(path, manifold):
@@ -108,6 +104,15 @@ def build(args):
     manifest = dict(version=1, generated=datetime.now(timezone.utc).isoformat(), stem_clearance=args.clearance,
         profiles=[dict(id=p, name=k.PROFILES[p][0], description=k.PROFILES[p][1], dished=k.PROFILES[p][2], sculpted=k.PROFILES[p][3]) for p in selected],
         models=[], legends=[], kit=[], positions=positions())
+    reference = HERE.parent / 'reference' / 'layout.json'
+    if reference.is_file():
+        layout = json.loads(reference.read_text(encoding='utf8'))
+        if layout.get('outline'):
+            origin = layout['origin_mm']
+            components = [dict(c, x=(c['x_mm']-origin[0])/19.05, y=(c['y_mm']-origin[1])/19.05)
+                          for c in layout['components']]
+            manifest['board'] = dict(outline=layout['outline'], components=components,
+                                     stackup_mm=layout['stackup_mm'])
     caps = {}
     def getcap(profile, size, row, clearance=None):
         c = args.clearance if clearance is None else clearance
@@ -142,9 +147,7 @@ def build(args):
         for pos in manifest['positions']:
             if pos['size'] != size or (row != 'any' and row != pos['row']):
                 continue
-            if pos['zone'] in ('edge','thumb'):
-                add_legend(profile,size,row,'orbit',orbit_shape(pos,args.quick),pos['key'])
-            elif profile in ('flat','dsa') and size == '1u':
+            if pos['zone'] == 'alpha' and profile in ('flat','dsa') and size == '1u':
                 char = pos['label'].upper()
                 add_legend(profile,size,row,'letter',k.legend_shape('letter',char,args.quick),pos['key'],char)
     kit = manifest['kit']
@@ -170,7 +173,7 @@ def build(args):
         upstream_spec = importlib.util.spec_from_file_location('upstream', HERE / 'upstream.py')
         upstream = importlib.util.module_from_spec(upstream_spec)
         upstream_spec.loader.exec_module(upstream)
-        upstream.build_local(types.SimpleNamespace(ROOT=ROOT, positions=positions, save_stl=save_stl, orbit_shape=orbit_shape), args)
+        upstream.build_local(types.SimpleNamespace(ROOT=ROOT, positions=positions, save_stl=save_stl), args)
     (ROOT/'manifest.json').write_text(json.dumps(manifest,ensure_ascii=False,indent=2)+'\n',encoding='utf8')
     print(f"Built {len(manifest['models'])} bodies, {len(manifest['legends'])} inlays and {len(kit)} kit entries in {ROOT}")
 

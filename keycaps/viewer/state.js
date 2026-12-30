@@ -6,7 +6,7 @@ const profiles = [
 ];
 export const PRESETS = [
   {id:'velion',name:'Velion núcleo',description:'Alfas oscuras y acentos luminosos con el orbe y la V.'},
-  {id:'orbita',name:'Órbita continua',description:'Dos órbitas recorren las teclas de acento.'},
+  {id:'orbita',name:'Orbes luminosos',description:'Orbes iluminados en las teclas de acento.'},
   {id:'ergonomica',name:'Ergonómica Velion',description:'Superficies esculpidas con acentos planos y V.'},
   {id:'clasica',name:'Esculpida clásica',description:'Filas SA en dos tonos y orbes en los pulgares.'},
   {id:'artesanal',name:'Artesanal',description:'DSA grafito, bordes con V y pulgares de mármol.'},
@@ -18,7 +18,7 @@ export function makePreset(id, manifest) {
   const base={profile:'dsa',color:'#000000',finish:'matte',legend:'none',legendColor:'#00e5ff',lit:false,thumbVariant:'normal'};
   const accent={...base,profile:'flat',legend:'orb',lit:true};
   const zones={alpha:{...base},edge:{...accent},thumb:{...accent,legend:'v'}};
-  if(id==='orbita') { for(const z of Object.values(zones)) Object.assign(z,{profile:'dsa',legend:'orbit',lit:true}); zones.alpha.legend='none'; }
+  if(id==='orbita') { for(const z of Object.values(zones)) Object.assign(z,{profile:'dsa',legend:'orb',lit:true}); zones.alpha.legend='none'; }
   if(id==='ergonomica') { zones.alpha.profile=['klp','mugika','low'].find(p=>manifest.profiles.some(x=>x.id===p&&!x.unavailable))||'low'; zones.edge.legend='v'; zones.thumb.legend='v'; }
   if(id==='clasica') { for(const z of Object.values(zones)) Object.assign(z,{profile:'sa',color:'#e1d9ca',legend:'none',lit:false}); Object.assign(zones.edge,{color:'#344a52'}); Object.assign(zones.thumb,{color:'#344a52',legend:'orb',legendColor:'#e1d9ca'}); }
   if(id==='artesanal') { Object.assign(zones.alpha,{profile:'dsa',color:'#2a2f36'}); Object.assign(zones.edge,{profile:'flat',color:'#2a2f36',legend:'v',lit:false}); Object.assign(zones.thumb,{profile:'flat',finish:'marble',legend:'none',lit:false}); }
@@ -26,6 +26,10 @@ export function makePreset(id, manifest) {
   if(id==='aprendizaje') { Object.assign(zones.alpha,{color:'#26363c',legend:'letter',legendColor:'#f2f8f3'}); for(const z of [zones.edge,zones.thumb]) Object.assign(z,{color:'#19444c',legend:'none',lit:false}); }
   if(id==='seda') for(const z of Object.values(zones)) Object.assign(z,{profile:'dsa',color:'#4f7380',finish:'silk',legend:'orb',legendColor:'#4f7380',lit:false});
   return {preset:id,zones,size:'scaled',lights:true,lightColor:'#00e5ff',intensity:1,frontLegends:id==='aprendizaje',view:'editor'};
+}
+// Scene +Y is up; the cap's +Z maps to scene +Y after the -90° X tilt.
+export function keySceneRotation(position) {
+  return (Number.isFinite(position.rot) ? position.rot : 0) * Math.PI / 180;
 }
 export function normalizeCompare(ids) {
   const list=[]; for(const id of Array.isArray(ids)?ids:[]) if(PRESETS.some(p=>p.id===id)&&!list.includes(id)&&list.length<4)list.push(id);
@@ -89,6 +93,10 @@ export function fallbackManifest() {
   for (let r=0;r<3;r++) for (let side=0;side<2;side++) for (let col=0;col<6;col++) positions.push({key:`${side?'R':'L'}${r}-${col}`,side:side?'R':'L',col,row:rows[r],x:side?10.6+col:col,y:r+stagger[side?5-col:col],size:'1u',zone:(!side&&col===0)||(side&&col===5)?'edge':'alpha',label:labels[r][side*6+col]});
   [{x:4,y:3.7},{x:5,y:3.7},{x:6,y:3.2,size:'1.5u'},{x:9.6,y:3.2,size:'1.5u'},{x:10.6,y:3.7},{x:11.6,y:3.7}].forEach((p,i)=>positions.push({...p,key:`${i<3?'L':'R'}3-${i%3}`,side:i<3?'L':'R',col:i%3,row:'thumb',size:p.size||'1u',zone:'thumb',label:['⌘','Nav','Espacio','Enter','Sistema','⌥'][i]}));
   return {version:1,profiles:profiles.map(p=>({...p})),models:[],legends:[],kit:[],positions};
+}
+export function boardOutline(manifest, side) {
+  const points = manifest?.board?.outline?.[side];
+  return Array.isArray(points) && points.length >= 4 && points.every(p => Array.isArray(p) && p.length === 2 && p.every(Number.isFinite)) ? points : null;
 }
 export function parseManifest(value) {
   const fallback = fallbackManifest();

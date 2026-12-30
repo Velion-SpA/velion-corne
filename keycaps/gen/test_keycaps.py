@@ -16,6 +16,9 @@ HERE = Path(__file__).resolve().parent
 spec = importlib.util.spec_from_file_location('keycaps', HERE / 'keycaps.py')
 k = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(k)
+build_spec = importlib.util.spec_from_file_location('build', HERE / 'build.py')
+b = importlib.util.module_from_spec(build_spec)
+build_spec.loader.exec_module(b)
 
 
 class GeometryTests(unittest.TestCase):
@@ -40,7 +43,10 @@ class GeometryTests(unittest.TestCase):
                 # At x=1.5 the vertical cross arm ends at +/- half its width.
                 testpoints = [[1.5, (1.25 + clearance) / 2 + d] for d in (-.02, .02)]
                 self.assertEqual(section.winding_number(testpoints), [0, 1])
-                self.assertEqual(section.winding_number([[1.98, 0], [2.02, 0], [0, 1.98], [0, 2.02]]), [0, 1, 0, 1])
+                # Arm length follows the proven Printables "Simple Cherry MX keycap" socket:
+                # 4.10 mm at the default 0.10 mm clearance (4.0 + clearance).
+                end = (4.0 + clearance) / 2
+                self.assertEqual(section.winding_number([[end - .02, 0], [end + .02, 0], [0, end - .02], [0, end + .02]]), [0, 1, 0, 1])
                 self.assertEqual(cap.slice(.1).winding_number([[0, 0]]), [0])
                 self.assertEqual(cap.slice(4).winding_number([[0, 0]]), [0])
 
@@ -76,6 +82,23 @@ class GeometryTests(unittest.TestCase):
 
 
 class ManifestTests(unittest.TestCase):
+    def test_manifest_positions_follow_official_layout(self):
+        root = HERE.parent
+        layout = json.loads((root / 'reference/layout.json').read_text(encoding='utf8'))
+        manifest = json.loads((root / 'models/manifest.json').read_text(encoding='utf8'))
+        official = {p['key']: p for p in layout['keys']}
+        self.assertEqual(len(official), 42)
+        self.assertEqual({p['key'] for p in manifest['positions']}, set(official))
+        for p in manifest['positions']:
+            expected = official[p['key']]
+            with self.subTest(key=p['key']):
+                self.assertAlmostEqual(p['x'], expected['x'], delta=.001)
+                self.assertAlmostEqual(p['y'], expected['y'], delta=.001)
+                self.assertEqual((p['x_mm'], p['y_mm']), (expected['x_mm'], expected['y_mm']))
+                self.assertAlmostEqual(p['rot'], expected['rot_deg'], delta=.001)
+                self.assertEqual((p['size'], p['zone']), (expected['size'], expected['zone']))
+        self.assertTrue(any(abs(p['rot_deg']) > .01 for p in official.values() if p['zone'] == 'thumb'))
+
     def test_cli_rejects_invalid_clearance_without_writing(self):
         manifest = HERE.parent / 'models' / 'manifest.json'
         before = manifest.read_bytes()
@@ -85,18 +108,32 @@ class ManifestTests(unittest.TestCase):
         self.assertIn('--clearance must be between 0 and 0.5 mm', result.stderr)
         self.assertEqual(before, manifest.read_bytes())
 
+    def test_board_outline(self):
+        manifest = json.loads((HERE.parent / 'models/manifest.json').read_text())
+        layout = json.loads((HERE.parent / 'reference/layout.json').read_text())
+        self.assertEqual(set(manifest['board']['outline']), {'L', 'R'})
+        self.assertEqual(manifest['board']['stackup_mm'], layout['stackup_mm'])
+        self.assertTrue(manifest['board']['components'])
+        for side in ('L', 'R'):
+            polygon = manifest['board']['outline'][side]
+            self.assertGreater(len(polygon), 3)
+            self.assertEqual(polygon[0], polygon[-1])
+            self.assertEqual(len(polygon), len(layout['outline_mm'][side]))
+            for (x, y), (x_mm, y_mm) in zip(polygon, layout['outline_mm'][side]):
+                self.assertAlmostEqual(x * 19.05 + layout['origin_mm'][0], x_mm, delta=.01)
+                self.assertAlmostEqual(y * 19.05 + layout['origin_mm'][1], y_mm, delta=.01)
+
     def test_generated_contract(self):
         root = HERE.parent / 'models'
         manifest = json.loads((root / 'manifest.json').read_text())
         self.assertEqual(manifest['version'], 1)
+        self.assertEqual({entry['legend'] for entry in manifest['legends']}, {'orb', 'v', 'letter'})
         positions = manifest['positions']
         self.assertEqual(len(positions), 42)
         self.assertEqual(len({p['key'] for p in positions}), 42)
         self.assertEqual([sum(p['zone'] == z for p in positions) for z in ('alpha', 'edge', 'thumb')], [30, 6, 6])
         self.assertEqual(sum(p['size'] == '1.5u' for p in positions), 2)
-        for p in positions:
-            if p['zone'] == 'thumb':
-                self.assertEqual(p['y'], 3.2 if p['size'] == '1.5u' else 3.7)
+        self.assertFalse(any('upstream/' in json.dumps(manifest[section]) for section in ('profiles', 'models', 'legends', 'kit')))
         for pos in positions:
             if pos['key'] in ('L3-2', 'R3-0'):
                 self.assertEqual(pos['size'], '1.5u')
@@ -114,10 +151,6 @@ class ManifestTests(unittest.TestCase):
             self.assertEqual({x['key'] for x in entries}, {p['key'] for p in positions if p['zone'] == 'alpha'})
             labels = {p['key']: p['label'].upper() for p in positions}
             self.assertTrue(all(x['char'] == labels[x['key']] for x in entries))
-        for profile in ('flat', 'dsa', 'sa', 'low'):
-            accent = {p['key'] for p in positions if p['zone'] != 'alpha'}
-            orbit = {x['key'] for x in manifest['legends'] if x['profile'] == profile and x['legend'] == 'orbit'}
-            self.assertEqual(orbit, accent)
         for entry in manifest['legends']:
             if entry['profile'] == 'flat':
                 mesh = trimesh.load_mesh(root / entry['file'], process=False)
